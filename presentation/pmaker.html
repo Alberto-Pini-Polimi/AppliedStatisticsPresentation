@@ -301,6 +301,7 @@ let current = -1;
 let cssText = DEFAULT_CSS, jsText = DEFAULT_JS;   // base per i file nuovi
 /* Ogni cartella (capitolo) può avere il suo framework: path -> contenuto. */
 const assetText = { css: new Map(), js: new Map() };
+const imageData = new Map();
 let ioQueue = Promise.resolve(), pending = 0, failed = false;
 let presMode = false, previewTimer = null;
 const dirCache = new Map();   // '1/2' -> FileSystemDirectoryHandle
@@ -385,6 +386,26 @@ async function removeFile(path, name) {
   catch (e) { if (e.name !== 'NotFoundError') throw e; }
 }
 async function readFile(handle) { return (await handle.getFile()).text(); }
+async function readDataUrl(handle) {
+  const file = await handle.getFile();
+  return await new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = () => reject(reader.error || new Error('Unable to read image file'));
+    reader.readAsDataURL(file);
+  });
+}
+function normalizeAssetPath(value) {
+  let decoded = value;
+  try { decoded = decodeURIComponent(value); } catch (e) {}
+  const parts = [];
+  decoded.replace(/\\/g, '/').split('/').forEach(part => {
+    if (!part || part === '.') return;
+    if (part === '..') parts.pop();
+    else parts.push(part);
+  });
+  return parts.join('/');
+}
 
 /* Visita ricorsivamente la radice e raccoglie le slide, tenendo da parte il primo
    slideui.css / slideui.js utile. Ignora i file nascosti e le cartelle di servizio. */
@@ -397,6 +418,7 @@ async function scanFolder(dir, path, out, assets, dirs) {
       if (/\.html?$/i.test(name)) files.push(name);
       else if (name === 'slideui.css') assets.css.push({ path, handle });
       else if (name === 'slideui.js') assets.js.push({ path, handle });
+      else if (/\.(png|jpe?g|webp|gif|svg|avif)$/i.test(name)) assets.images.push({ path, name, handle });
     } else if (handle.kind === 'directory') {
       await scanFolder(handle, path ? path + '/' + name : name, out, assets, dirs);
     }
@@ -515,7 +537,7 @@ async function loadFromDisk(prefer) {
   flushAll(); await ioQueue;
   dirCache.clear();
   const found = [];
-  const assets = { css: [], js: [] };
+  const assets = { css: [], js: [], images: [] };
   const chapters = [];
   await scanFolder(dirHandle, '', found, assets, chapters);
   found.sort(compareSlides);
@@ -524,6 +546,11 @@ async function loadFromDisk(prefer) {
   assetText.css.clear(); assetText.js.clear();
   for (const a of assets.css) assetText.css.set(a.path, await readFile(a.handle));
   for (const a of assets.js) assetText.js.set(a.path, await readFile(a.handle));
+  imageData.clear();
+  for (const a of assets.images) {
+    const assetPath = normalizeAssetPath((a.path ? a.path + '/' : '') + a.name);
+    imageData.set(assetPath, await readDataUrl(a.handle));
+  }
   cssText = assetText.css.get('') || DEFAULT_CSS;
   jsText = assetText.js.get('') || DEFAULT_JS;
   // Su un deck ancora senza framework i file di base vanno alla radice.
@@ -603,12 +630,28 @@ function assetTextFor(kind, folder) {
   return kind === 'css' ? DEFAULT_CSS : DEFAULT_JS;
 }
 
-// Sostituisce i riferimenti a slideui.css/js con il contenuto inline (serve per iframe srcdoc ed export)
+// Replaces local <img src="..."> paths with data URLs. This is required because pmaker
+// renders slides through iframe srcdoc, where the slide's original relative folder is lost.
+function inlineLocalImages(html, folder) {
+  return html.replace(/(<img\\b[^>]*?\\bsrc\\s*=\\s*)(["'])([^"']+)\\2/gi, (match, prefix, quote, src) => {
+    if (/^(data:|https?:|blob:|file:|#)/i.test(src)) return match;
+    const relative = normalizeAssetPath((folder ? folder + '/' : '') + src);
+    let data = imageData.get(relative) || imageData.get(normalizeAssetPath(src));
+    if (!data) {
+      const basename = normalizeAssetPath(src).split('/').pop();
+      const matches = Array.from(imageData.entries()).filter(([path]) => path === basename || path.endsWith('/' + basename));
+      if (matches.length === 1) data = matches[0][1];
+    }
+    return data ? prefix + quote + data + quote : match;
+  });
+}
+
+// Inlines the deck's CSS, JavaScript runtime and local images for preview, presentation and export.
 function inlineAssets(html, folder) {
-  return html
-    .replace(/<link[^>]*href=["']slideui\.css["'][^>]*>/i, () => '<style>' + assetTextFor('css', folder) + '</style>')
-    .replace(/<script[^>]*src=["']slideui\.js["'][^>]*>\s*<\/script>/i,
-             () => '<scr' + 'ipt>' + assetTextFor('js', folder).replace(/<\/script/gi, '<\\/script') + '</scr' + 'ipt>');
+  return inlineLocalImages(html, folder)
+    .replace(/<link[^>]*href=["']slideui\\.css["'][^>]*>/i, () => '<style>' + assetTextFor('css', folder) + '</style>')
+    .replace(/<script[^>]*src=["']slideui\\.js["'][^>]*>\\s*<\\/script>/i,
+             () => '<scr' + 'ipt>' + assetTextFor('js', folder).replace(/<\\/script/gi, '<\\\\/script') + '</scr' + 'ipt>');
 }
 function buildPreviewDoc(html, folder) {
   const flag = '<scr' + 'ipt>window.__SLIDEUI={showAll:true}</scr' + 'ipt>';
