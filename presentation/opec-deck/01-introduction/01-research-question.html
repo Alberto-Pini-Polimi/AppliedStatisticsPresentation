@@ -1,1 +1,327 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Research question</title><link rel="stylesheet" href="slideui.css"><script src="slideui.js" defer></script></head><body><div class="slide-layout slide"><div class="eyebrow">01 / INTRODUCTION</div><h1 class="slide-title">Which factors are related to GHG emissions?</h1><div class="slide-subtitle">Four economic dimensions examined in OPEC member states.</div><div class="question-main"><div class="factor-grid"><div class="factor" data-step="1"><div class="factor-code">01</div><div class="factor-name">FDI</div><div class="factor-detail">Foreign direct investment</div></div><div class="factor" data-step="2"><div class="factor-code">02</div><div class="factor-name">Energy</div><div class="factor-detail">Fossil-fuel consumption</div></div><div class="factor" data-step="3"><div class="factor-code">03</div><div class="factor-name">GDP per capita</div><div class="factor-detail">Economic growth</div></div><div class="factor" data-step="4"><div class="factor-code">04</div><div class="factor-name">Trade</div><div class="factor-detail">Control variable</div></div></div><div class="outcome" data-step="5"><svg class="outcome-icon" viewBox="0 0 180 150" role="img" aria-label="Greenhouse gas emissions"><path d="M38 99c-5-22 13-38 35-33 10-31 50-37 69-11 20-5 35 9 34 27 16 6 13 27-6 31H57c-12 0-19-5-19-14Z" fill="#e9f4f1" stroke="#16786e" stroke-width="3"/><circle cx="78" cy="87" r="6" fill="#d97952"/><circle cx="109" cy="74" r="7" fill="#d97952"/><circle cx="132" cy="95" r="5" fill="#d97952"/><path d="M68 122v14m29-14v14m29-14v14" stroke="#16786e" stroke-width="3" stroke-linecap="round"/></svg><div class="outcome-title">GHG emissions</div><div class="outcome-caption">ENVIRONMENTAL OUTCOME</div></div></div><div class="footer-note">THE RESEARCH QUESTION</div></div></body></html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Research question</title>
+  <link rel="stylesheet" href="slideui.css">
+  <script src="slideui.js" defer></script>
+
+  <style>
+    .network-svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .network-branch .branch-line {
+      fill: none;
+      stroke-width: 5;
+      stroke-linecap: round;
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+    }
+
+    .network-branch.step-visible .branch-line {
+      animation: branch-draw 0.65s ease-out forwards;
+    }
+
+    .network-branch .branch-label,
+    .network-branch .branch-node {
+      opacity: 0;
+    }
+
+    .network-branch.step-visible .branch-node {
+      animation: node-appear 0.28s ease-out 0.38s forwards;
+    }
+
+    .network-branch.step-visible .branch-label {
+      animation: node-appear 0.3s ease-out 0.48s forwards;
+    }
+
+    @keyframes branch-draw {
+      to { stroke-dashoffset: 0; }
+    }
+
+    @keyframes node-appear {
+      to { opacity: 1; }
+    }
+
+    .branch-heading {
+      font-size: 25px;
+      font-weight: 800;
+      fill: #18323a;
+    }
+
+    .branch-description {
+      font-size: 15px;
+      font-weight: 550;
+      fill: #718084;
+      letter-spacing: 0.2px;
+    }
+
+    .center-heading {
+      font-size: 49px;
+      font-weight: 850;
+      letter-spacing: -2px;
+      fill: #16786e;
+    }
+
+    .center-description {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      fill: #61777a;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="slide-layout slide"
+     style="padding: 48px 72px 74px;">
+
+  <!-- Header: always visible -->
+  <div class="eyebrow">01 / INTRODUCTION</div>
+
+  <h1 class="slide-title"
+      style="font-size: 48px; margin-top: 15px;">
+    Which factors are related to GHG emissions?
+  </h1>
+
+  <div class="slide-subtitle"
+       style="font-size: 19px; margin-top: 10px;">
+    Four economic dimensions examined in OPEC member states.
+  </div>
+
+  <!-- Central outcome and four expanding branches -->
+  <div style="
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 12px;
+  ">
+
+    <svg class="network-svg"
+         viewBox="0 0 1120 460"
+         preserveAspectRatio="xMidYMid meet"
+         role="img"
+         aria-label="Four factors connected to greenhouse gas emissions">
+
+      <!-- FDI: first branch -->
+      <g class="network-branch" data-step="1">
+
+        <path class="branch-line"
+              pathLength="1"
+              d="M486 187 C430 150 378 121 334 105"
+              stroke="#16786e"/>
+
+        <circle class="branch-node"
+                cx="295" cy="95" r="39"
+                fill="#ffffff"
+                stroke="#16786e" stroke-width="3"/>
+
+        <!-- International investment / globe icon -->
+        <g class="branch-node"
+           fill="none"
+           stroke="#16786e"
+           stroke-width="2.7"
+           stroke-linecap="round"
+           stroke-linejoin="round">
+
+          <circle cx="295" cy="95" r="19"/>
+          <ellipse cx="295" cy="95" rx="8" ry="19"/>
+          <path d="M277 89 H313 M277 101 H313"/>
+
+          <path d="M282 70 L276 77 L285 79"/>
+          <path d="M308 120 L314 113 L305 111"/>
+
+        </g>
+
+        <g class="branch-label">
+          <text x="205" y="91"
+                text-anchor="end"
+                class="branch-heading">
+            FDI
+          </text>
+          <text x="205" y="119"
+                text-anchor="end"
+                class="branch-description">
+            Foreign direct investment
+          </text>
+        </g>
+      </g>
+
+      <!-- Energy consumption: second branch -->
+      <g class="network-branch" data-step="2">
+
+        <path class="branch-line"
+              pathLength="1"
+              d="M634 187 C690 150 742 121 786 105"
+              stroke="#d97952"/>
+
+        <circle class="branch-node"
+                cx="825" cy="95" r="39"
+                fill="#ffffff"
+                stroke="#d97952" stroke-width="3"/>
+
+        <!-- Industrial energy icon -->
+        <g class="branch-node"
+           fill="none"
+           stroke="#d97952"
+           stroke-width="2.8"
+           stroke-linecap="round"
+           stroke-linejoin="round">
+
+          <path d="M805 113 V91 L817 97 V84 L829 91 V113 H845"/>
+          <path d="M805 113 H845"/>
+          <path d="M810 91 V76 H817 V91"/>
+          <path d="M831 91 V72 H838 V91"/>
+
+          <path d="M813 69 C807 64 817 60 813 55"/>
+          <path d="M834 65 C828 60 839 56 834 51"/>
+
+        </g>
+
+        <g class="branch-label">
+          <text x="875" y="91"
+                text-anchor="start"
+                class="branch-heading">
+            Energy
+          </text>
+          <text x="875" y="119"
+                text-anchor="start"
+                class="branch-description">
+            Fossil-fuel consumption
+          </text>
+        </g>
+      </g>
+
+      <!-- GDP per capita: third branch -->
+      <g class="network-branch" data-step="3">
+
+        <path class="branch-line"
+              pathLength="1"
+              d="M634 273 C690 310 742 339 786 355"
+              stroke="#bd8b36"/>
+
+        <circle class="branch-node"
+                cx="825" cy="365" r="39"
+                fill="#ffffff"
+                stroke="#bd8b36" stroke-width="3"/>
+
+        <!-- Economic growth icon -->
+        <g class="branch-node"
+           fill="none"
+           stroke="#bd8b36"
+           stroke-width="2.8"
+           stroke-linecap="round"
+           stroke-linejoin="round">
+
+          <path d="M805 382 H846"/>
+
+          <rect x="808" y="361" width="8" height="21"
+                fill="#f8f2e5"/>
+          <rect x="822" y="348" width="8" height="34"
+                fill="#f8f2e5"/>
+          <rect x="836" y="333" width="8" height="49"
+                fill="#f8f2e5"/>
+
+        </g>
+
+        <g class="branch-label">
+          <text x="875" y="361"
+                text-anchor="start"
+                class="branch-heading">
+            GDP per capita
+          </text>
+          <text x="875" y="389"
+                text-anchor="start"
+                class="branch-description">
+            Economic growth
+          </text>
+        </g>
+      </g>
+
+      <!-- Trade: fourth branch -->
+      <g class="network-branch" data-step="4">
+
+        <path class="branch-line"
+              pathLength="1"
+              d="M486 273 C430 310 378 339 334 355"
+              stroke="#557b91"/>
+
+        <circle class="branch-node"
+                cx="295" cy="365" r="39"
+                fill="#ffffff"
+                stroke="#557b91" stroke-width="3"/>
+
+        <!-- International trade / exchange icon -->
+        <g class="branch-node"
+           fill="none"
+           stroke="#557b91"
+           stroke-width="2.8"
+           stroke-linecap="round"
+           stroke-linejoin="round">
+
+          <path d="M276 352 H311 L304 345"/>
+          <path d="M311 352 L304 359"/>
+
+          <path d="M314 378 H279 L286 371"/>
+          <path d="M279 378 L286 385"/>
+
+        </g>
+
+        <g class="branch-label">
+          <text x="205" y="361"
+                text-anchor="end"
+                class="branch-heading">
+            Trade
+          </text>
+          <text x="205" y="389"
+                text-anchor="end"
+                class="branch-description">
+            Control variable
+          </text>
+        </g>
+      </g>
+
+      <!-- Central outcome: always visible -->
+      <g>
+
+        <circle cx="560" cy="230" r="105"
+                fill="#f3f9f6"
+                stroke="#d4e8df"
+                stroke-width="2"/>
+
+        <circle cx="560" cy="230" r="88"
+                fill="#ffffff"
+                stroke="#16786e"
+                stroke-width="3"/>
+
+        <text x="560" y="224"
+              text-anchor="middle"
+              class="center-heading">
+          GHG
+        </text>
+
+        <text x="560" y="253"
+              text-anchor="middle"
+              class="center-description">
+          EMISSIONS
+        </text>
+
+      </g>
+
+    </svg>
+  </div>
+
+  <div class="footer-note">THE RESEARCH QUESTION</div>
+
+</div>
+
+</body>
+</html>
