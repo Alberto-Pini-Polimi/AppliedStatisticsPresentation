@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One question, many settings</title>
+<link rel="stylesheet" href="slideui.css">
+<script src="slideui.js" defer></script>
+<style>:root{
+  --bg:#ffffff; --fg:#11151b; --muted:#5b6472; --line:#e2e6ec;
+  --accent:#16786e; --accent2:#b8563c; --card:#f5f8fb; --cardline:#dce2ea;
+  --font:"Inter","Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#f1f5f9}
+html.counting [data-count]{opacity:0}
+.slide-layout{position:absolute;left:50%;top:50%;width:1280px;height:720px;
+  transform:translate(-50%,-50%) scale(var(--slide-scale,1));transform-origin:center;
+  overflow:hidden;background:var(--bg);color:var(--fg);font-family:var(--font);
+  -webkit-font-smoothing:antialiased}
+.slide{width:100%;height:100%;padding:34px 52px 54px;display:flex;flex-direction:column}
+.kicker{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+  font-weight:650;margin:0 0 10px;animation:ui-rise .55s cubic-bezier(.22,.61,.36,1) .04s both}
+h1{font-size:49px;line-height:1.07;letter-spacing:-.02em;font-weight:760;margin:0 0 16px;
+  animation:ui-rise .7s cubic-bezier(.22,.61,.36,1) .1s both}
+.lead{font-size:24px;line-height:1.35;color:var(--muted);margin:0 0 24px;max-width:1020px;
+  animation:ui-rise .7s cubic-bezier(.22,.61,.36,1) .18s both}
+.body{flex:1;min-height:0;display:flex;flex-direction:column}
+.icon{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;
+  stroke-linecap:round;stroke-linejoin:round}
+.icon.sm{width:18px;height:18px}
+.icon.lg{width:26px;height:26px}
+.takeaway{border-left:0;background:var(--card);border-radius:0 12px 12px 0;
+  padding:16px 24px 16px 29px;font-size:23px;line-height:1.35;margin:20px 0 0;
+  max-width:none;text-align:left;color:var(--fg);font-weight:400;position:relative}
+.takeaway:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;
+  background:var(--accent);border-radius:6px 0 0 6px;transform:scaleY(0);transform-origin:top;
+  transition:transform .5s cubic-bezier(.22,.61,.36,1) .05s}
+.takeaway.step-visible:before{transform:scaleY(1)}
+html.show-all .takeaway:before{transform:scaleY(1)}
+.takeaway b{color:var(--accent)}
+.source{position:absolute;left:52px;right:52px;bottom:12px;font-size:12.5px;color:var(--muted);
+  line-height:1.3;animation:ui-rise .55s ease .8s both}
+.build [data-step]{opacity:0;transform:translateY(14px);
+  transition:opacity .55s cubic-bezier(.22,.61,.36,1),transform .55s cubic-bezier(.22,.61,.36,1)}
+.build [data-step].step-visible{opacity:1;transform:none}
+html.show-all .build [data-step]{opacity:1!important;transform:none!important;transition:none!important}
+html.show-all .step-hidden{visibility:visible!important;opacity:1!important}
+@keyframes ui-rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes ui-pop{from{opacity:0;transform:scale(.55)}to{opacity:1;transform:scale(1)}}
+@keyframes ui-zoom{from{transform:scale(1.06)}to{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){
+  .kicker,h1,.lead,.source,.hero,.scale,.sign-row,.study,.gap,.paper,.metric,.col,.col li,.icon{
+    animation:none!important;transition:none!important}
+  .build [data-step]{transition:none!important}
+  .takeaway:before,.hero img{transition:none!important;animation:none!important}
+  .mark,.dot,.sign b{animation:none!important}
+}
+
+.scales{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:44px;
+  align-content:center;flex:1;padding-top:10px}
+.scale{position:relative;border-top:1px solid var(--line);padding-top:36px;
+  animation:ui-rise .7s cubic-bezier(.22,.61,.36,1) both}
+.scale:nth-of-type(1){animation-delay:.32s}
+.scale:nth-of-type(2){animation-delay:.40s}
+.scale:nth-of-type(3){animation-delay:.48s}
+.dot{position:absolute;top:-8px;left:0;width:15px;height:15px;border-radius:50%;
+  background:var(--accent);border:3px solid #fff;box-shadow:0 0 0 1px var(--line);
+  animation:ui-pop .55s cubic-bezier(.34,1.56,.64,1) both}
+.scale:nth-of-type(1) .dot{animation-delay:.42s}
+.scale:nth-of-type(2) .dot{animation-delay:.50s}
+.scale:nth-of-type(3) .dot{animation-delay:.58s}
+.scale.s2 .dot{background:#557b91}
+.scale.s3 .dot{background:var(--accent2)}
+.scale .num{font-size:13px;letter-spacing:.12em;color:var(--muted);font-weight:650}
+.head{display:flex;align-items:center;gap:12px;margin:12px 0 14px}
+.head .icon{width:26px;height:26px}
+.head h2{font-size:38px;line-height:1.1;letter-spacing:-.025em;margin:0;font-weight:730}
+.s1 .icon{color:var(--accent)}
+.s2 .icon{color:#557b91}
+.s3 .icon{color:var(--accent2)}
+.scale p{font-size:19px;line-height:1.45;color:var(--muted);margin:0;max-width:300px}
+.hero{position:absolute;top:38px;right:52px;width:350px;margin:0;
+  animation:ui-rise .8s cubic-bezier(.22,.61,.36,1) .26s both}
+.hero img{width:350px;height:197px;object-fit:cover;display:block;border:1px solid var(--line);
+  filter:grayscale(1) contrast(1.03) brightness(.98);
+  animation:ui-zoom 1.6s cubic-bezier(.22,.61,.36,1) .26s both}
+.hero figcaption{font-size:11.5px;line-height:1.35;color:var(--muted);margin-top:7px;max-width:350px}
+</style>
+<script>
+  if (window.__SLIDEUI && window.__SLIDEUI.showAll) document.documentElement.classList.add("show-all");
+</script>
+</head>
+<body>
+<div class="slide-layout"><section class="slide build" data-steps="1">
+  <p class="kicker">03 / Literature review</p>
+  <h1>One question, many settings.</h1>
+  <p class="lead">The same four drivers, studied at three different scales.</p>
+
+  <figure class="hero">
+    <img src="assets/nkossa-flare.jpg" alt="Gas flaring on the N'Kossa offshore platform in Congo">
+    <figcaption>Gas flaring, N’Kossa platform, Congo.</figcaption>
+  </figure>
+
+  <div class="body">
+    <div class="scales">
+      <div class="scale s1">
+        <span class="dot"></span>
+        <div class="num">01</div>
+        <div class="head"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.9 2.5 15.1 0 18M12 3c-2.5 2.9-2.5 15.1 0 18"/></svg><h2>Country</h2></div>
+        <p>Single cases, local context.<br>China · Kuwait · Pakistan</p>
+      </div>
+
+      <div class="scale s2">
+        <span class="dot"></span>
+        <div class="num">02</div>
+        <div class="head"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/></svg><h2>Region</h2></div>
+        <p>Panels, mixed signs.<br>MENA · BRICS · Sub-Saharan Africa</p>
+      </div>
+
+      <div class="scale s3">
+        <span class="dot"></span>
+        <div class="num">03</div>
+        <div class="head"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 6.2 6 10.5A6 6 0 0 1 6 13.5C6 9.2 12 3 12 3Z"/></svg><h2>OPEC</h2></div>
+        <p>Few studies, closest fit.<br>Ostic 2022 · Yusuf 2020</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="takeaway" data-step="1"><b>The variables travel.</b> The conclusions do not.</div>
+  <p class="source">Paper §2.1 — review of previous empirical studies. Photo: S. Lesbats / IFREMER (CC BY 4.0), cropped.</p>
+</section></div>
+<script>
+(function(){
+  document.documentElement.classList.add("counting");
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.querySelectorAll("[data-count]").forEach(function(el){
+    var raw = el.getAttribute("data-count");
+    var target = parseFloat(raw);
+    var dec = (raw.split(".")[1] || "").length;
+    var plus = el.hasAttribute("data-plus");
+    var delay = Number(el.getAttribute("data-count-delay") || 0);
+    var minus = target < 0 ? "−" : (plus ? "+" : "");
+    function fmt(v){ return minus + Math.abs(v).toFixed(dec); }
+    if (reduce) { el.textContent = fmt(target); el.style.opacity = "1"; return; }
+    var start = null, dur = 900;
+    function tick(now){
+      if (!start) start = now;
+      var p = Math.min(1, (now - start) / dur);
+      var e = 1 - Math.pow(1 - p, 3);
+      el.textContent = fmt(target * e);
+      if (p < 1) requestAnimationFrame(tick); else el.textContent = fmt(target);
+    }
+    function begin(){ el.style.opacity = "1"; requestAnimationFrame(tick); }
+    if (delay) setTimeout(begin, delay); else begin();
+  });
+})();
+</script>
+</body>
+</html>
