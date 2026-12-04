@@ -633,7 +633,7 @@ function assetTextFor(kind, folder) {
 // Replaces local <img src="..."> paths with data URLs. This is required because pmaker
 // renders slides through iframe srcdoc, where the slide's original relative folder is lost.
 function inlineLocalImages(html, folder) {
-  return html.replace(/(<img\\b[^>]*?\\bsrc\\s*=\\s*)(["'])([^"']+)\\2/gi, (match, prefix, quote, src) => {
+  return html.replace(/(<img\b[^>]*?\bsrc\s*=\s*)(["'])([^"']+)\2/gi, (match, prefix, quote, src) => {
     if (/^(data:|https?:|blob:|file:|#)/i.test(src)) return match;
     const relative = normalizeAssetPath((folder ? folder + '/' : '') + src);
     let data = imageData.get(relative) || imageData.get(normalizeAssetPath(src));
@@ -649,9 +649,9 @@ function inlineLocalImages(html, folder) {
 // Inlines the deck's CSS, JavaScript runtime and local images for preview, presentation and export.
 function inlineAssets(html, folder) {
   return inlineLocalImages(html, folder)
-    .replace(/<link[^>]*href=["']slideui\\.css["'][^>]*>/i, () => '<style>' + assetTextFor('css', folder) + '</style>')
-    .replace(/<script[^>]*src=["']slideui\\.js["'][^>]*>\\s*<\\/script>/i,
-             () => '<scr' + 'ipt>' + assetTextFor('js', folder).replace(/<\\/script/gi, '<\\\\/script') + '</scr' + 'ipt>');
+    .replace(/<link[^>]*href=["']slideui\.css["'][^>]*>/i, () => '<style>' + assetTextFor('css', folder) + '</style>')
+    .replace(/<script[^>]*src=["']slideui\.js["'][^>]*>\s*<\/script>/i,
+             () => '<scr' + 'ipt>' + assetTextFor('js', folder).replace(/<\/script/gi, '<\\/script') + '</scr' + 'ipt>');
 }
 function buildPreviewDoc(html, folder) {
   const flag = '<scr' + 'ipt>window.__SLIDEUI={showAll:true}</scr' + 'ipt>';
