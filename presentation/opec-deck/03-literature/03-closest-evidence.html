@@ -13,7 +13,6 @@
 }
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:#f1f5f9}
-html.counting [data-count]{opacity:0}
 .slide-layout{position:absolute;left:50%;top:50%;width:1280px;height:720px;
   transform:translate(-50%,-50%) scale(var(--slide-scale,1));transform-origin:center;
   overflow:hidden;background:var(--bg);color:var(--fg);font-family:var(--font);
@@ -53,96 +52,71 @@ html.show-all .step-hidden{visibility:visible!important;opacity:1!important}
   .kicker,h1,.lead,.source,.hero,.scale,.sign-row,.study,.gap,.paper,.metric,.col,.col li,.icon{
     animation:none!important;transition:none!important}
   .build [data-step]{transition:none!important}
-  .takeaway:before,.hero img{transition:none!important;animation:none!important}
-  .mark,.dot,.sign b{animation:none!important}
 }
 
 .studies{display:flex;flex-direction:column;justify-content:center;flex:1}
-.study{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center;padding:26px 0;
+.study{display:flex;flex-direction:column;align-items:center;text-align:center;padding:18px 0;
   border-top:1px solid var(--line);animation:ui-rise .65s cubic-bezier(.22,.61,.36,1) both}
 .st1{animation-delay:.30s}.st2{animation-delay:.40s}.st3{animation-delay:.50s}
 .study:last-child{border-bottom:1px solid var(--line)}
-.who-head{display:flex;align-items:center;gap:14px}
+.who{display:flex;flex-direction:column;align-items:center;width:100%}
+.who-head{display:flex;flex-direction:column;align-items:center;gap:8px;max-width:1000px;margin:0 auto}
 .who-head .icon{color:var(--muted)}
-.who h2{font-size:30px;line-height:1.15;letter-spacing:-.015em;margin:0;font-weight:730}
-.who h2 span{color:var(--muted);font-weight:480}
-.who p{font-size:12.5px;text-transform:uppercase;letter-spacing:.11em;color:var(--muted);
-  margin:7px 0 0;font-weight:650}
-.signs{display:flex;gap:30px;justify-content:flex-end;align-items:baseline}
-.sign{display:flex;align-items:baseline;gap:8px;font-size:18px;color:var(--fg)}
-.sign b{font-size:27px;line-height:1;font-weight:750;
-  animation:ui-pop .45s cubic-bezier(.34,1.56,.64,1) both}
-.st1 .sign b{animation-delay:.44s}
-.st2 .sign b{animation-delay:.54s}
-.st3 .sign b{animation-delay:.64s}
-.sign b.plus{color:var(--accent)}
-.sign b.minus{color:var(--accent2)}
+.who h2{font-size:26px;line-height:1.2;letter-spacing:-.015em;margin:0;font-weight:720;text-align:center;text-wrap:balance}
+.who p{font-size:12px;line-height:1.35;color:var(--muted);margin:8px 0 0;font-weight:500;text-align:center}
 </style>
 <script>
   if (window.__SLIDEUI && window.__SLIDEUI.showAll) document.documentElement.classList.add("show-all");
 </script>
 </head>
 <body>
-<div class="slide-layout"><section class="slide build" data-steps="1">
+<!-- SPEAKER NOTES:
+Ostic et al. (2022): oil and gas exports and GDP growth go with higher CO2, FDI with lower. Yusuf et al. (2020): GDP growth and energy use go with higher GHG in African OPEC economies. Kahia et al. (2019): economic output goes with higher CO2, while FDI, renewable energy and trade go with lower emissions in MENA.
+-->
+<div class="slide-layout"><section class="slide build" data-steps="2">
   <p class="kicker">03 / Literature review</p>
   <h1>The evidence closest to OPEC.</h1>
-  <p class="lead">The nearest empirical reference for this panel.</p>
+  <p class="lead">What the nearest studies find — and where they stop.</p>
 
   <div class="body">
     <div class="studies">
       <div class="study st1">
         <div class="who">
-          <div class="who-head"><svg class="icon lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><h2>Ostic et al. <span>2022</span></h2></div>
-          <p>OPEC · GMM + FMOLS</p>
-        </div>
-        <div class="signs">
-          <span class="sign"><b class="plus">+</b> Exports</span>
-          <span class="sign"><b class="plus">+</b> Growth</span>
-          <span class="sign"><b class="minus">−</b> FDI</span>
+          <div class="who-head"><svg class="icon lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><h2>Exports and growth go with higher emissions; FDI goes with lower.</h2></div>
+          <p>Ostic et al. (2022) · OPEC · GMM + FMOLS</p>
         </div>
       </div>
 
       <div class="study st2">
         <div class="who">
-          <div class="who-head"><svg class="icon lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg><h2>Yusuf et al. <span>2020</span></h2></div>
-          <p>African OPEC · Panel ARDL</p>
-        </div>
-        <div class="signs">
-          <span class="sign"><b class="plus">+</b> Growth</span>
-          <span class="sign"><b class="plus">+</b> Energy</span>
+          <div class="who-head"><svg class="icon lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg><h2>Growth and energy use go with higher emissions.</h2></div>
+          <p>Yusuf et al. (2020) · African OPEC · Panel ARDL</p>
         </div>
       </div>
 
       <div class="study st3">
         <div class="who">
-          <div class="who-head"><svg class="icon lg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.9 2.5 15.1 0 18M12 3c-2.5 2.9-2.5 15.1 0 18"/></svg><h2>Kahia et al. <span>2019</span></h2></div>
-          <p>MENA · Selected countries</p>
-        </div>
-        <div class="signs">
-          <span class="sign"><b class="plus">+</b> Output</span>
-          <span class="sign"><b class="minus">−</b> FDI</span>
-          <span class="sign"><b class="minus">−</b> Trade</span>
+          <div class="who-head"><svg class="icon lg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.9 2.5 15.1 0 18M12 3c-2.5 2.9-2.5 15.1 0 18"/></svg><h2>Output goes with higher emissions; FDI, renewables and trade with lower.</h2></div>
+          <p>Kahia et al. (2019) · MENA · selected countries</p>
         </div>
       </div>
     </div>
   </div>
 
   <div class="takeaway" data-step="1"><b>Energy and growth repeat.</b> FDI and trade do not.</div>
-  <p class="source">Ostic et al. (2022) · Yusuf et al. (2020) · Kahia et al. (2019).</p>
+  <p class="source">Paper §2.1 — representative studies; authors and methods are listed under each finding.</p>
 </section></div>
 <script>
 (function(){
-  document.documentElement.classList.add("counting");
   var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   document.querySelectorAll("[data-count]").forEach(function(el){
     var raw = el.getAttribute("data-count");
     var target = parseFloat(raw);
     var dec = (raw.split(".")[1] || "").length;
     var plus = el.hasAttribute("data-plus");
-    var delay = Number(el.getAttribute("data-count-delay") || 0);
     var minus = target < 0 ? "−" : (plus ? "+" : "");
     function fmt(v){ return minus + Math.abs(v).toFixed(dec); }
-    if (reduce) { el.textContent = fmt(target); el.style.opacity = "1"; return; }
+    if (reduce) { el.textContent = fmt(target); return; }
     var start = null, dur = 900;
     function tick(now){
       if (!start) start = now;
@@ -151,8 +125,7 @@ html.show-all .step-hidden{visibility:visible!important;opacity:1!important}
       el.textContent = fmt(target * e);
       if (p < 1) requestAnimationFrame(tick); else el.textContent = fmt(target);
     }
-    function begin(){ el.style.opacity = "1"; requestAnimationFrame(tick); }
-    if (delay) setTimeout(begin, delay); else begin();
+    requestAnimationFrame(tick);
   });
 })();
 </script>

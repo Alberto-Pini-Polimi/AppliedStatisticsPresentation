@@ -59,17 +59,11 @@ html.show-all .step-hidden{visibility:visible!important;opacity:1!important}
 
 .scales{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:44px;
   align-content:center;flex:1;padding-top:10px}
-.scale{position:relative;border-top:1px solid var(--line);padding-top:36px;
-  animation:ui-rise .7s cubic-bezier(.22,.61,.36,1) both}
-.scale:nth-of-type(1){animation-delay:.32s}
-.scale:nth-of-type(2){animation-delay:.40s}
-.scale:nth-of-type(3){animation-delay:.48s}
+.scale{position:relative;border-top:1px solid var(--line);padding-top:36px}
+.scale.step-visible .dot{animation:ui-pop .55s cubic-bezier(.34,1.56,.64,1) both}
+.scale.step-visible .head .icon{animation:ui-pop .5s cubic-bezier(.34,1.56,.64,1) .08s both}
 .dot{position:absolute;top:-8px;left:0;width:15px;height:15px;border-radius:50%;
-  background:var(--accent);border:3px solid #fff;box-shadow:0 0 0 1px var(--line);
-  animation:ui-pop .55s cubic-bezier(.34,1.56,.64,1) both}
-.scale:nth-of-type(1) .dot{animation-delay:.42s}
-.scale:nth-of-type(2) .dot{animation-delay:.50s}
-.scale:nth-of-type(3) .dot{animation-delay:.58s}
+  background:var(--accent);border:3px solid #fff;box-shadow:0 0 0 1px var(--line)}
 .scale.s2 .dot{background:#557b91}
 .scale.s3 .dot{background:var(--accent2)}
 .scale .num{font-size:13px;letter-spacing:.12em;color:var(--muted);font-weight:650}
@@ -92,7 +86,7 @@ html.show-all .step-hidden{visibility:visible!important;opacity:1!important}
 </script>
 </head>
 <body>
-<div class="slide-layout"><section class="slide build" data-steps="1">
+<div class="slide-layout"><section class="slide build" data-steps="4">
   <p class="kicker">03 / Literature review</p>
   <h1>One question, many settings.</h1>
   <p class="lead">The same four drivers, studied at three different scales.</p>
@@ -104,21 +98,21 @@ html.show-all .step-hidden{visibility:visible!important;opacity:1!important}
 
   <div class="body">
     <div class="scales">
-      <div class="scale s1">
+      <div class="scale s1" data-step="1">
         <span class="dot"></span>
         <div class="num">01</div>
         <div class="head"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.9 2.5 15.1 0 18M12 3c-2.5 2.9-2.5 15.1 0 18"/></svg><h2>Country</h2></div>
         <p>Single cases, local context.<br>China · Kuwait · Pakistan</p>
       </div>
 
-      <div class="scale s2">
+      <div class="scale s2" data-step="2">
         <span class="dot"></span>
         <div class="num">02</div>
         <div class="head"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/></svg><h2>Region</h2></div>
         <p>Panels, mixed signs.<br>MENA · BRICS · Sub-Saharan Africa</p>
       </div>
 
-      <div class="scale s3">
+      <div class="scale s3" data-step="3">
         <span class="dot"></span>
         <div class="num">03</div>
         <div class="head"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 6.2 6 10.5A6 6 0 0 1 6 13.5C6 9.2 12 3 12 3Z"/></svg><h2>OPEC</h2></div>
@@ -127,7 +121,6 @@ html.show-all .step-hidden{visibility:visible!important;opacity:1!important}
     </div>
   </div>
 
-  <div class="takeaway" data-step="1"><b>The variables travel.</b> The conclusions do not.</div>
   <p class="source">Paper §2.1 — review of previous empirical studies. Photo: S. Lesbats / IFREMER (CC BY 4.0), cropped.</p>
 </section></div>
 <script>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>What the paper adds</title>
+<title>What this adds</title>
 <link rel="stylesheet" href="slideui.css">
 <script src="slideui.js" defer></script>
 <style>:root{
@@ -13,7 +13,6 @@
 }
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:#f1f5f9}
-html.counting [data-count]{opacity:0}
 .slide-layout{position:absolute;left:50%;top:50%;width:1280px;height:720px;
   transform:translate(-50%,-50%) scale(var(--slide-scale,1));transform-origin:center;
   overflow:hidden;background:var(--bg);color:var(--fg);font-family:var(--font);
@@ -53,44 +52,44 @@ html.show-all .step-hidden{visibility:visible!important;opacity:1!important}
   .kicker,h1,.lead,.source,.hero,.scale,.sign-row,.study,.gap,.paper,.metric,.col,.col li,.icon{
     animation:none!important;transition:none!important}
   .build [data-step]{transition:none!important}
-  .takeaway:before,.hero img{transition:none!important;animation:none!important}
-  .mark,.dot,.sign b{animation:none!important}
 }
 
-.adds{display:grid;grid-template-columns:1fr 1fr;gap:76px;flex:1;align-items:center}
+.adds{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:stretch;margin:auto 0}
+.col{position:relative;z-index:1;border-radius:18px;padding:26px 30px;overflow:hidden;
+  border:1px solid var(--line)}
+.col.add{background:linear-gradient(180deg,#f7faf9,#ffffff);border-color:#e1ebe6;
+  border-top:2px solid var(--accent)}
+.col.not{background:linear-gradient(180deg,#fbf8f6,#ffffff);border-color:#f0e4df;
+  border-top:2px solid var(--accent2)}
 .col h2{display:flex;align-items:center;gap:8px;font-size:13px;letter-spacing:.14em;
-  text-transform:uppercase;font-weight:700;margin:0 0 22px;
-  animation:ui-rise .55s cubic-bezier(.22,.61,.36,1) .26s both}
+  text-transform:uppercase;font-weight:700;margin:0 0 22px}
 .col h2 .icon{width:18px;height:18px}
+.head-icon path{stroke-dasharray:1;stroke-dashoffset:1}
+.adds.step-visible .add .head-icon path{animation:ui-draw .7s cubic-bezier(.22,.61,.36,1) .42s both}
+.col.not.step-visible .head-icon path{animation:ui-draw .7s cubic-bezier(.22,.61,.36,1) .18s both}
+html.show-all .head-icon path{stroke-dashoffset:0!important;animation:none!important}
 .col.add h2{color:var(--accent)}
 .col.not h2{color:var(--accent2)}
 .col ul{list-style:none;padding:0;margin:0}
 .col li{font-size:26px;line-height:1.35;padding:15px 0;border-top:1px solid var(--line);
-  font-weight:620;letter-spacing:-.01em;
-  animation:ui-rise .55s cubic-bezier(.22,.61,.36,1) both}
+  font-weight:620;letter-spacing:-.01em}
 .col li:last-child{border-bottom:1px solid var(--line)}
 .col.not li{color:var(--muted);font-weight:500}
-.add li:nth-child(1){animation-delay:.36s}
-.add li:nth-child(2){animation-delay:.44s}
-.add li:nth-child(3){animation-delay:.52s}
-.not li:nth-child(1){animation-delay:.42s}
-.not li:nth-child(2){animation-delay:.50s}
-.not li:nth-child(3){animation-delay:.58s}
 </style>
 <script>
   if (window.__SLIDEUI && window.__SLIDEUI.showAll) document.documentElement.classList.add("show-all");
 </script>
 </head>
 <body>
-<div class="slide-layout"><section class="slide build" data-steps="1">
+<div class="slide-layout"><section class="slide build" data-steps="2">
   <p class="kicker">06 / Concluding remarks</p>
   <h1>What this adds — and what it does not.</h1>
   <p class="lead">One panel. Two horizons. A careful reading.</p>
 
   <div class="body">
-    <div class="adds">
+    <div class="adds" data-step="1">
       <div class="col add">
-        <h2><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>Adds</h2>
+        <h2><svg class="icon head-icon" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="m4 12 5 5L20 6"/></svg>Adds</h2>
         <ul>
           <li>An OPEC-only panel</li>
           <li>Short run vs long run</li>
@@ -98,8 +97,8 @@ html.show-all .step-hidden{visibility:visible!important;opacity:1!important}
         </ul>
       </div>
 
-      <div class="col not">
-        <h2><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>Does not</h2>
+      <div class="col not" data-step="2">
+        <h2><svg class="icon head-icon" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M6 6l12 12M18 6 6 18"/></svg>Does not</h2>
         <ul>
           <li>Prove causality</li>
           <li>Resolve the FDI effect</li>
@@ -109,22 +108,19 @@ html.show-all .step-hidden{visibility:visible!important;opacity:1!important}
     </div>
   </div>
 
-  <div class="takeaway" data-step="1"><b>Growth and fossil-fuel energy are linked to higher emissions;</b> trade to lower. FDI stays open.</div>
   <p class="source">Paper §6.1 — concluding remarks.</p>
 </section></div>
 <script>
 (function(){
-  document.documentElement.classList.add("counting");
   var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   document.querySelectorAll("[data-count]").forEach(function(el){
     var raw = el.getAttribute("data-count");
     var target = parseFloat(raw);
     var dec = (raw.split(".")[1] || "").length;
     var plus = el.hasAttribute("data-plus");
-    var delay = Number(el.getAttribute("data-count-delay") || 0);
     var minus = target < 0 ? "−" : (plus ? "+" : "");
     function fmt(v){ return minus + Math.abs(v).toFixed(dec); }
-    if (reduce) { el.textContent = fmt(target); el.style.opacity = "1"; return; }
+    if (reduce) { el.textContent = fmt(target); return; }
     var start = null, dur = 900;
     function tick(now){
       if (!start) start = now;
@@ -133,8 +129,7 @@ html.show-all .step-hidden{visibility:visible!important;opacity:1!important}
       el.textContent = fmt(target * e);
       if (p < 1) requestAnimationFrame(tick); else el.textContent = fmt(target);
     }
-    function begin(){ el.style.opacity = "1"; requestAnimationFrame(tick); }
-    if (delay) setTimeout(begin, delay); else begin();
+    requestAnimationFrame(tick);
   });
 })();
 </script>

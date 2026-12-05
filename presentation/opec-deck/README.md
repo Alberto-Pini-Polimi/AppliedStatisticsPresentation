@@ -19,13 +19,13 @@ Open `presentation/opec-deck/` with `presentation/pmaker.html`.
 
 - `03-literature/01-literature-landscape.html` — single-country, regional and OPEC-focused evidence, with a gas-flaring photograph.
 - `03-literature/02-where-evidence-splits.html` — which signs are settled and which are contested.
-- `03-literature/03-closest-evidence.html` — Ostic et al. (2022), Yusuf et al. (2020), Kahia et al. (2019).
+- `03-literature/03-closest-evidence.html` — what the closest studies find, with authors and methods in small type.
 - `03-literature/04-research-gap.html` — four gaps and the design that answers them.
 
 ### 6. Concluding remarks — Mattia
 
-- `06-conclusions/01-long-run-findings.html` — long-run coefficients, short-run dynamics, adjustment.
-- `06-conclusions/02-contribution-takeaway.html` — contribution, limits of the claims, central message.
+- `06-conclusions/01-long-run-findings.html` — the direction of the long-run evidence and the policy balance.
+- `06-conclusions/02-contribution-takeaway.html` — contribution and limits of the claims, in two separate cards.
 
 The remaining sections (02, 04, 05, 07, 08) follow the same convention: a two-digit folder prefix and slides numbered from `01` inside each folder.
 
@@ -41,8 +41,10 @@ The literature opener uses a CC BY 4.0 photograph. Full attribution and the sour
 
 - Titles, rows and cards enter with a short staggered fade-and-rise.
 - Dots, signs and key icons pop in; the photograph has a slow zoom.
-- The panel metrics and the long-run coefficients count up once, then settle.
-- The takeaway is the only build on each slide: it rises in and its accent bar grows.
+- The panel metrics count up once, then settle.
+- Builds drive the literature scales, the concluding evidence and the takeaway. On the concluding slide, the balance scale tilts, then levels and pulses as the policy statement appears.
+- The contribution slide reveals the green “Adds” card first, then the red “Does not” card; the check/x icons draw with each card.
+- A gold sparkle marks the new FDI result; the sparkle, scale weights and halo keep a slow breathing loop.
 - Icons are inline line SVGs, 16–26 px, in the deck's teal/coral palette.
 
 Only revealable content has consecutive `data-step` values. Static titles and section labels remain visible. Reduced-motion preferences disable the entrance, count-up and bar animations.
