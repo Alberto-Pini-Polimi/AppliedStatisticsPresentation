@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One long-run relationship</title>
+<link rel="stylesheet" href="slideui.css">
+<script src="slideui.js" defer></script>
+<style>:root{
+  --bg:#ffffff; --fg:#11151b; --muted:#5b6472; --line:#e2e6ec;
+  --accent:#16786e; --accent2:#b8563c; --card:#f5f8fb; --cardline:#dce2ea;
+  --font:"Inter","Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#f1f5f9}
+.slide-layout{position:absolute;left:50%;top:50%;width:1280px;height:720px;
+  transform:translate(-50%,-50%) scale(var(--slide-scale,1));transform-origin:center;
+  overflow:hidden;background:var(--bg);color:var(--fg);font-family:var(--font);
+  -webkit-font-smoothing:antialiased}
+.slide{width:100%;height:100%;padding:34px 52px 54px;display:flex;flex-direction:column}
+.kicker{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+  font-weight:650;margin:0 0 10px;animation:ui-rise .55s cubic-bezier(.22,.61,.36,1) .04s both}
+h1{font-size:49px;line-height:1.07;letter-spacing:-.02em;font-weight:760;margin:0 0 16px;
+  animation:ui-rise .7s cubic-bezier(.22,.61,.36,1) .1s both}
+.lead{font-size:24px;line-height:1.35;color:var(--muted);margin:0 0 24px;max-width:1020px;
+  animation:ui-rise .7s cubic-bezier(.22,.61,.36,1) .18s both}
+.body{flex:1;min-height:0;display:flex;flex-direction:column}
+.icon{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;
+  stroke-linecap:round;stroke-linejoin:round}
+.takeaway{border-left:0;background:var(--card);border-radius:0 12px 12px 0;
+  padding:16px 24px 16px 29px;font-size:23px;line-height:1.35;margin:20px 0 0;
+  max-width:none;text-align:left;color:var(--fg);font-weight:400;position:relative}
+.takeaway:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;
+  background:var(--accent);border-radius:6px 0 0 6px;transform:scaleY(0);transform-origin:top;
+  transition:transform .5s cubic-bezier(.22,.61,.36,1) .05s}
+.takeaway.step-visible:before{transform:scaleY(1)}
+html.show-all .takeaway:before{transform:scaleY(1)}
+.takeaway b{color:var(--accent)}
+.source{position:absolute;left:52px;right:118px;bottom:12px;font-size:12.5px;color:var(--muted);
+  line-height:1.3;animation:ui-rise .55s ease .8s both}
+.build [data-step]{opacity:0;transform:translateY(14px);
+  transition:opacity .55s cubic-bezier(.22,.61,.36,1),transform .55s cubic-bezier(.22,.61,.36,1)}
+.build [data-step].step-visible{opacity:1;transform:none}
+html.show-all .build [data-step]{opacity:1!important;transform:none!important;transition:none!important}
+html.show-all .step-hidden{visibility:visible!important;opacity:1!important}
+@keyframes ui-rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes ui-pop{from{opacity:0;transform:scale(.55)}to{opacity:1;transform:scale(1)}}
+@keyframes ui-draw{to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){
+  .kicker,h1,.lead,.source,[class*=row],[class*=card],[class*=cell],[class*=metric]{animation:none!important}
+  .build [data-step]{transition:none!important}
+}
+/* ---- slide-specific ---- */
+.bnd{display:grid;grid-template-columns:1fr 352px;gap:46px;flex:1;min-height:0;align-items:start}
+.clabel{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);
+  font-weight:750;margin:0 0 2px}
+.scale{width:100%;height:auto;display:block;overflow:visible}
+.verdict{display:flex;align-items:center;gap:13px;margin-top:10px;background:rgba(22,120,110,.07);
+  border:1px solid #d6e6e2;border-radius:12px;padding:13px 18px;font-size:19px;line-height:1.35}
+.verdict .icon{color:var(--accent);width:24px;height:24px}
+.verdict b{color:var(--accent);font-weight:700}
+.cv{min-width:0}
+.cvl{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);
+  font-weight:750;margin:0 0 8px}
+table.cvt{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.cvt thead th{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
+  font-weight:650;text-align:right;padding:0 0 9px;border-bottom:2px solid var(--line)}
+.cvt thead th:first-child{text-align:left}
+.cvt td{font-size:19px;line-height:1.2;padding:10px 0;border-bottom:1px solid var(--line);
+  text-align:right;font-variant-numeric:tabular-nums}
+.cvt td:first-child{text-align:left;font-weight:600}
+.cvt tr.hl td{background:var(--card);color:var(--accent);font-weight:750}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{font-size:13.5px;font-weight:600;color:var(--fg);background:var(--card);
+  border:1px solid var(--cardline);border-radius:999px;padding:5px 12px;
+  font-variant-numeric:tabular-nums}
+</style>
+<script>
+  if (window.__SLIDEUI && window.__SLIDEUI.showAll) document.documentElement.classList.add("show-all");
+</script>
+</head>
+<body>
+<!-- SPEAKER NOTES:
+The bounds test compares an F statistic with two critical bounds, and only a value above the upper bound counts as cointegration. Here F = 4.1876 against a 1% upper bound of 3.99, so the authors conclude a long-run relationship. Say that the test establishes existence, not the size of any coefficient.
+-->
+<div class="slide-layout"><section class="slide build" data-steps="3">
+  <p class="kicker">05 / Results and discussion</p>
+  <h1>One long-run relationship exists.</h1>
+  <p class="lead">Bounds test on the levels of the five series — Pesaran et al. (2001).</p>
+
+  <div class="body">
+    <div class="bnd">
+      <div>
+        <p class="clabel">F statistic against the 1% critical bound</p>
+        <svg class="scale" viewBox="0 0 700 184" role="img"
+             aria-label="F statistic 4.1876 lies to the right of the 1 percent upper bound of 3.99">
+          <line x1="40" y1="146" x2="660" y2="146" stroke="#c9d2dc" stroke-width="1.8"/>
+          <line x1="40" y1="146" x2="40" y2="153" stroke="#c9d2dc" stroke-width="1.5"/>
+          <line x1="164" y1="146" x2="164" y2="153" stroke="#c9d2dc" stroke-width="1.5"/>
+          <line x1="288" y1="146" x2="288" y2="153" stroke="#c9d2dc" stroke-width="1.5"/>
+          <line x1="412" y1="146" x2="412" y2="153" stroke="#c9d2dc" stroke-width="1.5"/>
+          <line x1="536" y1="146" x2="536" y2="153" stroke="#c9d2dc" stroke-width="1.5"/>
+          <line x1="660" y1="146" x2="660" y2="153" stroke="#c9d2dc" stroke-width="1.5"/>
+          <text x="40" y="172" font-size="12.5" fill="#5b6472" text-anchor="middle">0</text>
+          <text x="164" y="172" font-size="12.5" fill="#5b6472" text-anchor="middle">1</text>
+          <text x="288" y="172" font-size="12.5" fill="#5b6472" text-anchor="middle">2</text>
+          <text x="412" y="172" font-size="12.5" fill="#5b6472" text-anchor="middle">3</text>
+          <text x="536" y="172" font-size="12.5" fill="#5b6472" text-anchor="middle">4</text>
+          <text x="654" y="172" font-size="12.5" fill="#5b6472" text-anchor="middle">5</text>
+          <g data-step="1">
+            <rect x="40" y="102" width="519" height="26" rx="5" fill="#16786e" opacity=".16"/>
+            <rect x="40" y="102" width="519" height="26" rx="5" fill="none" stroke="#16786e"
+                  stroke-width="1.4" opacity=".55"/>
+            <circle cx="559" cy="115" r="5.5" fill="#16786e"/>
+            <text x="40" y="86" font-size="26" font-weight="750" fill="#11151b"
+                  font-family="Inter, Helvetica, Arial, sans-serif">F = 4.1876</text>
+          </g>
+          <line x1="535" y1="64" x2="535" y2="154" stroke="#b8563c" stroke-width="2" stroke-dasharray="6 5"/>
+          <text x="546" y="80" font-size="12.5" fill="#b8563c" font-weight="650">1% upper bound</text>
+          <text x="546" y="95" font-size="12.5" fill="#b8563c" font-weight="650">3.99</text>
+        </svg>
+        <div class="verdict" data-step="2">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+          <span><b>Above the 1% upper bound</b> — a long-run relationship is supported over the study period.</span>
+        </div>
+      </div>
+
+      <aside class="cv">
+        <p class="cvl">Critical values of the bounds test</p>
+        <table class="cvt">
+          <thead><tr><th>Significance</th><th>Lower I(0)</th><th>Upper I(1)</th></tr></thead>
+          <tbody>
+            <tr><td>10%</td><td>1.99</td><td>2.94</td></tr>
+            <tr><td>5%</td><td>2.27</td><td>3.28</td></tr>
+            <tr class="hl"><td>1%</td><td>2.88</td><td>3.99</td></tr>
+          </tbody>
+        </table>
+        <div class="chips">
+          <span class="chip">k = (4, 392)</span>
+          <span class="chip">Chi-square 16.751***</span>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <div class="takeaway" data-step="3"><b>Cointegrated at 1%</b> — F = 4.1876 clears the 1% upper bound of 3.99, so the long-run estimates are meaningful.</div>
+  <p class="source">Paper Table 5 (§4.4).</p>
+</section></div>
+
+</body>
+</html>

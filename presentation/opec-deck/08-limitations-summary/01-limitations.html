@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What the design cannot settle</title>
+<link rel="stylesheet" href="slideui.css">
+<script src="slideui.js" defer></script>
+<style>:root{
+  --bg:#ffffff; --fg:#11151b; --muted:#5b6472; --line:#e2e6ec;
+  --accent:#16786e; --accent2:#b8563c; --card:#f5f8fb; --cardline:#dce2ea;
+  --font:"Inter","Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#f1f5f9}
+.slide-layout{position:absolute;left:50%;top:50%;width:1280px;height:720px;
+  transform:translate(-50%,-50%) scale(var(--slide-scale,1));transform-origin:center;
+  overflow:hidden;background:var(--bg);color:var(--fg);font-family:var(--font);
+  -webkit-font-smoothing:antialiased}
+.slide{width:100%;height:100%;padding:34px 52px 54px;display:flex;flex-direction:column}
+.kicker{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+  font-weight:650;margin:0 0 10px;animation:ui-rise .55s cubic-bezier(.22,.61,.36,1) .04s both}
+h1{font-size:49px;line-height:1.07;letter-spacing:-.02em;font-weight:760;margin:0 0 16px;
+  animation:ui-rise .7s cubic-bezier(.22,.61,.36,1) .1s both}
+.lead{font-size:24px;line-height:1.35;color:var(--muted);margin:0 0 24px;max-width:1020px;
+  animation:ui-rise .7s cubic-bezier(.22,.61,.36,1) .18s both}
+.body{flex:1;min-height:0;display:flex;flex-direction:column}
+.icon{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;
+  stroke-linecap:round;stroke-linejoin:round}
+.icon.sm{width:18px;height:18px}
+.icon.lg{width:26px;height:26px}
+.takeaway{border-left:0;background:var(--card);border-radius:0 12px 12px 0;
+  padding:16px 24px 16px 29px;font-size:23px;line-height:1.35;margin:20px 0 0;
+  max-width:none;text-align:left;color:var(--fg);font-weight:400;position:relative}
+.takeaway:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;
+  background:var(--accent);border-radius:6px 0 0 6px;transform:scaleY(0);transform-origin:top;
+  transition:transform .5s cubic-bezier(.22,.61,.36,1) .05s}
+.takeaway.step-visible:before{transform:scaleY(1)}
+html.show-all .takeaway:before{transform:scaleY(1)}
+.takeaway b{color:var(--accent)}
+.source{position:absolute;left:52px;right:118px;bottom:12px;font-size:12.5px;color:var(--muted);
+  line-height:1.3;animation:ui-rise .55s ease .8s both}
+.build [data-step]{opacity:0;transform:translateY(14px);
+  transition:opacity .55s cubic-bezier(.22,.61,.36,1),transform .55s cubic-bezier(.22,.61,.36,1)}
+.build [data-step].step-visible{opacity:1;transform:none}
+html.show-all .build [data-step]{opacity:1!important;transform:none!important;transition:none!important}
+html.show-all .step-hidden{visibility:visible!important;opacity:1!important}
+@keyframes ui-rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes ui-pop{from{opacity:0;transform:scale(.55)}to{opacity:1;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){
+  .kicker,h1,.lead,.source,.rec,.card,.pcard,.lim,.item,.chip,.evi,.ctx,.caveat,.cav,.strip{
+    animation:none!important;transition:none!important}
+  .build [data-step]{transition:none!important}
+}
+
+.lims{display:flex;flex-direction:column;justify-content:center}
+.lim{display:grid;grid-template-columns:38px 236px 1fr;gap:16px;align-items:center;
+  padding:9px 0;border-top:1px solid var(--line)}
+.lim:last-child{border-bottom:1px solid var(--line)}
+.ic{width:38px;height:38px;border-radius:10px;background:var(--card);border:1px solid var(--cardline);
+  display:flex;align-items:center;justify-content:center;color:var(--muted)}
+.ic .icon{width:19px;height:19px}
+.lim h2{font-size:21px;line-height:1.2;letter-spacing:-.015em;margin:0;font-weight:720}
+.lim p{font-size:18.5px;line-height:1.35;color:var(--muted);margin:0}
+.cav{margin-top:16px;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;
+  background:linear-gradient(180deg,#fbf6f4,#ffffff);border:1px solid #efdfd8;
+  border-radius:14px;padding:12px 20px}
+.cav .cic{width:40px;height:40px;border-radius:11px;background:#ffffff;border:1px solid #efdfd8;
+  display:flex;align-items:center;justify-content:center;color:var(--accent2);flex:none}
+.cav-k{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent2);
+  font-weight:800;margin:0 0 3px}
+.cav p{font-size:18px;line-height:1.36;margin:0}
+.cav b{color:var(--accent2)}
+</style>
+<script>
+  if (window.__SLIDEUI && window.__SLIDEUI.showAll) document.documentElement.classList.add("show-all");
+</script>
+</head>
+<body>
+<!-- SPEAKER NOTES:
+Four limits, all from the authors' own §1.4: measurement error in GHG, energy use and FDI; uneven recording and reporting across members; omitted determinants that the specification cannot hold; and uncertainty that survives even the robust methods. Then the caveat that matters most for this audience: the data are observational, and the authors say endogeneity and reverse causality — especially between growth and emissions — cannot be completely ruled out. So the estimates are associations, not established causes.
+-->
+<div class="slide-layout"><section class="slide build" data-steps="4">
+  <p class="kicker">08 / Limitations and summary</p>
+  <h1>What the design cannot settle.</h1>
+  <p class="lead">The authors' own list, before the results are read as proof.</p>
+
+  <div class="body">
+    <div class="lims">
+      <div class="lim" data-step="1">
+        <span class="ic"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.5"/></svg></span>
+        <h2>Measurement error</h2>
+        <p>GHG, energy use and FDI may be measured with error across countries.</p>
+      </div>
+
+      <div class="lim" data-step="1">
+        <span class="ic"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/></svg></span>
+        <h2>Uneven reporting</h2>
+        <p>Recording and reporting differ across members, so data quality is uneven.</p>
+      </div>
+
+      <div class="lim" data-step="2">
+        <span class="ic"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/><path d="M8 11h6"/></svg></span>
+        <h2>Omitted variables</h2>
+        <p>Specification may miss determinants of emissions, which can bias the estimates.</p>
+      </div>
+
+      <div class="lim" data-step="2">
+        <span class="ic"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg></span>
+        <h2>Residual uncertainty</h2>
+        <p>Robust methods reduce the noise, but some uncertainty always remains.</p>
+      </div>
+    </div>
+
+    <div class="cav" data-step="3">
+      <span class="cic"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13-5.7"/><path d="M20 12a8 8 0 0 1-13 5.7"/><path d="M17 3v4.2h-4.2M7 21v-4.2h4.2"/></svg></span>
+      <div>
+        <p class="cav-k">Causality caveat</p>
+        <p>The data are observational: the authors state that endogeneity and reverse causality cannot be completely ruled out, so the estimates read as <b>associations</b>, not established causes.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="takeaway" data-step="4"><b>Bounded, not void</b> — the caveats limit what the numbers may be used to claim, not what they show.</div>
+  <p class="source">Paper §1.4 — Limitations.</p>
+</section></div>
+</body>
+</html>

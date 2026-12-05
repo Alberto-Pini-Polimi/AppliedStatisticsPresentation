@@ -1,50 +1,136 @@
 # OPEC Applied Statistics presentation deck
 
-Open `presentation/opec-deck/` with `presentation/pmaker.html`.
+Open `presentation/pmaker.html` in Chrome/Edge/Brave, choose **Open folder** and select this
+`opec-deck/` folder, then use **Present**/**Export**.
 
-## Slide order
+`STYLE_GUIDE.md` is the binding design/content contract for every slide in this folder: copy its
+head skeleton and canvas budget when adding a slide. `../paper-text.txt` is a plain-text extract of
+the published PDF used to check every number on the slides.
+
+## Slide order (35 slides, 47:30 of speaking time)
 
 ### Opening
 
-- `00-opening/01-paper-title.html` — centered paper title and authors.
-- `00-opening/02-meet-the-team.html` — three presenter profiles, revealed one by one.
+| # | File | On screen | Speaker |
+|---:|---|---|---|
+| 1 | `00-opening/01-paper-title.html` | Paper title, authors, journal | Ali |
+| 2 | `00-opening/02-meet-the-team.html` | Three presenter cards (photo, ID, sections) | all |
 
 ### 1. Introduction — Ali
 
-- `01-introduction/01-research-question.html` — four dimensions examined in relation to GHG emissions.
-- `01-introduction/02-objectives.html` — three objectives: assess, distinguish, inform.
-- `01-introduction/03-study-scope.html` — sample, period, observations and data source.
+| # | File | On screen | Speaker |
+|---:|---|---|---|
+| 3 | `01-introduction/01-research-question.html` | Four drivers around GHG emissions | Ali |
+| 4 | `01-introduction/02-objectives.html` | From empirical evidence to policy implications | Ali |
+| 5 | `01-introduction/03-study-scope.html` | A 40-year panel of OPEC economies | Ali |
+
+### 2. Why OPEC member states? — Alberto
+
+| # | File | On screen | Speaker |
+|---:|---|---|---|
+| 6 | `02-why-opec/01-opec-in-energy-system.html` | Thirteen states, one shared tension (energy / development / environment) | Alberto |
+| 7 | `02-why-opec/02-why-this-case.html` | A unique case, for five reasons | Alberto |
+| 8 | `02-why-opec/03-opec-specific-perspective.html` | A long panel on one group, not a snapshot of many | Alberto |
 
 ### 3. Literature review and research gap — Mattia
 
-- `03-literature/01-literature-landscape.html` — single-country, regional and OPEC-focused evidence, with a gas-flaring photograph.
-- `03-literature/02-where-evidence-splits.html` — which signs are settled and which are contested.
-- `03-literature/03-closest-evidence.html` — what the closest studies find, with authors and methods in small type.
-- `03-literature/04-research-gap.html` — four gaps and the design that answers them.
+| # | File | On screen | Speaker |
+|---:|---|---|---|
+| 9 | `03-literature/01-literature-landscape.html` | One question, many settings (country / region / OPEC) | Mattia |
+| 10 | `03-literature/02-where-evidence-splits.html` | Energy and growth agree; FDI and trade do not | Mattia |
+| 11 | `03-literature/03-closest-evidence.html` | The evidence closest to OPEC | Mattia |
+| 12 | `03-literature/04-research-gap.html` | Four gaps. One panel. | Mattia |
+
+### 4. Methodology — Ali
+
+| # | File | On screen | Speaker |
+|---:|---|---|---|
+| 13 | `04-methodology/01-data-sample.html` | Twelve countries, forty years, 480 observations | Ali |
+| 14 | `04-methodology/02-variables.html` | Five variables with the paper's own definitions | Ali |
+| 15 | `04-methodology/03-model.html` | The estimating equation, term by term | Ali |
+| 16 | `04-methodology/04-why-panel-ardl.html` | Why panel ARDL fits here | Ali |
+| 17 | `04-methodology/05-preliminary-tests.html` | Four checks before the model | Ali |
+| 18 | `04-methodology/06-error-correction.html` | Levels for the long run, changes for the short run | Ali |
+
+### 5. Results and discussion — Ali
+
+| # | File | On screen | Speaker |
+|---:|---|---|---|
+| 19 | `05-results-discussion/01-descriptive-statistics.html` | Levels differ widely across member states (Table 2) | Ali |
+| 20 | `05-results-discussion/02-correlations.html` | Energy is the strongest correlation (Table 3) | Ali |
+| 21 | `05-results-discussion/03-unit-root.html` | FDI is stationary, the rest are not (Table 4) | Ali |
+| 22 | `05-results-discussion/04-cointegration.html` | One long-run relationship exists (Table 5) | Ali |
+| 23 | `05-results-discussion/05-short-run.html` | In the short run, little moves (Table 6) | Ali |
+| 24 | `05-results-discussion/06-long-run.html` | Three coefficients speak, FDI does not (Table 7) | Ali |
+| 25 | `05-results-discussion/07-short-vs-long-run.html` | Impulse now, structure later | Ali |
+| 26 | `05-results-discussion/08-literature-comparison.html` | The signs are familiar, the context is new | Ali |
+| 27 | `05-results-discussion/09-interpretation.html` | What the authors take from it (interdependence, inertia, coordination, EKC) | Ali |
 
 ### 6. Concluding remarks — Mattia
 
-- `06-conclusions/01-long-run-findings.html` — the direction of the long-run evidence and the policy balance.
-- `06-conclusions/02-contribution-takeaway.html` — contribution and limits of the claims, in two separate cards.
+| # | File | On screen | Speaker |
+|---:|---|---|---|
+| 28 | `06-conclusions/01-long-run-findings.html` | What the long run says; the policy balance | Mattia |
+| 29 | `06-conclusions/02-contribution-takeaway.html` | What this adds — and what it does not | Mattia |
 
-The remaining sections (02, 04, 05, 07, 08) follow the same convention: a two-digit folder prefix and slides numbered from `01` inside each folder.
+### 7. Policy recommendations — Alberto
 
-## Portraits and IDs
+| # | File | On screen | Speaker |
+|---:|---|---|---|
+| 30 | `07-policy-recommendations/01-energy-efficiency.html` | Squeeze emissions out of energy use | Alberto |
+| 31 | `07-policy-recommendations/02-clean-growth.html` | Decouple growth from emissions | Alberto |
+| 32 | `07-policy-recommendations/03-fdi-trade-renewables.html` | Investment, trade and renewables (FDI caveat on the slide) | Alberto |
 
-`00-opening/portraits/` already contains `alberto.jpg` and `mattia.jpg`; add `ali.jpg` to complete the team slide. The pmaker scans image files and inlines local image data into its slide iframes and exports.
+### 8. Limitations and summary — Ali
 
-## Image credits
+| # | File | On screen | Speaker |
+|---:|---|---|---|
+| 33 | `08-limitations-summary/01-limitations.html` | What the design cannot settle + causality caveat | Ali |
+| 34 | `08-limitations-summary/02-future-research.html` | Where the next study starts | Ali |
+| 35 | `08-limitations-summary/03-final-recap.html` | The whole study in one slide (30-second close) | Ali |
 
-The literature opener uses a CC BY 4.0 photograph. Full attribution and the source link are in `03-literature/assets/CREDITS.md`.
+## Design system
 
-## Motion and icons
+- One self-contained file per slide on a fixed **1280 × 720** canvas; Inter; teal `#16786e`
+  (positive / main), coral `#b8563c` (negative / counter), gold `#bd8b36`, blue-grey `#557b91`;
+  paper-white background, `--card` panels, 1 px `--line` rules.
+- Every slide: uppercase kicker with the chapter number, a claim headline, one muted lead line,
+  a purpose-built visual (table, coefficient rows, stat row, equation strip, flow, matrix, Venn,
+  threshold chart), a takeaway and a `.source` credit that cites the paper section/table.
+- Builds: `data-step` reveals are announced by the shared runtime; the highest step is declared in
+  `data-steps` on the section. The editor preview and **Export** show all steps; **Present** reveals
+  them with the arrow keys / click.
+- **Slide counter**: `slideui.js` draws the current/total number in the bottom-right of the canvas in
+  Present and in the exported file (big current number, small muted total), like the reference deck.
+  The editor preview does not draw it. `.source` lines stop at `right:118px` to clear it.
+- Icons are inline 24×24 line SVGs (stroke 1.8); no external images, fonts, scripts or CDNs on any
+  slide. The only local images are the team portraits and the CC BY 4.0 gas-flaring photograph.
+- Reduced-motion preferences disable the entrance animations, counters and build transitions.
 
-- Titles, rows and cards enter with a short staggered fade-and-rise.
-- Dots, signs and key icons pop in; the photograph has a slow zoom.
-- The panel metrics count up once, then settle.
-- Builds drive the literature scales, the concluding evidence and the takeaway. On the concluding slide, the balance scale tilts, then levels and pulses as the policy statement appears.
-- The contribution slide reveals the green “Adds” card first, then the red “Does not” card; the check/x icons draw with each card.
-- A gold sparkle marks the new FDI result; the sparkle, scale weights and halo keep a slow breathing loop.
-- Icons are inline line SVGs, 16–26 px, in the deck's teal/coral palette.
+## Assets and credits
 
-Only revealable content has consecutive `data-step` values. Static titles and section labels remain visible. Reduced-motion preferences disable the entrance, count-up and bar animations.
+- `00-opening/portraits/` has `alberto.jpg`, `mattia.jpg`; **`ali.jpg` is still missing** and the team
+  slide shows an empty circle and an `[ADD ID]` placeholder for Alieu Gibba.
+- `03-literature/assets/nkossa-flare.jpg` — gas flaring, N'Kossa platform, Congo; attribution and
+  license text in `03-literature/assets/CREDITS.md`.
+
+## Verification done
+
+- Every slide was rendered headless at 1280 × 720 (Chromium): no content below the 666 px content
+  line except the source credit, no horizontal overflow, no clipped text, no JS errors.
+- Every number on the new slides was checked against `../paper-text.txt` (Tables 2–7, §4.1–§4.5.2):
+  means/SD/min/max, correlations, unit-root orders, bounds-test F and critical values, short-run
+  and long-run coefficients with stars and standard errors.
+- Accuracy rules kept on the slides: FDI −0.4191 is shown as **negative but not significant**; the
+  correlation matrix is labelled as pairwise description, not ARDL; the short run qualifies that the
+  differenced regressors are insignificant at 10% while D(GHG)(−1) and the ECT are significant;
+  trade is a single `TRADE (% of GDP)` regressor; `lnGDPG` is logged GDP per capita; the EKC is
+  explicitly the authors' interpretation, not an estimated inverted U.
+
+## Still to do before the talk
+
+- [ ] Add `00-opening/portraits/ali.jpg` and Alieu's student ID on slide 2.
+- [ ] Open `pmaker.html`, walk the deck in **Present** (arrow keys through every build), then
+      **Export** and re-open `presentation.html` in a fresh tab.
+- [ ] Rehearse each block with the timings in `PRESENTATION_PLAN.md` (speaker handovers at the
+      chapter changes: 1→2 Alberto, 3→4 Ali, 5→6 Mattia, 6→7 Alberto, 7→8 Ali).

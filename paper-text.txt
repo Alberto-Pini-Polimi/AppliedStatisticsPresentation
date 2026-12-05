@@ -1,0 +1,1096 @@
+                                                                                                                        TYPE Original Research
+                                                                                                                        PUBLISHED 31 July 2024
+                                                                                                                        DOI 10.3389/frevc.2024.1428754
+
+
+
+
+                                                    Effect of energy consumption,
+OPEN ACCESS                                         foreign direct investment, and
+                                                    economic growth on greenhouse
+EDITED BY
+Jin Hooi Chan,
+University of Greenwich, United Kingdom
+
+REVIEWED BY
+Kashif Iqbal,
+                                                    gas emissions in OPEC member
+Shanghai Dianji University, China
+Muhammad Saeed Meo,
+Sunway University, Malaysia
+                                                    states: evidence from panel data
+*CORRESPONDENCE
+Alieu Gibba
+                                                    analysis
+   agibba1@gmail.com
+
+RECEIVED 07 May 2024
+ACCEPTED 16 July 2024
+                                                    Alieu Gibba1*, Lamin Jammeh1 and Mamadou Alieu Jallow2
+PUBLISHED 31 July 2024                              1
+                                                      Department of Economics and Finance, School of Business and Public Administration, University of
+CITATION                                            The Gambia, Kaniﬁng, Gambia, 2 Directorate of Planning and Quality Assurance, University of The
+Gibba A, Jammeh L and Jallow MA (2024)              Gambia, Kaniﬁng, Gambia
+Effect of energy consumption, foreign direct
+investment, and economic growth on
+greenhouse gas emissions in OPEC member
+states: evidence from panel data analysis.          Our paper explores the impact of energy consumption, foreign direct investment,
+Front. Environ. Econ. 3:1428754.                    and economic expansion on greenhouse gas emissions in OPEC member states.
+doi: 10.3389/frevc.2024.1428754                     A panel data of 12 out of 13 OPEC nations over the period 1983 to 2022 obtained
+COPYRIGHT                                           from the World Development Indicators is used. The autoregressive distributed
+© 2024 Gibba, Jammeh and Jallow. This is an
+                                                    lag simulation was adopted to determine the correlation among the series.
+open-access article distributed under the
+terms of the Creative Commons Attribution           Our estimations unveil that economic growth in the member states contributes
+License (CC BY). The use, distribution or           7.47 per cent to greenhouse gas emissions for every 1 percent increase, trade
+reproduction in other forums is permitted,
+                                                    ﬂow tends to reduce greenhouse gas emissions by 0.37 per cent for every 1
+provided the original author(s) and the
+copyright owner(s) are credited and that the        percent rise. Though the impact of foreign direct investment on greenhouse gas
+original publication in this journal is cited, in   emissions in the OPEC member states is negative, it is statistically insigniﬁcant.
+accordance with accepted academic practice.
+                                                    The positive association between energy consumption and greenhouse gas
+No use, distribution or reproduction is
+permitted which does not comply with these          emissions emphasizes the need for OPEC countries to move to cleaner energy
+terms.                                              sources in order to reduce environmental damage. A proactive approach
+                                                    to investing in clean technology is critical for governments and companies
+                                                    in OPEC countries. This includes supporting research and development of
+                                                    renewable energy sources, encouraging the adoption of environmentally-
+                                                    safe practices in industry and fostering innovation to promote sustainable
+                                                    development. Strict environmental standards for industries that contribute
+                                                    signiﬁcantly to greenhouse gas emissions should be adopted and enforced.
+                                                    This includes: Setting caps on emissions, advocating for cleaner production
+                                                    processes, and imposing penalties for non-compliance with environmental
+                                                    regulations. Sustainable practices should be encouraged through tax incentives,
+                                                    subsidies, and other ﬁnancial mechanisms designed to incentivized companies
+                                                    to adopt environmentally friendly processes. The implications of these ﬁndings
+                                                    for policymakers and future studies are discussed.
+
+                                                    KEYWORDS
+
+                                                    ARDL bound test, economic growth, energy consumption, environment, FDI,
+                                                    greenhouse gas, OPEC
+
+
+
+
+Frontiers in Environmental Economics                                      01                                                              frontiersin.org
+Gibba et al.                                                                                                             10.3389/frevc.2024.1428754
+
+
+
+
+1 Introduction                                                                sustainable and harmonious coexistence of economic prosperity
+                                                                              and environmental wellbeing. The core focus of our exploration
+    GDP growth is strongly associated to carbon emissions, mainly             is to analyze the correspondence between FDI, energy utilization,
+when relied on intensive energy utilization and fossil sources                gross domestic product (GDP) growth, and GHG emissions in
+for energy manufacturing (Nutá et al., 2024). The pursuit of                  OPEC economies. Through comprehensive panel data analysis
+economic advancement; a central goal for nations worldwide, has               spanning multiple years, this study aims to uncover empirical
+historically been linked with the use of energy resources and                 evidence that illuminates the intricate interplay of these variables.
+industrialization. As countries aim to enhance living standards               It seeks to not only understand the direct influence of FDI, GDP
+and the welfare of their citizens, they often look to attract foreign         expansion, and energy consumption on GHG emissions, but also
+direct investment (FDI) to drive their economies. However, this               identify potential trade-offs or synergies between these drivers of
+pursuit of prosperity has come at a cost, particularly in terms               development and environmental preservation.
+of increased greenhouse gas (GHG) emissions. In an era marked                      The impact of FDI inflows in relation to GHG emissions has
+by heightened environmental awareness and global commitments                  been identified by both previous and present studies with mixed
+to combat climate change, understanding the impact of energy                  conclusions (see Paul et al., 2021). Kastratović (2019) unveiled
+consumption, economic prosperity, and FDI on GHG emissions in                 a positive outcome of FDI in agriculture on CO2 emission in
+organization of the petroleum exporting countries (OPEC) nations              emerging economies. It has also been found to enhance energy
+becomes a crucial and timely research focus. This paper dives into            efficiency and clean energy (Lee, 2013; Khandker et al., 2018). In
+the complex factors that shape the environmental landscape of                 contrast, Mejia (2022) explored the aftermath of FDI inflow on
+OPEC economies. OPEC, comprising 13 member states known                       CO2 excretions and established it to be detrimental in developing
+for their significant role in the global oil industry, occupies a             economies. Similar conclusions on carbon and CO2 pollution
+unique position where energy production, economic development,                triggered by the influx of FDI in developing countries were drawn
+and environmental sustainability intersect. While their oil and gas           by Xie et al. (2020). The association among economic expansion,
+resources have driven substantial economic growth, they have also             GDP growth and GHG emissions requires urgent attention since
+contributed significantly to carbon emissions, raising questions              global warming is mainly caused by such socioeconomic activities
+about the sustainability of their development paths.                          (Chen et al., 2016). Amongst the recent dispensations in economics,
+    Environmental deterioration triggered by the emission of GHG              is the subject of pollution haven hypothesis (PHH) that examines
+is extremely resulting to negative consequences across the globe,             the position of FDI inflow in host economies (Waqih et al.,
+both in emerging and developed nations (Teng et al., 2021) and                2019). Moreover, the promotion of future economic wellbeing and
+likewise, GHG and carbon dioxide (CO2 ) outflows in connection                environmental protection through energy security and mitigation
+with the consumption of fossil fuels have caused negative impacts             of carbon emissions can be realized by the efficient usage of
+on environmental quality, standards and protection (Rehman                    renewable energy resources (Zhang et al., 2023).
+et al., 2021). Moreover, the emission of CO2 is an important
+determinant of climate change, resulting to economic losses
+and natural disasters (Ardakani and Seyedaliakbar, 2019). The                 1.1 Research objectives
+subject has brought meaningful and impactful discussions among
+leading environmental and energy economists (Osobajo et al.,                  1.1.1 General and speciﬁc objectives
+2020). Globally, the main concern of the environmentalists and                     Our analysis aims to evaluate the impact of economic
+policymakers in recent years has been the outrush of GHG due to its           prosperity, energy consumption and FDI on GHG emissions for
+negative influence on the weather pattern (Mert et al., 2019; Opoku           OPEC economies by adopting the autoregressive distributed lag
+and Boachie, 2020), global warming and air pollution (Mohsin                  (ARDL) method, providing important insights into current studies.
+et al., 2021). As stated by Nawaz et al. (2021), several papers               Specifically, our investigation aims to evaluate how consumption
+explored the pollution ramifications of non-renewable energy                  of fossil fuels and other energy resources correlates with GHG
+expending on environmental health, which has ever been a subject              emissions in OPEC countries. It highlighted whether the capital
+of academic dispensation (Koçak and Sarkgüneşi, 2018).                       involved in foreign investments contributes to the increase in CO2
+    In a world grappling with the urgency of addressing climate               emissions resulting from industrial activity or leads to better energy
+emergency and the exigency to transition to sustainable, low-                 efficiency and cleaner technology. Further, it explores whether
+carbon economies, the discoveries of this investigation have                  economic progress is associated with higher GHG emissions
+significant inferences for policymakers, environmental advocates,             due to increased industrial activity and energy consumption.
+and industry stakeholders. They offer a critical perspective to assess        Besides, the complex connection between FDI, energy utilization,
+the sustainability of OPEC economies, providing insights that can             GDP growth, and GHG emissions is explored, revealing the
+guide strategies to balance economic progress with environmental              nuanced relationships in OPEC economies. Additionally, this study
+conservation. In an era where global environmental challenges                 assesses the role of trade flows in reducing GHG emissions and
+demand decisive action, exploring the intricate correlations                  provides policy insinuation for policymakers, environmentalists,
+between FDI, economic expansion, energy consumption, and GHG                  and industry stakeholders. Our findings revealed that the growth
+emissions in OPEC economies takes on paramount importance.                    in consumption of energy resources and economic expansion
+This study embarks on this vital inquiry, contributing essential              magnifies GHG emissions whereas, trade flow negatively impacts
+insights to the ongoing discourse on the path toward a more                   GHG emissions in OPEC member economies.
+
+
+
+Frontiers in Environmental Economics                                     02                                                           frontiersin.org
+Gibba et al.                                                                                                             10.3389/frevc.2024.1428754
+
+
+
+
+1.2 Why OPEC member states                                                    wellbeing of their citizens, so they often attract FDI to grow
+                                                                              their economies. However, this pursuit of sustainability comes at
+    The members of OPEC, consisting of 13 countries known                     a high cost, especially in terms of increased GHG emissions as
+for their important role in the global oil industry, are a unique             mentioned by Wang and Taghvaee (2023). In an era of growing
+example of this study for several reasons. First, OPEC countries              environmental awareness and global efforts to combat climate
+are heavily dependent on oil and gas production for economic                  change, it is important to understand the impact of energy
+survival. These dependencies are the main contributors to global              consumption, economic wellbeing and FDI on GHG emissions
+GHG emissions and are therefore important for studying the                    in OPEC as a relevant research topic. This study contributes to
+environmental impacts of economic activities (Mahmood and                     the ongoing debate on how to coexist with sustainable economic
+Saqib, 2022). Furthermore, understanding this relationship is                 and environmental sustainability by providing empirical evidence
+important because it shows how major economies in global                      on the relationships between FDI, energy use, GDP growth, and
+energy markets contribute to environmental degradation. This                  GHG emissions in the context of OPEC countries. This evidence
+knowledge can inform international policies and collaborative                 fills a gap in the literature where such detailed, region-specific
+efforts aimed at mitigating climate change. Second, these countries           studies are limited. This study shows the trade-offs between the
+are among the largest consumers of fossil fuels due to their energy-          drivers of development and environmental protection, providing a
+intensive industrial sectors and the availability of cheap energy             better perspective on how economic policies can be made to reduce
+resources as mentioned by Mahmood and Saqib (2022). Third,                    negative environmental impacts. The results can guide strategies to
+OPEC countries attract significant FDI, especially in the energy              achieve sustainable development in OPEC economies by showing
+sector (Lu et al., 2021; Udeagha and Ngepah, 2023). Investigating             the complex relationships between the variables studied, which is
+how these investments affect GHG emissions will help design                   especially important due to OPEC’s large contribution to global
+strategies to promote sustainable investments. The FDI inflow often           GHG emissions.
+comes with technology transfer and capital that can be directed                    This study appears because it addresses an important gap in
+to more sustainable energy projects. Fourth, as signatories to                the literature on the environmental impacts of economic activities
+various international environmental agreements, OPEC members                  in OPEC member states. A sound methodology focused on a
+are under pressure to reduce carbon emissions. The study of the               specific but globally important group of countries, and useful policy
+dynamics of these countries can help shape policies that align                recommendations will contribute to academic research and policy-
+economic growth with environmental commitments. This aspect                   making in the fields of sustainable development and climate change
+of the research is very important because it focuses on the balance           mitigation. Besides, unlike other studies, which have many broad
+between compliance with international agreements and the pursuit              geographic areas, this study focuses on OPEC member countries.
+of economic development. The results can serve as a basis for                 This lens allows for a better understanding of the unique economic
+policy recommendations to ensure compliance with international                and environmental dynamics at play in these oil-rich countries.
+standards and maintain economic stability. Fifthly, the need to               By examining the specific context of OPEC countries, this study
+make the transition to a low-carbon economy is essential for OPEC             can provide practical and actionable insights that are relevant to
+countries to sustain it in the long term. This study aims to provide          unique circumstances. Our investigation uses panel data analysis
+ideas that can help in this transition by showing the impact of               over several years, which allows us to examine long-term trends
+economic activities on GHG emissions and suggesting ways to                   and identify causal relationships between variables. This method
+reduce this impact. The transition to a low-carbon economy is not             differs from cross-sectional or short-term studies, which provide a
+only an environmental necessity but also an economic strategy to              deeper understanding of ongoing effects and dynamics that evolve
+combat the volatility of fossil fuel markets and the inevitable global        over time. The use of longitudinal data increases the robustness
+shift toward renewable energy sources.                                        of our findings and helps demonstrate the effects of immediate
+    In conclusion, focusing on OPEC member countries provides                 and long-term economic activity on GHG emissions. The adoption
+a broader understanding of the challenges and opportunities                   of the ARDL technique better suits the characteristics of the data
+they face in balancing economic growth and environmental                      and can examine both short-term and long-term dynamics. This
+sustainability. This study aims to contribute to the ongoing                  approach differs from other studies that may use simpler linear
+discourse on sustainable development by providing empirical                   regression models or other econometric methods. The ability of
+evidence and policy recommendations for these economies.                      the ARDL method to model dynamic relationships shows how one
+By addressing these unique characteristics of OPEC countries,                 variable changes in relation to other variables over time, providing a
+this study aims to provide actionable insights to help these                  greater understanding of economic and environmental interactions
+countries accelerate the twin goals of economic development and               in OPEC countries. By including trade flows in the analysis, this
+environmental management.                                                     study provides insight into the impact of international trade on
+                                                                              GHG emissions in OPEC countries.
+                                                                                   These findings are unique and add depth to our understanding
+1.3 Background of the study                                                   of how economic activities other than FDI and investment affect
+                                                                              environmental outcomes. Considering trade flows recognizes the
+    In the past, the search for economic development, a priority              globalization of economic transactions and their impact on the
+for nations worldwide, was linked to the use of energy resources              environment and demonstrates the importance of the global
+and industrialization. Countries aim to improve the lives and                 sector in sustainable development strategies. This study goes
+
+
+
+
+Frontiers in Environmental Economics                                     03                                                           frontiersin.org
+Gibba et al.                                                                                                             10.3389/frevc.2024.1428754
+
+
+
+
+beyond a simple academic analysis and presents policy implications             due to endogeneity. Fourth, the study focuses exclusively on OPEC
+for OPEC countries. These recommendations are designed to                      countries, which have a unique economic and environmental
+help policymakers balance economic growth with environmental                   context. OPEC member countries display a wide range of diversity,
+sustainability, an area that may not be adequately explored in                 including size, population, GDP, and GDP per capita. This diversity
+other studies. By providing practical ideas and strategies, this               is important when considering the impact and scope of the findings
+study aims to bridge the gap between theoretical findings and                  on OPEC. Besides, OPEC members include countries with large
+practical applications and support OPEC countries’ efforts to                  territories, such as Saudi Arabia, and small countries, such as
+achieve sustainable development goals.                                         Qatar. The population also varies, from over 200 million in Nigeria
+    OPEC, a 13-member state known for its important role                       to approximately 4 million in Kuwait (Wang and Huang, 2022).
+in the global oil industry, is independent in the area of                      The economic output and living standards of OPEC countries are
+energy production, economic development, and environmental                     equally disparate. For example, Saudi Arabia has a large GDP due to
+sustainability. Therefore, the oil and gas resources provide                   its large oil reserves and economic activity, while countries such as
+significant economic growth but also contribute significantly to               Venezuela suffer from economic challenges despite having large oil
+carbon emissions, raising questions about the sustainability of                resources. GDP per capita also varies, with high-income countries
+development pathways. The main focus of this study is on OPEC                  such as Qatar and low-income countries such as Nigeria in the same
+countries, which play an important role in global energy markets               organization (Wang and Huang, 2022). The results may not apply
+and have unique environmental and economic conditions. The                     to non-OPEC countries or different country groups. The specific
+novelty of this study comes from its comprehensive analysis                    dynamics observed in OPEC countries may limit the applicability
+of the interactions between FDI, energy consumption, GDP                       of the results to other contexts. However, clearly articulating the
+growth, and GHG emissions, especially in OPEC countries. This                  context-specificity of the findings helps manage expectations about
+specific approach is important because environmental policies and              the generalizability of the study’s conclusions.
+economic strategies affect global levels of greenhouse gases due                    Finally, while the study provides actionable policy
+to these countries’ reliance on fossil fuel production and export.             recommendations, the implementation of these policies in
+By identifying specific challenges and opportunities in OPEC                   OPEC member states may be influenced by political, economic
+member countries, this study provides an important contribution                and social factors beyond the scope of the study. The effectiveness
+to the broader debate on sustainable development and climate                   of recommended policies can be hampered by practical
+change mitigation.                                                             implementation challenges that limit their actual impact. A
+                                                                               detailed discussion of potential implementation challenges and
+                                                                               proposals to address them can increase the practical relevance of
+                                                                               policy recommendations. In conclusion, although this study aims
+1.4 Limitations of the study                                                   to contribute significantly to the understanding of the relationship
+                                                                               between economic growth, energy consumption, FDI, trade
+     Acknowledging the limitations of the study is necessary to                flows and GHG emissions in OPEC nations, it is important to
+create a balanced perspective and guide future research. In this               acknowledge these limitations. Recognizing these limitations helps
+study, several factors could affect the robustness and applicability           contextualize the findings and sets the stage for future research to
+of the findings.                                                               build on and address these gaps. Unquestionably, the findings from
+     First, variables of interest such as GHG emissions, energy                the study will meaningfully contribute to the existing literature
+utilization and FDI may contain measurement errors due to                      given that no other investigations were conducted in line with the
+differences in their recording and reporting across countries. This            variables used in our exploration in the context of OPEC members
+can introduce noise into the data, which can lead to inaccurate                states. Section 2 presents the theoretical framework, followed by
+estimates of the relationships between variables. To mitigate this,            the methodological approach. The estimations are encapsulated
+the use of robust statistical methods can help reduce the impact of            in Section 4, while the conclusion and policy implications are
+measurement errors. However, some uncertainty always remains                   enveloped in Section 6.
+due to the inherent limitations of the data. Second, variable
+selection and model specifications may not capture all relevant
+factors affecting GHG emissions. If important determinants are not             2 Literature review
+included in the analysis, variable bias may be omitted, leading to
+biased and inconsistent estimates. An extensive literature review              2.1 Theoretical and conceptual framework
+and expert consultations are carried out to ensure a comprehensive
+model. Despite these efforts, it might be difficult to consider all                Addressing the perennial environmental issues and ensuring
+possible factors influencing the results.                                      development sustainability, the proffering and consumption of
+     Third, establishing causality in observational studies is                 renewable energy resources, Fan and Hao (2020) applied the vector
+inherently difficult. Endogeneity issues, such as the reverse causality        error correction model (VECM) to study the correlation amongst
+between economic growth and greenhouse gas emissions, may                      GDP growth, renewable energy consumption and the influx of
+influence the results. The study uses methods such as the ARDL                 FDI for 31 provinces in China. The estimation results revealed
+approach to address some of the endogeneity problems. However,                 a steady equilibrium and long-run interaction among the series.
+causal interpretations should be made with caution, as these                   Grabara et al. (2021) applied the Granger Causality and Johansen
+methods cannot completely exclude the possibility of biased results            Co-integration test methods to unveil the correlations between
+
+
+
+Frontiers in Environmental Economics                                      04                                                          frontiersin.org
+Gibba et al.                                                                                                           10.3389/frevc.2024.1428754
+
+
+
+
+economic output, renewable energy consumption and the inflow                  the interrelationship of FDI inflow, economic expansion and
+of FDI in Kazakhstan and Uzbekistan. According to the study                   import and export of gas and oil for OPEC member states. The
+outcome, the use of electricity and economic expansion were                   investigations confirmed “a positive correlation” linking gas and
+identified as the determinants of renewable energy consumption                oil export and CO2 discharge and between GDP expansion and
+in both countries. Sarkodie and Strezov (2019) evaluated the effect           CO2 outflows. In contrast, a negative connection between FDI
+of economic advancement, energy expenditure and FDI inflows                   inflows and CO2 discharge was revealed. Yusuf et al. (2020) adopted
+on GHG emissions for South Africa, Indonesia, India, Iran, and                the panel ARDL technique to evaluate the connection between
+China; countries considered as the “top five emitters of greenhouse           energy expending, GDP growth and greenhouse gas emissions
+gases from fuel combustion in the developing countries.” The                  in OPEC economies of Africa over the period 1970 to 2016.
+research outcome unveiled positive effects of energy expending on             The analyses disclosed positive influences of GDP growth and
+greenhouse gas emissions.                                                     energy expenditure on greenhouse gas emissions. Parveen et al.
+    Muhammad et al. (2021) examined the effect of renewable                   (2021) adopted the Canonical Cointegrating Regression approach
+energy consumption, FDI inflow, GDP growth and natural resource               to gauge the connection between energy expending, FDI inflow,
+endowment on global environmental deterioration over the period               environmental deterioration and GDP expansion in Pakistan. They
+1991–2018. With the exception of the developed economies, the                 suggested that energy utilization has positive correlations with FDI
+empirical findings unveiled the positive role of FDI inflow in Brazil,        influx, economic expansion, and CO2 outpouring in Pakistan. Sbia
+Russia, India, China, and South Africa (BRICS) and developing                 et al. (2014) adopted the vector error correction model, Granger
+countries. The renewable energy consumption and fuel resources                causality and ARDL bounds testing techniques to uncover the
+were pinpointed by the authors as the mitigating factors of                   associations among FDI inflow, CO2 emissions and economic
+environmental hazards. Lee (2013) studied the role FDI inflow on              wellbeing in the United Arab Emirate (UAE). The study outcome
+clean energy utilization, CO2 outflows and economic reform. The               evidenced that FDI inflow, free trade, and CO2 outflows mitigate
+cointegration tests and fixed effects models were applied for the             energy demand, while clean energy and GDP expansion positively
+estimations. The study outcome suggests that the inflow of FDI                affect energy consumption in the UAE.
+leads to economic progress and increase energy consumption with                   Kahia et al. (2019) investigated the aftermath of renewable
+no connection to CO2 outflows. Salahuddin et al. (2018) utilized              energy consumption, FDI inflows, and GDP expansion on CO2
+ARDL technique and VECM to study the role of FDI, energy                      outflows for a number of selected countries across Middle
+expenditure, financial development and economic expansion on                  East and North Africa. Their empirical findings unveiled that
+CO2 outflows in Kuwait. Their investigations revealed that the                economic output causes environmental deterioration in those
+variables under study pose a threat to sustainable environment by             countries. In contrast, FDI inflows, renewable energy consumption
+augmenting carbon emissions.                                                  and international trade mitigates CO2 outflows in the region.
+    Rahaman et al. (2022) applied several tests and econometric               Udemba et al. (2020) adopted the Pesaran’s ARDL approach to
+estimations to determine the role of electricity expedition,                  uncover the correlations among FDI and tourism inflow, pollutant
+FDI inflow, tourism, and economic output on CO2 outrush                       emission, energy depletion and GDP expansion. With the exception
+in Bangladesh. With the exception of tourism, the examined                    of economic output, a positive connection between pollutant
+series have been uncovered to have a “long-run significant                    emissions and other series was uncovered. In Korea, Kim (2020)
+impact” on CO2 outflows. Tang and Tan (2015) adopted the                      studied and assessed the impacts of GDP growth, urbanization, FDI
+Johansen Co-integration and Granger Causality methods to analyze              inflows, industrial structure and renewable energy consumption
+the associations between energy expenditure, CO2 outflows,                    on GHG emissions. According to the study estimations, economic
+income, and FDI inflow in Vietnam. Energy consumption,                        expansion, FDI inflows, and urbanization were highlighted as the
+FDI inflow and income were uncovered as major stimulants                      main stimulants of greenhouse gas emissions in Korea over time.
+of CO2 emissions in Vietnam. Kim (2019) utilized the panel                        Liobikiene and Butkus (2019) applied the GMM to assess
+VECM to evaluate the correlations among energy utilization,                   the role of economic wellbeing, FDI inflows, renewable energy
+CO2 excretions, FDI inflow and GDP growth for 57 emerging                     consumption and industrialization on GHG emissions. Unlike
+economies. Empirical findings disclosed that FDI inflow does                  urbanization and FDI inflow, GDP growth was found to positively
+not affect CO2 emissions among the selected countries. Hanif                  and significantly enhance greenhouse gas emissions. Due to
+et al. (2019) adopted the ARDL technique to survey the                        technical change in the energy sector, economic wellbeing, trade
+effects of GDP expansion, fossil fuel expending, and FDI                      and urbanization led to the diminution of CO2 outrush in the
+inflow on CO2 outflows for a selected number of Asian                         selected countries. Mert and Bölük (2016) explored the impact
+economies. According to the study outcome, energy consumption                 of renewable energy consumption and the influx of FDI on CO2
+and economic wellbeing have enhanced CO2 emissions and                        emissions in 21 Kyoto nations. Results suggested that the inflow
+environmental degradation regionally, while FDI inflow increased              of FDI enhance environmental performance, while renewable
+CO2 emissions domestically.                                                   energy consumption mitigates CO2 outflows in these countries.
+    Gas and oil exploration, industrial and economic activities               Ben Jebli et al. (2019) investigated the interactions between the
+from top oil-producing and exporting economies also lead to                   influx of tourism, renewable energy consumption, FDI inflow,
+environmental pollution through the emissions of carbon. Ostic                trade openness, GDP expansion, and CO2 outflows for 22 states of
+et al. (2022) used the generalized methods of moments (GMM)                   American economies. Their exploration concluded that renewable
+estimators and fully modified least squares (FMOLS) to assess                 energy consumption, tourists and FDI inflow led to the mitigation
+
+
+
+
+Frontiers in Environmental Economics                                     05                                                         frontiersin.org
+Gibba et al.                                                                                                           10.3389/frevc.2024.1428754
+
+
+
+
+of CO2 outflows, while GDP growth and free trade enhance CO2                FDI inflow, energy expending, innovation and GDP growth on
+outflows in these countries.                                                CO2 outflows for 24 organization for economic co-operation and
+     The development of stock markets and influx of FDI                     development (OECD) member states. Their analyses uncovered
+have favorably impacted numerous economies across the globe.                that innovation, fossil fuel usage and FDI inflow were the main
+Paramati et al. (2016) applied the robust panel econometric                 contributors of CO2 excretions among the OECD member states.
+methods to explore the role and influence of stock markets                  Naz et al. (2019) evaluated the impact of GDP growth, FDI inflows
+development and FDI inflow on the consumption of clean energy               and energy consumption on CO2 emissions in Pakistan. The study
+across 20 developing countries. The research estimations suggested          estimations unveiled that the influx of FDI and economic progress
+that economic advancement, FDI inflow and market reform                     enhance CO2 outflows, unlike renewable energy consumption,
+positively affect clean energy use. Khan et al. (2019) evaluated the        which mitigates the emissions over time.
+influence of energy utilization, urbanization, economic wellbeing,               Boohene and Darkwah (2023) investigated the association
+financial development and socioeconomic globalization on CO2                between CO2 excretions, energy expending, economic expansion,
+outflows in Pakistan. The authors applied the ARDL simulations              and FDI inflow from 17 Sub-Saharan African (SSA) countries.
+model for the estimations. With the exception of economic                   They adopted the quantile regression method to analyze these
+output, innovation and urbanization, findings uncovered a long-             relationships across various quantiles. Concisely, the findings
+run positive influence of the series on CO2 emissions. Trade,               indicate statistically significant effects at specific quantiles,
+innovation and the inflow of FDI were identified to have negative           emphasizing the importance of considering these factors at
+impact on CO2 excretion in. Zafar et al. (2020) looked into                 different levels of economic growth. Javed et al. (2023) investigated
+the interactions among FDI inflow, income, urbanization, energy             the influence of various factors, including GDP growth, FDI inflow,
+consumption, education, and their impacts on environmental                  energy use, exports, and oil prices on CO2 in Italy. The study
+quality and standards for the Asian economies between 1990                  employs yearly time series data spanning from 1971 to 2019 and
+to 2018. The exploration unveiled that the use of energy and                utilizes the ARDL hypothesis to examine the relationships among
+income degenerate environmental standards thereby enhancing the             variables. They found interconnectedness among the studied series
+emissions of CO2 in the region.                                             and GDP growth has been unveiled to positively influence carbon
+     Salahuddin and Gow (2019) analyzed the aftermath of energy             outflows, suggesting that economic growth contributes to increased
+expending, FDI inflow, financial and economic development on                emissions. Andreichyk and Tsvetkov (2023) contributed to the
+sustainable environment in Qatar. The correlations among the                discussion of low-carbon agenda and environmental sustainability
+series were explored over the period 1980 to 2016. A negative               within the context of the Shanghai Cooperation Organization
+outcome of energy consumption and the influx of FDI on the                  (SCO), an international association. The outcome of their study
+environment was presented by the findings. Osobajo et al. (2020)            showed that low-carbon agenda and economic expansion are found
+adopted the Granger Causality and other econometric estimations             to be positively connected to greenhouse gas emissions, indicating
+methods to evaluate the interactions of GDP expansion and energy            their significant contributions to higher emissions. Jin et al. (2022)
+utilization on CO2 outflows for 70 nations from 1994 to 2013.               addressed the interconnection between carbon excretion reduction,
+Findings suggest that energy expending and economic output have             GDP growth, energy expending and their heterogeneity between
+positive influences on CO2 outflows in the selected economies.              developed and developing countries among “the top 28 global
+Zhang and Zhou (2016) used “provincial panel data” to evaluate              carbon-emitting nations,” utilizing panel data from the years
+the aftermath of FDI inflow in China and established that the influx        2000 to 2017. The study explores co-integration and causality
+of FDI leads to the mitigation of CO2 outflows in China. Esso and           relationships among variables. The research findings uncovered the
+Keho (2016) adopted the Granger Causality and bounds tests to               presence of a two-way causal correlation between GDP growth and
+cointegration to check the long-run correlations among economic             carbon outflows across all economies studied, regardless of whether
+wellbeing, CO2 outrush and energy expenditure for 12 Sub-Sahara             they are developed or developing.
+African economies over the period 1971 to 2010. According to the                 In comparison to the studies conducted in the European
+empirical estimations, economic expansion and energy use were               Union, Bilalli et al. (2024) adopted panel regression econometric
+found to enhance atmospheric pollution in most countries.                   techniques to launched an empirical investigation of how renewable
+     Besides industrial pollution, the main determinant of                  energy consumption, CO2 emissions, economic progress, and FDI
+environmental pollution [through the emission of greenhouse                 are correlated for Germany, France, Spain, the United Kingdom,
+gases] is the transport energy consumption, particularly in highly          Italy, Turkey, Switzerland, the Netherlands, and Poland. Their
+populated regions such as China (Jian et al., 2019), India and              findings unveiled that renewable energy consumption reduces CO2
+Pakistan. According to Singh et al. (2008), the Indian transport            outflows in these European nations, while economic growth has
+sector has been considered as the largest consumer of commercial            an inverse effect on CO2 excretions. However, FDI was found to
+fuel energy. Baloch and Suad (2018) examine the interactions                have a positive influence on CO2 outflows. In Vietnam, Raihan
+between economic output, transport energy use, urbanization, FDI            (2024) employed the ARDL method to explore the impact of CO2
+inflow and the emission of CO2 from the transport industry in the           outflows and FDI on Vietnam’s GDP growth, using time series data
+context of Pakistan over the period 1990 to 2015. The investigations        spanning from 1990 to 2021. Based on the study’s conclusion, it was
+unveiled positive outcomes of transport energy utilization and              discovered that an increase in both CO2 outflows and FDI result
+FDI inflows on CO2 emissions. Ahmad et al. (2020) adopted                   to a long-term gain in economic progress. In the Indian context,
+the simultaneous equation modeling (SEM) to assess the role of              Sharmiladevi (2024) utilized the ARDL procedure to examine the
+
+
+
+
+Frontiers in Environmental Economics                                   06                                                           frontiersin.org
+Gibba et al.                                                                                                               10.3389/frevc.2024.1428754
+
+
+
+
+equilibrium correlation among CO2 excretion, trade liberalization,                   Although these studies provide many theoretical insights, there
+FDI inflow, and GDP growth. Given the strong cointegration                      is still a long way to go in translating these findings into practical
+between the series, the author unveiled a significant long-run                  policy recommendations that can be applied across all OPEC
+impacts for GDP growth and trade liberalization and insignificant               member states. Policymakers in these countries need practical
+outcomes with CO2 outflow and FDI inflow.                                       knowledge to balance economic growth with environmental
+                                                                                sustainability. The lack of practical recommendations based on
+                                                                                empirical analysis adapted to the context of OPEC nations is a
+                                                                                critical gap. This study aims to bridge this gap by providing
+2.2 Research gap in the literature                                              concrete policy implications that can guide sustainable
+                                                                                development in these countries. The research results are translated
+     Most studies on the relationship between economic growth,                  into actionable policy recommendations that help OPEC
+energy consumption, and FDI focus on larger geographic areas                    policymakers design strategies that balance economic growth
+or more diverse groups of countries. There is a notable scarcity                with environmental sustainability. The study aims to contribute
+of research that focuses exclusively on OPEC countries, whose                   significantly to the literature on sustainable development and
+economic and environmental dynamics are driven by their heavy                   environmental economics by addressing the research gaps. It
+reliance on oil and gas production. The unique relationship                     provides valuable insights into the unique context of OPEC
+between FDI, energy consumption, economic progress, and GHG                     countries and offers both theoretical advances and practical policy
+emissions in OPEC nations has not been fully exploited. This study              recommendations to help these countries meet the challenges of
+aims to fill this gap by providing a focused analysis of these variables        economic advancement and environmental preservation.
+in the economies of OPEC countries. To address this gap, the study
+focuses exclusively on OPEC countries and provides a detailed
+account of how FDI, energy consumption, economic growth and                     3 Methodology
+trade flows affect GHG emissions in these economies. In addition,
+many studies use cross-sectional data or shorter periods that do                3.1 Data source, symbol, and unit of
+not adequately reflect long-term trends and relationships. A long-              measurement
+term analysis is needed that can reveal both short and long-term
+effects, especially in the context of political impacts and economic                Our analysis explores the impact of energy use, economic
+changes over time. A significant gap in the literature is the lack of           boom, and FDI inflow on GHG emissions in OPEC member
+comprehensive longitudinal studies on the environmental impact                  countries by adopting the panel ARDL technique. A panel data of
+of OPEC countries’ economic activities. This study addresses this               12 out of 13 OPEC nations over the period 1983 to 2022 obtained
+by using panel data analysis over a long period of time, which                  from the World Development Indicators (World Development
+provides insight into long-term trends and dynamics. The study                  Indicators (WDIs), 2022) is used. Equatorial Guinea, the 13th
+uses extended panel data to capture long-term trends and to analyze             country was excluded because data for GHG emission and energy
+the relationships between variables.                                            consumption variables are missing. This kind of data is most
+     Although the relationship between economic variables and                   appropriate in addressing familiar issues associated with time series
+environmental impacts has been studied using various econometric                data. It takes care of both the country-specific effects and cross-
+methods, the application of advanced techniques such as ARDL                    section heterogeneity across the panels. The paper considers CO2
+approach in OPEC countries is still limited. The ARDL method is                 as percentage of total fuel combustion, a proxy for greenhouse gas
+particularly suitable for studying both short-term and long-term                emissions as the outcome variable, while FDI net influx as a portion
+correlations in time-series data. Applying advanced econometric                 of GDP, energy use (fossil fuel energy use) as an allotment of total,
+techniques such as ARDL is not sufficient to study the                          economic growth (GDP per capita in current US$) as explanatory
+environmental impact of economic activities of OPEC economies.                  variables. The study also includes exports of goods and services as
+This study fills this gap by using the ARDL method to provide                   an allotment of GDP and total trade as a portion of GDP as control
+a more robust data analysis. Applying the ARDL approach, the                    variables. The rationale of including these series is their potential
+study provides a comprehensive view of both short- and long-                    impacts on GHG emissions. The data source, symbol, and unit of
+term dynamics that improves understanding of causal correlations.               measurement are illustrated in Table 1.
+Most studies overlook the role of trade flows in influencing GHG                    The nexus between GHG emissions and macroeconomic series
+emissions, focusing instead on domestic economic activity. Given                may be examine using a variety of methodologies. To evaluate
+the significant trade activity of OPEC nations, especially in oil               both the long and short-run aftermath of FDI, energy consumption
+and gas exports, it is important to understand how trade flows                  and economic growth on greenhouse gas emissions, the ARDL
+affect environmental outcomes. There is limited research on the                 bounds methodology of Pesaran et al. (2001) is employed. This
+impact of trade flows on GHG emissions in OPEC economies.                       methodology is preferred compared to other methods when dealing
+This study includes trade flows in the analysis, which provides a               with independent variables of different order of integration. It also
+more comprehensive view of the factors affecting environmental                  provides more consistent results compared to other techniques
+outcomes. The inclusion of trade flows in the analysis gives a more             when dealing with small sample size (Pesaran et al., 2001). The
+comprehensive picture of the factors affecting greenhouse gases,                investigation employs robust estimate methodologies to explore the
+which recognizes the important role of international trade in the               influence of FDI, energy use, and economic prosperity on GHG
+economies of OPEC member states.                                                emissions. It begins with a complete assessment of the datasets,
+
+
+
+Frontiers in Environmental Economics                                       07                                                           frontiersin.org
+Gibba et al.                                                                                                                      10.3389/frevc.2024.1428754
+
+
+
+
+                                                                            TABLE 1 Data source, symbol, and unit of measurement.
+which includes size, distribution, measure of central tendency, and
+variable dispersions. Following that, the paper uses a correlation
+                                                                              Variables                     Symbol          Unit of measurement
+matrix to investigate probable correlations between variables. This
+matrix aids in the identification of early associations prior to the          Greenhouse gas emission       GHG             CO2 as percentage of total fuel
+                                                                                                                            ignition
+application of advanced econometric approaches. Furthermore,
+the research uses root tests and Pesaran’s bounds test to survey              Foreign direct investment     FDI             FDI net inflows (% of GDP)
+
+the static of variables and autocorrelation in the panel dataset.             Energy consumption            EC              Fossil fuel energy use (% of total)
+These evaluations are critical in panel data analysis to avoid
+                                                                              Economic growth               GDPG            GDP per capita (current US$)
+spurious regression.
+                                                                              Trade                         TRADE           Trade (% of GDP)
+    To study the nexus between macroeconomic variables on
+greenhouse gas emissions, notably the effects FDI, energy use and           Source: WDIs: https://databank.worldbank.org/source/world-development-indicators.
+
+economic boom on greenhouse gas emissions in 12 OPEC states                 TABLE 2 Descriptive statistics.
+from 1983 to 2022, a mathematical model can be expressed as given
+in Equation 1.                                                                Variable        Obs         Mean       Std. Dev.           Min          Max
+                                                                              GHG              480        47.477         12.456         14.112       70.024
+               GHGit = f (FDIit , ECit , GDPGit , TRADEit )      (1)
+                                                                              FDI              480        1.674           4.85         −18.918       40.167
+
+    Equation 1 expresses greenhouse gas emissions of country i                EC               480        73.942         32.895         15.825       102.788
+over period t as a function of some macroeconomic variables of
+                                                                              lnGDPG           480        8.428          1.282           3.129       10.926
+country i over period t such as foreign direct investment (FDI),
+                                                                              TRADE            480        76.347         38.963         −1.405       190.139
+energy consumption (EC), gross domestic product (GDPG), and
+trade (TRADE). Whereas the subscripts (i, t) constitute the cross-
+section i (member countries) and time t (year) dimension of
+the panel data. Following Fan and Hao (2020), the statistical                   Whereas p and q are the lag order for the dependent and
+specification of the above mathematical equation is presented in            independent variables respectively, γi on the difference operator
+Equation 2:                                                                 (1) represents the short run dynamics and δs indicate the estimates
+                                                                            of the long run cointegration relationship. The significance of the
+ GHGit = β0 + β1 FDIit + β2 ECit + β3 lnGDPGit + β4 TRADEit +               lagged values of the variables is assessed to see whether there is a
+                                  αi + εit                        (2)       autocorrelation between the series from Equation 3. Pesaran et al.
+                                                                            (2001) suggested a null hypothesis of no cointegration and specified
+    Equation 2 gives an outline of the nexus between GHG                    as H0 = δ1 = δ2 = δ3 = δ4 = δ5 = 0. To integrate the short-
+emissions and macroeconomic variables. Foreign direct investment            run dynamics using the error correction model, the estimates of
+(FDI) captures the complex nature of pollution intensive                    the long run cointegration relationship in Equation 3 are replaced
+technology and practice on environmental quality (Jiang, 2015). To          with the lagged residual of the long run cointegration relationship
+capture the entire energy usage of a member country, we instead             (ECTt−1 ) as presented in Equation 4.
+include energy consumption instead of specific energy (Ang, 2007).                          Pp                     Pq
+We also include trade openness in our model to assess the various             1GHGit = αi + k=1 γ1 1GHGi,t−k + k=1 γ2 1FDIi,t−k +
+                                                                                  Pq                   Pq
+channel through which openness impact environmental quality                          k=1 γ3 1ECi,t−k +  k=1 γ4 1lnGDPGi,t−k +
+                                                                                             Pq
+(Thuy and Nguyen, 2022). Since all the variables in the model                                       γ 1TRADE  i,t−k +
+                                                                                               k=1 5
+are expressed in percentage except GDPG (GDPG per capita), the
+                                                                                                            γ6 ECTi,t−1 + εit                                     (4)
+study expressed GDP per capita in its natural logarithmic form
+in order to decrease multicollinearity and eliminate outliers in                Where, ECT is the error correction term in the model and
+the panel series (Jiang, 2015). The inclusion of these variables            is expected predicted to have a negative value for the speed of
+ensures that the essential factors impacting environmental quality          adjustment parameter (γ7 ).
+are captured in order to provide comprehensive framework for
+analyzing greenhouse gases; the nexus between GHG emissions and
+macroeconomic variables. Whereas the βs measure the percentage              4 Results
+changes, αi is an unobserved cross-sectional unit specific fixed
+effect and ε is the random disturbance term.                                4.1 Descriptive analysis
+    To conduct the Pesaran et al. (2001) bounds testing technique,
+the study reformulate (Equation 2) into ARDL (p;qk) framework                   To discern valuable insights about the pattern and variability
+as follows:                                                                 of the selected variables, a comprehensive overview of key
+                                                                            statistics is presented in Table 2 below. The average greenhouse
+                Pp                       Pq                                 gas emissions of 47.48 with standard deviation of 12.46 signifies
+  1GHGit = αi + k=1 γ1 1GHGi,t−k + k=1 γ2 1FDIi,t−k +
+       Pq                    Pq                                             substantial emission of greenhouse gases in OPEC member
+         k=1 γ3 1ECi,t−k +      k=1 γ4 1lnGDPGi,t−k +                       countries with significantly differing level of emission among the
+    Pq
+          γ
+      k=1 5 1TRADE    i,t−k + δ1 GHGi,t−1 + δ2 FDIi,t−1 +                   member countries. Whereas the average energy consumption is
+         δ3 ECi,t−1 + δ4 lnGDPGi,t−1 + δ5 TRADEi,t−1 + εit       (3)        around 73.94, revealing a noticeable difference in the consumption
+
+
+
+Frontiers in Environmental Economics                                   08                                                                         frontiersin.org
+Gibba et al.                                                                                                              10.3389/frevc.2024.1428754
+
+
+
+
+TABLE 3 Correlation matrix.
+                                                                             the OPEC member countries, the static nature and the order
+                                                                             of integration of the selected variables is examined first using
+  Variables               (1)          (2)    (3)     (4)     (5)
+                                                                             three difference panel unit root tests. Levin-Lin-Chu, Im-Pesaran-
+  (1) GHG                1.000                                               Shin unit roots, and Hadri Langrage Multiplier (LM) unit roots
+  (2) FDI               −0.157     1.000                                     tests to assess stationarity and order of integration. These tests
+  (3) EC                 0.613    −0.254     1.000
+                                                                             are important prerequisite conditions for using ARDL estimation
+                                                                             technique. Levin-Lin-Chu and Im-Pesaran-Shin unit roots tests
+  (4) lnGDPG             0.376    −0.100     0.456    1.000
+                                                                             state the null hypothesis of unit roots or non-stationarity in the
+  (5) TRADE             −0.244     0.283     −0.265   0.097   1.000          panel series and as can be seen from Table 4 below, the p-values
+                                                                             from these tests for GHG emissions, energy consumption log of
+                                                                             GDP growth and trade are all >0.05, hence the null hypothesis
+                                                                             of non-stationary is not rejected. While only FDI is stationary at
+pattern of the member countries. A standard deviation of 32.89
+                                                                             level, the other variables are only stationary after taking the first
+emphasizes fluctuations and suggests that energy consumption is
+                                                                             difference. This implies that GHG, energy consumption, lnGDPG
+an important element within the context of our analysis. Average
+                                                                             and Trade are all integrating of order one [I(1)] variables whereas
+foreign direct investment of 1.67 and a standard deviation of
+                                                                             FDI is integrating of order zero.
+4.85 reflects a moderate variability in net foreign interest in the
+                                                                                 In the case of the Hadri LM unit roots test, the null hypothesis
+member countries. Meanwhile, the average GDP growth of member
+                                                                             states that the panels are stationary and do not contain unit
+countries is approximately 8.43, signifying a minor difference
+                                                                             roots. Here, too, the p-values from the test for all the variables
+in the economic output of member countries. This low mean,
+                                                                             except for FDI are <0.05, resulting to the non-acceptance of the
+along with a moderate standard deviation of 1.28 underscores
+                                                                             null hypothesis that the panel series for greenhouse gas, energy
+the similarity in economic activities across the member countries.
+                                                                             consumption, lnGDPG and Trade are stationary at level.
+Finally, the average trade flow of 76.35 with a high variability of
+38.96 underscores the huge differences in the quantity of trade flows
+among member countries and the kind of relationship they have
+with the rest of the world. These means and variabilities underscore         4.4 Cointegration testing results
+the importance of assessing the link between greenhouse gas
+emissions, foreign direct investment, energy consumption, trade,                  Since the estimations of the panel unit root tests show different
+and economic boom in the OPEC states.                                        orders of integration for the selected series, there is therefore, a need
+                                                                             to determine the existence of any long run connection among the
+                                                                             series. ARDL bound test for cointegration of Pesaran et al. (2001)
+4.2 Correlation analysis                                                     is the ideal candidate in the study context given that the selected
+                                                                             variables are either I(0) or I(1) as indicated in Table 4.
+    The outcome of the correlation estimations of the selected                    As illustrated in Table 5, the computed F-statistics value of
+variables for the study is shown in Table 3. This analysis seeks to          4.1876 is determined to be greater than the upper bound critical
+investigate the correlations between these variables and determine           value at 1 percent level of significance. This finding implies the
+the presence of multicollinearity, an issue in regression analysis.          existence of a long run cointegrating connection among the selected
+The data shows that the explanatory factors tested had weak                  series over the study period.
+relationships with one another, with the majority of the correlation
+coefficients falling below the threshold of 0.8. This finding shows
+that multicollinearity, a condition in which explanatory variables           4.5 Panel ARDL estimations
+in a model are highly interrelated, is not a major problem in our
+investigation, allowing us to proceed with confidence. Furthermore,              Our choice of panel autoregressive distributed lag (ARDL)
+the data unveiled that the contingent variable, greenhouse gas,              methodology is in line with very many studies in the literature (see
+has a positive correlation with energy utilization and economic              Sbia et al., 2014; Hanif et al., 2019; Fan and Hao, 2020; Udemba
+prosperity. This indicates that a rise in energy consumption or              et al., 2020) that use variables with different order of integration.
+economic boom will contribute to an increase in greenhouse gas               Pesaran et al. (2001) described the technique as robust and versatile
+emissions in OPEC nations. FDI and trade, on the contrary, are               with ability to simultaneously estimate both short-run and long-run
+negatively connected with greenhouse gas emissions, implying that            dynamics even within a small sample framework. The methodology
+if FDI or trade flow increases, greenhouse gas emissions would               also includes the error correction technique and addresses common
+decrease. These connections provide valuable insights into the               regression issue such as endogeneity. This, according to Pesaran
+study’s key factors.                                                         et al. (2001) provides comprehensive insights into the dynamic
+                                                                             interaction among the variables of interest.
+
+4.3 Unit root test
+                                                                             4.5.1 Short – run ARDL estimated results
+   Before we advance with the analysis of the aftermath of FDI,                  Table 6 displays the estimations of the short-run ARDL (3,1,1,1)
+energy consumption and GDP growth on GHG emissions in                        estimations as well as the error correction term coefficients
+
+
+
+Frontiers in Environmental Economics                                    09                                                              frontiersin.org
+Gibba et al.                                                                                                                                               10.3389/frevc.2024.1428754
+
+
+
+
+TABLE 4 Results of panel unit root test.
+
+
+  Test                                                                      GHG                       FDI                      EC                  lnGDPG                    TRADE
+                          ∗                                                                                   ∗∗∗
+  Levin, Lin and Chu t                                   Level              5.0233                  −4.708                    10.498                  1.5305                      −0.721
+                                                                                   ∗∗∗                                                 ∗∗∗                      ∗∗∗
+                                                  1st difference          −4.327                        -                  −13.49                   −18.247                  −16.361∗∗∗
+
+  Im, Pesran and Shin W-stat                             Level              5.0069                  −5.259∗∗∗                 8.2309                  2.2129                      −1.054
+                                                                                   ∗∗∗                                                 ∗∗∗                      ∗∗∗
+                                                  1st difference          −14.79                        -                  −12.963                  −17.025                  −16.035∗∗∗
+
+  Hadri LM z-stat                                        Level             10.568∗∗∗                  3.768                  9.238∗∗∗                8.3673∗∗∗                −8.98∗∗∗
+
+  Order of Integration                                                         I (1)                  I (0)                    I (1)                    I (1)                      I (1)
+Number of cross-section id = 12 and Number of periods = 40; ∗∗∗ p < 0.01, ∗∗ p < 0.05, ∗ p < 0.1.
+
+
+
+TABLE 5 ARDL bounds test for cointegration – ARDL (3, 1, 1, 1) model                             TABLE 6 Short – run ARDL equation.
+results.
+                                                                                                    Dependent variable: D (GHG) - ARDL (3, 1, 1, 1)
+  Estimated values
+                                                                                                    Regressor                   Coefficient                           T-statistics
+  Test statistics                       Estimated value                    K                                                                  ∗∗
+                                                                                                    D (GHG) (−1)                       −0.095                             −1.9959
+  F - Statistics                             4.1876∗∗∗                  (4, 392)
+                                                                                                                                        (0.0476)
+  Chi-square                                 16.751∗∗∗
+                                                                                                    D (GHG) (−2)                       −0.0333                            −0.4996
+  Critical Values of the Bounds Test
+                                                                                                                                        (0.0666)
+  Significance                           Lower Bounds (I0)         Upper Bound [I (1)]
+                                                                                                    D (FDI)                             0.0069                             0.1661
+  10 percent                                   1.99                       2.94
+                                                                                                                                        (0.0419)
+  5 percent                                    2.27                       3.28
+                                                                                                    D (EC)                              0.5954                             0.7717
+  1 percent                                    2.88                       3.99
+                                                                                                                                        (0.7716)
+∗∗∗ p < 0.01, ∗∗ p < 0.05, ∗ p < 0.1.
+
+                                                                                                    D (LnGDPG)                         −0.9423                            −0.9184
+
+(ECT(−1) ). The computation of the coefficient error correction                                                                         (1.0261)
+term is an important outcome of short-run dynamics since it                                         D (TRADE)                           0.0169                             0.6801
+measures the rate of adjustment. That is how quickly the system
+                                                                                                                                        (0.0249)
+returns to equilibrium after being disequilibrated. For the ARDL
+(3,1,1,1) model, the coefficient of 0.0307 of the error correction                                  ECT (−1)                       −0.0307∗∗                              −2.2199
+
+term is negative and significant as expected. This suggests that in                                                                     (0.0152)
+the current period, around 3 percent of the non-equilibrium from                                 Standard errors reported in parentheses; ∗∗∗ p < 0.01, ∗∗ p < 0.05, ∗ p < 0.1.
+the preceding year’s shock have returned to long-term equilibrium.
+     In the short run, except for immediate past GHG emissions,                                  per cent to GHG emissions for every 1 percent increase, trade
+all the selected variables in the model are statistically insignificant                          flow tends to reduce GHG emissions in the member states by
+at the conventional 10 percent level of significance. This suggests                              0.37 per cent for every 1 percent rise. Though the impact of FDI
+that lagged differences of FDI, energy consumption, economic                                     on GHG emissions in the OPEC member states is negative, it is
+prosperity and trade do not affect GHG emissions in the OPEC                                     statistically insignificant.
+member states. However, the lagged difference in the previous year’s
+GHG emissions negatively impacted the lagged difference of GHG
+emissions in current year.                                                                       5 Discussions
+                                                                                                     The results from the assessment of the impact of FDI,
+4.5.2 Long – run ARDL estimated results                                                          energy consumption, economic growth and trade flow on
+    Table 7 depicts the long-run ARDL (3,1,1,1) coefficient                                      GHGs emissions in OPEC member states offer important
+estimates of the influence of FDI, energy consumption and GDP                                    insights into the interaction of the selected variables and their
+growth on GHG emissions of the OPEC member states. The results                                   implications for economic and environmental policies. The
+revealed that energy consumption and GDP growth increase GHG                                     descriptive statistics show significant variation in GHG emissions
+emissions whereas, trade flow negatively impact GHG emissions in                                 and energy consumption between OPEC members. The correlation
+the member states.                                                                               study reveals positive correlations between GHG emissions, energy
+    The coefficient estimate for energy consumption indicates that                               consumption, and economic growth, showing that increases in
+a percent increase in energy consumption will results to a 0.11                                  these variables are linked to increased GHG emissions (Kim, 2020).
+percent in GHG emissions in the OPEC member states. While                                        Conversely, FDI and trade flow are negatively connected with GHG
+the economic growth in the member states contributes to 7.47                                     emissions, implying that increased FDI and trade may help to
+
+
+
+Frontiers in Environmental Economics                                                        10                                                                               frontiersin.org
+Gibba et al.                                                                                                                        10.3389/frevc.2024.1428754
+
+
+
+
+TABLE 7 Long – run ARDL equation.
+                                                                                         trade flow on GHG emissions may indicate that trade policies that
+                                                                                         promote environmentally friendly procedures and innovations can
+  Dependent variable: D (GHG) - ARDL (3, 1, 1, 1)
+                                                                                         help mitigate emissions.
+  Regressor                    Coefficient                           T-statistics
+  FDI                              −0.4191                               −1.2899
+
+                                    (0.3249)
+                                                                                         6 Conclusion and policy
+  EC                               0.1105∗∗                               2.5629
+                                                                                         recommendations
+                                    (0.0431)                                             6.1 Concluding remarks
+  LnGDPG                            7.467∗∗∗                              6.9292
+                                                                                             In their pursuit of economic development, OPEC countries
+                                    (1.0776)
+                                                                                         find themselves at a critical juncture where their development
+  TRADE                           −0.3667∗∗∗                             −3.9397         ambitions and environmental commitments collide. This study
+                                    (0.0931)                                             delves into the interrelationship between FDI, energy consumption,
+                                                                                         GDP growth, and GHG emissions in OPEC nations, revealing a
+Standard errors reported in parentheses; ∗∗∗ p < 0.01, ∗∗ p < 0.05, ∗ p < 0.1.
+                                                                                         complex web of factors that require nuanced policy responses.
+                                                                                         The correlation study reveals positive correlations between GHG
+                                                                                         emissions, energy consumption, and economic growth, showing
+reduce emissions. These findings call into question certain long-                        that increases in these variables are linked to increased GHG
+held assumptions about environmental policy. For example, the                            emissions. Conversely, FDI and trade flow are negatively connected
+positive correlation between economic growth and GHG emissions                           with GHG emissions, implying that increased FDI and trade may
+supports the Environmental Kuznets Curve (EKC) hypothesis,                               help to reduce emissions. Energy consumption and economic
+which states that economic development initially degrades the                            growth have a positive long-term influence on GHG emissions,
+environment but eventually improves it as income levels rise                             whereas trade flows have a negative one. These findings are
+(Wang et al., 2024). However, the negative correlation between                           important and consistent with similar studies done by Pao and
+FDI, trade, and GHG emissions suggest that globalization and                             Tsai (2011), Leitão (2015), and Osobajo et al. (2020). The positive
+international investment may introduce cleaner technologies along                        relationship between energy consumption, GDP growth, and
+with better production methods, contrary to the notion that                              greenhouse gas emissions highlights the urgency of implementing
+economic globalization always worsens environmental issues.                              measures that balance economic prosperity and environmental
+    The unit root tests reveal that, while FDI is stationary at level,                   protection. At the same time, the negative correlation with
+the other factors (GHG, EC, lnGDPG, and trade) become stable                             trade flows suggests that strategic trade policies may provide a
+only after accounting for the initial difference. This means that                        way to reduce environmental pressures and balance economic
+these factors are integrated of order one, apart from FDI, which is                      development and environmental responsibility.
+integrated of order zero. The cointegration test results demonstrate                         The positive relationship between GHG emissions, energy
+a long-run equilibrium relationship between the variables, which                         consumption, and economic growth found in this study is
+strengthens the trustworthiness of the ARDL model analysis. The                          consistent with previous studies in OPEC and other regions.
+identification of multiple orders of integration among the variables                     However, many studies have shown that economic growth due
+emphasizes the complexities of their interactions. The long-run                          to industrialization and increased energy consumption increases
+cointegration of these variables suggests that policies aimed at a                       GHG emissions. For example, a study by Chandran and Tang
+particular factor, such as energy consumption, will result in long-                      (2013) found a positive correlation between GDP growth and CO2
+term consequences for GHG emissions, economic growth, and                                emissions in Malaysia, a non-OPEC developing country, showing
+trade. This interdependence needs a comprehensive approach to                            the relevance of this relationship globally. Similarly, in the context
+policy creation, with energy, economic, and environmental policies                       of OPEC, a study by Al-Mulali and Ozturk (2016) found that
+coordinated to accomplish sustainable development goals.                                 GDP growth and energy consumption are the main drivers of CO2
+    The short-run ARDL results show that only the previous                               emissions in these countries. Their findings are consistent with our
+year’s GHG emissions have a substantial impact on current                                results and confirm the assumption that GHG emissions increase
+GHG emissions whereas the other variables are statistically                              as OPEC countries grow economically and consume more energy.
+inconsequential. This shows that GHG emissions have a degree of                              In the context of OPEC countries, the finding that FDI and
+inertia, with past emissions levels influencing present levels. Energy                   trade flows are negatively correlated with GHG emissions can
+consumption and economic growth have a positive long-term                                be considered new knowledge, particularly if previous studies
+influence on GHG emissions, whereas trade flows have a negative                          predominantly supported the “pollution haven” hypothesis in
+one. These long-term findings have major policy consequences.                            similar contexts. These insights contribute to understanding
+The positive association between energy consumption and GHG                              how, under certain circumstances, FDI and trade can support
+emissions emphasizes the need for OPEC countries to move to                              environmental sustainability. However, the positive correlation
+cleaner energy sources in order to reduce environmental damage.                          between GHG emissions, energy consumption, and economic
+Given the significant relationship of economic growth to GHG                             growth is consistent with the existing literature, confirming
+emissions, economic policy should incorporate environmental                              the well-documented relationship that economic activity and
+considerations to assure long-term growth. The negative effect of                        energy use contribute to higher emissions. The specific context
+
+
+
+Frontiers in Environmental Economics                                                11                                                           frontiersin.org
+Gibba et al.                                                                                                         10.3389/frevc.2024.1428754
+
+
+
+
+of OPEC countries adds value to the generalizability of these                 Based on findings of a positive relationship between energy
+results but does not necessarily present a groundbreaking                 consumption and GHG emissions, policies can target investments
+deviation from existing knowledge. Our findings are important             in renewable energy sources and clean technologies. This includes
+for informing OPEC countries’ policies and suggest that strategies        providing incentives for solar, wind, hydro and other renewable
+to attract FDI and improve trade can be environmentally                   energy sources to reduce dependence on fossil fuels and reduce
+beneficial when combined with technology transfer and strong              GHG emissions. Thus, accelerating the transition to renewable
+environmental laws. These insights are particularly relevant in           energy will not only help mitigate emissions, but also strengthen
+OPEC countries that face the dual challenge of economic growth            energy security and create new economic opportunities in
+and environmental sustainability.                                         emerging green sectors. These detailed policy implications derive
+                                                                          directly from the results and discussions presented, focusing
+                                                                          on addressing the relationships between key variables such as
+                                                                          energy consumption, economic growth, FDI, trade flows and
+6.2 Policy recommendation                                                 GHG emissions in the context of OPEC member states. These
+                                                                          recommendations aim to align policies with the unique economic
+     Several policy implications can be drawn from the results and        and environmental dynamics of OPEC countries to support
+discussions presented.                                                    sustainable development and help these countries balance their
+     Given the positive relationship between energy consumption           economic ambitions with their environmental responsibility.
+and GHG emissions, policies aimed at promoting energy efficiency
+in OPEC member countries can be demonstrated. This includes
+projects such as setting energy efficiency standards, promoting
+energy efficiency technologies, and implementing energy saving            6.3 Suggestions for further studies
+practices in businesses and households. OPEC countries can reduce
+GHG emissions by focusing on reducing energy consumption                      To improve our understanding of these relationships and fill
+without compromising economic activity. Improving energy                  potential gaps in the existing literature, future research efforts may
+efficiency in various sectors not only reduces emissions, but also        explore the following avenues:
+leads to cost savings and improved energy security. However,
+given the positive relationship between economic growth (as                 1. Conduct more detailed temporal analyses to capture changes
+measured by GDP growth) and GHG emissions, policies must                       over specific time periods and gain a more nuanced picture
+balance economic development with environmental sustainability.                of how the connection between FDI, energy consumption,
+This can include measures to decouple economic growth from                     GDP growth, and greenhouse gas emissions change over
+emissions growth, such as investing in clean technologies,                     time. This may include examining short-term fluctuations and
+promoting circular economy practices, and adopting consumption                 identifying critical periods of impact.
+and production models.                                                      2. Oversee individual country-specific studies within the OPEC
+     By promoting innovation and incorporating sustainable                     framework to take into account heterogeneity among member
+practices into economic planning, OPEC countries can pursue                    countries. Different OPEC countries may have different
+growth opportunities that reduce environmental impacts                         patterns and drivers of energy use, economic growth, and
+and ensure economic sustainability. Despite the statistically                  environmental impacts.
+insignificant impact of FDI on GHG emissions, policies can                  3. Conduct sector analysis to uncover how different industries
+still encourage environmentally sustainable FDI. This may                      in OPEC member countries contribute to greenhouse gas
+include providing incentives for green investments, encouraging                emissions. This could provide targeted insights for policy
+green technologies, and including environmental criteria in the                development and sector-specific interventions to improve
+investment selection process to ensure that FDI contributes                    environmental sustainability.
+to reducing emissions and protecting the environment.                       4. Evaluate the effectiveness of specific policy interventions to
+Encouraging FDI linked to environmental goals will help                        reduce greenhouse gas emissions in OPEC countries. This
+OPEC countries not only promote economic growth but also                       could include assessing the influence of renewable energy
+attract investments that support their commitments to reduce                   incentives, energy efficiency measures, and green investment
+GHG emissions and improve more than just the environment.                      policies on the observed relationships.
+Also, given the negative correlation between trade flows and                5. Employ dynamic modeling techniques to capture the evolving
+GHG emissions, policies can focus on promoting climate-                        nature of the association between FDI, energy consumption,
+friendly trade. This may include supporting trade agreements                   GDP growth, and greenhouse gas emissions. This could
+that include environmental measures, promoting the adoption                    involve incorporating lagged effects, feedback loops, and
+of clean technologies in international trade, and facilitating                 non-linear dynamics to better represent the complexities of
+the exchange of best practices in environmental management                     the system.
+between and among trading partners. By incorporating                        6. Complement quantitative analysis with qualitative research,
+environmental considerations into their trade policies, OPEC                   including interviews with policymakers, industry leaders, and
+countries can use their trade relationships to promote sustainable             environmental experts. Qualitative insights allow a deeper
+production and reduce the total carbon emissions of traded goods               perception of the contextual elements that determine policy
+and services.                                                                  decisions and industry practices.
+
+
+
+Frontiers in Environmental Economics                                 12                                                           frontiersin.org
+Gibba et al.                                                                                                                                          10.3389/frevc.2024.1428754
+
+
+
+
+  7. Investigate the influence of global climate policies                                        Funding
+     and agreements on the observed relationships. Assess
+     how international efforts to reduce greenhouse gas                                              The author(s) declare financial support was received for
+     emissions impact the decision-making processes of OPEC                                      the research, authorship, and/or publication of this article. This
+     member countries.                                                                           research was funded by the University of The Gambia.
+
+    By moving into these research suggestions, the complex
+relationships between economic development, energy use, and
+environmental sustainability in OPEC countries will better be                                    Acknowledgments
+understood. These insights are important for policymakers,
+environmentalists, and industry stakeholders to develop effective                                    The authors would like to thank the Management of the
+strategies to achieve a harmonious balance between economic                                      University of The Gambia (UTG) for their contribution to
+prosperity and environmental protection.                                                         the article publication fee and for their role in promoting the
+                                                                                                 university’s research and publications in world class journals.
+
+Data availability statement
+    The datasets presented in this study can be found in                                         Conﬂict of interest
+online repositories. The names of the repository/repositories
+and accession number(s) can be found below: https://databank.                                        The authors declare that the research was conducted
+worldbank.org/source/world-development-indicators.                                               in the absence of any commercial or financial relationships
+                                                                                                 that could be construed as a potential conflict
+                                                                                                 of interest.
+Author contributions
+    AG: Conceptualization, Data curation, Funding acquisition,
+Investigation, Project administration, Resources, Supervision,                                   Publisher’s note
+Validation, Visualization, Writing – original draft, Writing –
+review & editing. LJ: Data curation, Formal analysis, Funding                                        All claims expressed in this article are solely those of the
+acquisition, Investigation, Methodology, Resources, Software,                                    authors and do not necessarily represent those of their affiliated
+Validation, Visualization, Writing – original draft, Writing –                                   organizations, or those of the publisher, the editors and the
+review & editing. MJ: Funding acquisition, Project administration,                               reviewers. Any product that may be evaluated in this article, or
+Resources, Supervision, Validation, Visualization, Writing –                                     claim that may be made by its manufacturer, is not guaranteed or
+original draft, Writing – review & editing.                                                      endorsed by the publisher.
+
+
+
+
+References
+   Ahmad, M., Khattak, S. I., Khan, A., and Rahman, Z. U. (2020). Innovation,                    foreign direct investment: evidence from developed european countries. Int. J. Sustain.
+foreign direct investment (FDI), and the energy–pollution–growth nexus in OECD                   Dev. Plan. 19:375. doi: 10.18280/ijsdp.190136
+region: a simultaneous equation modeling approach. Environ. Ecol. Stat. 27, 203–232.
+                                                                                                    Boohene, D., and Darkwah, J. A. (2023). The interconnection of economic
+doi: 10.1007/s10651-020-00442-8
+                                                                                                 growth, carbon dioxide emission, foreign direct investment and energy consumption:
+   Al-Mulali, U., and Ozturk, I. (2016). The investigation of environmental Kuznets              evidence from sub-saharan Africa. Aswan Univ. J. Environ. Stud. 4, 4–23.
+curve hypothesis in the advanced economies: the role of energy prices. Renew. Sustain.           doi: 10.21608/aujes.2023.168361.1099
+Energy Rev. 54, 1622–1631. doi: 10.1016/j.rser.2015.10.131
+                                                                                                    Chandran, V. G. R., and Tang, C. F. (2013). The impacts of transport energy
+   Andreichyk, A., and Tsvetkov, P. (2023). Study of the relationship between                    consumption, foreign direct investment and income on CO2 emissions in ASEAN-5
+economic growth and greenhouse gas emissions of the shanghai cooperation                         economies. Renew. Sustain. Energy Rev. 24, 445–453. doi: 10.1016/j.rser.2013.03.054
+organization countries on the basis of the environmental Kuznets curve. Resources
+                                                                                                     Chen, P. Y., Chen, S. T., Hsu, C. S., and Chen, C. C. (2016). Modeling the global
+12:80. doi: 10.3390/resources12070080
+                                                                                                 relationships among economic growth, energy consumption and CO2 emissions.
+   Ang, J. B. (2007). CO2 emission, energy consumption and output in France. Energy              Renew. Sustain. Energy Rev. 65, 420–431. doi: 10.1016/j.rser.2016.06.074
+Policy 35, 4772–4778. doi: 10.1016/j.enpol.2007.03.032
+                                                                                                    Esso, L. J., and Keho, Y. (2016). Energy consumption, economic growth and carbon
+   Ardakani, M. K., and Seyedaliakbar, S. M. (2019). Impact of energy consumption                emissions: cointegration and causality evidence from selected African countries. Energy
+and economic growth on CO2 emission using multivariate regression. Energy Strat.                 114, 492–497. doi: 10.1016/j.energy.2016.08.010
+Rev. 26:100428. doi: 10.1016/j.esr.2019.100428
+                                                                                                    Fan, W., and Hao, Y. (2020). An empirical research on the relationship amongst
+    Baloch, M. A., and Suad, S. (2018). Modeling the impact of transport energy                  renewable energy consumption, economic growth and foreign direct investment in
+consumption on CO2 emission in Pakistan: evidence from ARDL approach. Environ.                   China. Renew. Energy 146, 598–609. doi: 10.1016/j.renene.2019.06.170
+Sci. Pollut. Res. 25, 9461–9473. doi: 10.1007/s11356-018-1230-0
+                                                                                                    Grabara, J., Tleppayev, A., Dabylova, M., Mihardjo, L. W., and Dacko-Pikiewicz,
+   Ben Jebli, M., Ben Youssef, S., and Apergis, N. (2019). The dynamic linkage                   Z. (2021). Empirical research on the relationship amongst renewable energy
+between renewable energy, tourism, CO2 emissions, economic growth, foreign direct                consumption, economic growth and foreign direct investment in Kazakhstan and
+investment, and trade. Latin Am. Econ. Rev. 28, 1–19. doi: 10.1186/s40503-019-0063-7             Uzbekistan. Energies 14:332. doi: 10.3390/en14020332
+   Bilalli, A., Gollopeni, K. S., Beka, A., and Gara, A. (2024). The relationship between           Hanif, I., Raza, S. M. F., Gago-de-Santos, P., and Abbas, Q. (2019). Fossil fuels,
+renewable energy consumption, carbon dioxide emissions, economic growth, and                     foreign direct investment, and economic growth have triggered CO2 emissions
+
+
+
+
+Frontiers in Environmental Economics                                                        13                                                                         frontiersin.org
+Gibba et al.                                                                                                                                           10.3389/frevc.2024.1428754
+
+
+
+
+in emerging Asian economies: some empirical evidence. Energy 171, 493–501.                      and economic growth of BRICS and OECD regions: quantile regression estimation.
+doi: 10.1016/j.energy.2019.01.011                                                               Environ. Sci. Pollut. Res. 28, 16014–16028. doi: 10.1007/s11356-020-11823-8
+   Javed, A., Rapposelli, A., Shah, M., and Javed, A. (2023). Nexus between energy                  Naz, S., Sultan, R., Zaman, K., Aldakhil, A. M., Nassani, A. A., and Abro, M. M.
+consumption, foreign direct investment, oil prices, economic growth, and carbon                 Q. (2019). Moderating and mediating role of renewable energy consumption, FDI
+emissions in Italy: fresh evidence from autoregressive distributed lag and wavelet              inflows, and economic growth on carbon dioxide emissions: evidence from robust least
+coherence approach. Energies 16:5885. doi: 10.3390/en16165885                                   square estimator. Environ. Sci. Pollut. Res. 26, 2806–2819. doi: 10.1007/s11356-018-
+                                                                                                3837-6
+   Jian, J., Fan, X., He, P., Xiong, H., and Shen, H. (2019). The effects of energy
+consumption, economic growth and financial development on CO2 emissions in                         Nutá, F. M., Sharafat, A., Abban, O. J., Khan, I., Irfan, M., Nutá, A. C., et al.
+China: a VECM approach. Sustainability 11:4850. doi: 10.3390/su11184850                         (2024). The relationship among urbanization, economic growth, renewable energy
+                                                                                                consumption, and environmental degradation: a comparative view of European and
+   Jiang, Y. (2015). Foreign direct investment, pollution and the environmental quality:
+                                                                                                Asian emerging economies. Gondwana Res. 128, 325–339. doi: 10.1016/j.gr.2023.10.023
+a model with empirical evidence from the Chinese Regions. Int. Trade J. 29, 1–16.
+doi: 10.1080/08853908.2014.1001538                                                                 Opoku, E. E. O., and Boachie, M. K. (2020). The environmental impact
+   Jin, L., Chang, Y. H., Wang, M., Zheng, X. Z., Yang, J. X., and Gu, J. (2022).               of industrialization and foreign direct investment. Energy Policy 137:111178.
+The dynamics of CO2 emissions, energy consumption, and economic development:                    doi: 10.1016/j.enpol.2019.111178
+evidence from the top 28 greenhouse gas emitters. Environ. Sci. Pollut. Res. 29,                   Osobajo, O. A., Otitoju, A., Otitoju, M. A., and Oke, A. (2020). The impact of
+36565–36574. doi: 10.1007/s11356-021-18069-y                                                    energy consumption and economic growth on carbon dioxide emissions. Sustainability
+   Kahia, M., Ben Jebli, M., and Belloumi, M. (2019). Analysis of the impact                    12:7965. doi: 10.3390/su12197965
+of renewable energy consumption and economic growth on carbon dioxide                              Ostic, D., Twum, A. K., Agyemang, A. O., and Boahen, H. A. (2022). Assessing
+emissions in 12 MENA countries. Clean Technol. Environ. Policy 21, 871–885.                     the impact of oil and gas trading, foreign direct investment inflows, and economic
+doi: 10.1007/s10098-019-01676-2                                                                 growth on carbon emission for OPEC member countries. Environ. Sci. Pollut. Res. 29,
+   Kastratović, R. (2019). Impact of foreign direct investment on greenhouse gas               43089–43101. doi: 10.1007/s11356-021-18156-0
+emissions in agriculture of developing countries. Austr. J. Agric. Resour. Econ. 63,               Pao, H. T., and Tsai, C. M. (2011). Multivariate granger causality between CO2
+620–642. doi: 10.1111/1467-8489.12309                                                           emissions, energy consumption, FDI (Foreign Direct Investment), and GDP (Gross
+   Khan, M. K., Teng, J. Z., Khan, M. I., and Khan, M. O. (2019). Impact of                     Domestic Product): evidence from a panel of BRIC (Brazil, Russian Federation, India,
+globalization, economic factors and energy consumption on CO2 emissions in                      and China) Countries. Energy 36, 685–693. doi: 10.1016/j.energy.2010.09.041
+Pakistan. Sci. Total Environ. 688, 424–436. doi: 10.1016/j.scitotenv.2019.06.065                   Paramati, S. R., Ummalla, M., and Apergis, N. (2016). The effect of foreign direct
+   Khandker, L. L., Amin, S. B., and Khan, F. (2018). Renewable energy consumption              investment and stock market growth on clean energy use across a panel of emerging
+and foreign direct investment: reports from Bangladesh. J. Account. 8, 72–87.                   market economies. Energy Econ. 56, 29–41. doi: 10.1016/j.eneco.2016.02.008
+   Kim, S. (2019). CO2 emissions, foreign direct investments, energy consumption,                  Parveen, S., Sadiqa, B. A., Yasmin, F., and Ali, S. (2021). Impact of energy
+and GDP in developing countries: a more comprehensive study using panel vector                  consumption on economic growth, foreign direct investment and environmental
+error correction model. Korean Econ. Rev. 35, 5–24.                                             degradation: evidence from Pakistan. Rev. Appl. Manag. Soc. Sci. 4, 13–25.
+                                                                                                doi: 10.47067/ramss.v4i1.95
+   Kim, S. (2020). The effects of foreign direct investment, economic growth, industrial
+structure, renewable and nuclear energy, and urbanization on Korean greenhouse gas                  Paul, S. C., Rosid, M. H. O., Sharif, M. J., and Rajonee, A. A. (2021). Foreign direct
+emissions. Sustainability 12:1625. doi: 10.3390/su12041625                                      investment and CO2, CH4, N2O, greenhouse gas emissions: a cross country study. Int.
+                                                                                                J. Econ. Finan. Issues 11:97. doi: 10.32479/ijefi.11535
+   Koçak, E., and Sarkgüneşi, A. (2018). The impact of foreign direct investment on
+CO2 emissions in Turkey: new evidence from cointegration and bootstrap causality                   Pesaran, M. H., Shin, Y., and Smith, R. J. (2001). Bounds testing approaches to the
+analysis. Environ. Sci. Pollut. Res. 25, 790–804. doi: 10.1007/s11356-017-0468-2                analysis of level relationships. J. Appl. Econometr. 16, 289–326. doi: 10.1002/jae.616
+   Lee, J. W. (2013). The contribution of foreign direct investment to clean                       Rahaman, M., Hossain, M., and Chen, S. (2022). The impact of foreign
+energy use, carbon emissions and economic growth. Energy Policy 55, 483–489.                    direct investment, tourism, electricity consumption, and economic development
+doi: 10.1016/j.enpol.2012.12.039                                                                on CO2 emissions in Bangladesh. Environ. Sci. Pollut. Res. 29, 37344–37358.
+                                                                                                doi: 10.1007/s11356-021-18061-6
+   Leitão, N. C. (2015). Energy consumption and foreign direct investment: a panel
+data analysis for Portugal. Int. J. Energy Econ. Policy 5, 138–147.                                Raihan, A. (2024). Influences of foreign direct investment and carbon
+                                                                                                emission on economic growth in Vietnam. J. Environ. Sci. Econ. 3, 1–17.
+   Liobikiene, G., and Butkus, M. (2019). Scale, composition, and technique effects             doi: 10.56556/jescae.v3i1.670
+through which the economic growth, foreign direct investment, urbanization,
+and trade affect greenhouse gas emissions. Renew. Energy 132, 1310–1322.                           Rehman, A., Ma, H., Ahmad, M., Ozturk, I., and Işik, C. (2021). An asymmetrical
+doi: 10.1016/j.renene.2018.09.032                                                               analysis to explore the dynamic impacts of CO2 emission to renewable energy,
+                                                                                                expenditures, foreign direct investment, and trade in Pakistan. Environ. Sci. Pollut. Res.
+   Lu, J., Imran, M., Haseeb, A., Saud, S., Wu, M., Siddiqui, F., et al. (2021).                28, 53520–53532. doi: 10.1007/s11356-021-14537-7
+Nexus between financial development, FDI, globalization, energy consumption
+and environment: evidence from BRI countries. Front. Energy Res. 9:707590.                         Salahuddin, M., Alam, K., Ozturk, I., and Sohag, K. (2018). The effects of
+doi: 10.3389/fenrg.2021.707590                                                                  electricity consumption, economic growth, financial development and foreign direct
+                                                                                                investment on CO2 emissions in Kuwait. Renew. Sustain. Energy Rev. 81, 2002–2010.
+   Mahmood, H., and Saqib, N. (2022). Oil rents, economic growth, and CO2                       doi: 10.1016/j.rser.2017.06.009
+emissions in 13 OPEC member economies: asymmetry analyses. Front. Environ. Sci.
+10:1025756. doi: 10.3389/fenvs.2022.1025756                                                        Salahuddin, M., and Gow, J. (2019). Effects of energy consumption and economic
+                                                                                                growth on environmental quality: evidence from Qatar. Environ. Sci. Pollut. Res. 26,
+   Mejia, S. A. (2022). The harmful effects of primary sector foreign direct investment         18124–18142. doi: 10.1007/s11356-019-05188-w
+on carbon dioxide emissions in developing countries, 2000–2018. Soc. Sci. Q. 103,
+1475–1488. doi: 10.1111/ssqu.13211                                                                 Sarkodie, S. A., and Strezov, V. (2019). Effect of foreign direct
+                                                                                                investments, economic development and energy consumption on greenhouse
+   Mert, M., and Bölük, G. (2016). Do foreign direct investment and renewable                   gas emissions in developing countries. Sci. Total Environ. 646, 862–871.
+energy consumption affect the CO2 emissions? New evidence from a panel ARDL                     doi: 10.1016/j.scitotenv.2018.07.365
+approach to Kyoto Annex countries. Environ. Sci. Pollut. Res. 23, 21669–21681.
+doi: 10.1007/s11356-016-7413-7                                                                     Sbia, R., Shahbaz, M., and Hamdi, H. (2014). A contribution of foreign direct
+                                                                                                investment, clean energy, trade openness, carbon emissions and economic growth to
+   Mert, M., Bölük, G., and Çaglar, A. E. (2019). Interrelationships among foreign              energy demand in UAE. Econ. Model. 36, 191–197. doi: 10.1016/j.econmod.2013.09.047
+direct investments, renewable energy, and CO2 emissions for different European
+country groups: a panel ARDL approach. Environ. Sci. Pollut. Res. 26, 21495–21510.                 Sharmiladevi, J. C. (2024). Impact study of foreign direct investment on carbon
+doi: 10.1007/s11356-019-05415-4                                                                 dioxide emission, economic growth, trade openness for India following ARDL
+                                                                                                approach. Int. J. Energy Econ. Policy 14, 612–619. doi: 10.32479/ijeep.15309
+   Mohsin, M., Kamran, H. W., Nawaz, M. A., Hussain, M. S., and Dahri, A. S.
+(2021). Assessing the impact of transition from nonrenewable to renewable energy                    Singh, A., Gangopadhyay, S., Nanda, P. K., Bhattacharya, S., Sharma, C., and Bhan,
+consumption on economic growth-environmental nexus from developing Asian                        C. (2008). Trends of greenhouse gas emissions from the road transport sector in India.
+economies. J. Environ. Manage. 284:111999. doi: 10.1016/j.jenvman.2021.111999                   Sci. Total Environ. 390, 124–131. doi: 10.1016/j.scitotenv.2007.09.027
+   Muhammad, B., Khan, M. K., Khan, M. I., and Khan, S. (2021). Impact                             Tang, C. F., and Tan, B. W. (2015). The impact of energy consumption, income and
+of foreign direct investment, natural resources, renewable energy consumption,                  foreign direct investment on carbon dioxide emissions in Vietnam. Energy 79, 447–454.
+and economic growth on environmental degradation: evidence from BRICS,                          doi: 10.1016/j.energy.2014.11.033
+developing, developed and global countries. Environ. Sci. Pollut. Res. 28, 21789–21798.            Teng, J. Z., Khan, M. K., Khan, M. I., Chishti, M. Z., and Khan, M. O. (2021).
+doi: 10.1007/s11356-020-12084-1                                                                 Effect of foreign direct investment on CO2 emission with the role of globalization,
+   Nawaz, M. A., Hussain, M. S., Kamran, H. W., Ehsanullah, S., Maheen, R., and                 institutional quality with pooled mean group panel ARDL. Environ. Sci. Pollut. Res.
+Shair, F. (2021). Trilemma association of energy consumption, carbon emission,                  28, 5271–5282. doi: 10.1007/s11356-020-10823-y
+
+
+
+
+Frontiers in Environmental Economics                                                       14                                                                           frontiersin.org
+Gibba et al.                                                                                                                                       10.3389/frevc.2024.1428754
+
+
+
+
+   Thuy, D. P., and Nguyen, H. T. (2022). Effects of trade openness on                        an empirical evidence from SAARC region. J. Environ. Manage. 243, 472–480.
+environmental quality: Evidence from developing countries. J. Appl. Econ. 27:2339610.         doi: 10.1016/j.jenvman.2019.05.001
+doi: 10.21203/rs.3.rs-1479740/v1
+                                                                                                 World Development Indicators (WDIs) (2022). Available online at: https://
+   Udeagha, M. C., and Ngepah, N. (2023). Can public–private partnership investment           databank.worldbank.org/source/world-development-indicators
+in energy (PPPI) mitigate CO2 emissions in South Africa? Fresh evidence from
+                                                                                                  Xie, Q., Wang, X., and Cong, X. (2020). How does foreign direct investment affect
+the novel dynamic ARDL simulations approach. Front. Environ. Sci. 10:1044605.
+                                                                                              CO2 emissions in emerging countries? New findings from a nonlinear panel analysis.
+doi: 10.3389/fenvs.2022.1044605
+                                                                                              J. Clean. Prod. 249:119422. doi: 10.1016/j.jclepro.2019.119422
+   Udemba, E. N., Magazzino, C., and Bekun, F. V. (2020). Modeling the nexus
+                                                                                                 Yusuf, A. M., Abubakar, A. B., and Mamman, S. O. (2020). Relationship
+between pollutant emission, energy consumption, foreign direct investment, and
+                                                                                              between greenhouse gas emission, energy consumption, and economic
+economic growth: new insights from China. Environ. Sci. Pollut. Res. 27, 17831–17842.
+                                                                                              growth: evidence from some selected oil-producing African countries.
+doi: 10.1007/s11356-020-08180-x
+                                                                                              Environ. Sci. Pollut. Res. 27, 15815–15823. doi: 10.1007/s11356-020-08
+   Wang, F., and Taghvaee, V. M. (2023). Impact of technology and economic                    065-z
+complexity on environmental pollution and economic growth in developing and
+                                                                                                 Zafar, M. W., Qin, Q., and Zaidi, S. A. H. (2020). Foreign direct investment and
+developed countries: using IPAT and STIRPAT models. Environ. Sci. Pollut. Res. 30,
+                                                                                              education as determinants of environmental quality: the importance of post Paris
+73349–73360. doi: 10.1007/s11356-023-27569-y
+                                                                                              Agreement (COP21). J. Environ. Manage. 270:110827. doi: 10.1016/j.jenvman.2020.11
+   Wang, Q., Wang, X., Li, R., and Jiang, X. (2024). Reinvestigating the environmental        0827
+Kuznets curve (EKC) of carbon emissions and ecological footprint in 147
+                                                                                                 Zhang, C., and Zhou, X. (2016). Does foreign direct investment lead to lower CO2
+countries: a matter of trade protectionism. Human. Soc. Sci. Commun. 11, 1–17.
+                                                                                              emissions? Evidence from a regional analysis in China. Renew. Sustain. Energy Rev. 58,
+doi: 10.1057/s41599-024-02639-9
+                                                                                              943–951. doi: 10.1016/j.rser.2015.12.226
+   Wang, Y., and Huang, Y. (2022). Impact of foreign direct investment on the carbon
+                                                                                                  Zhang, T., Yin, J., Li, Z., Jin, Y., Ali, A., and Jiang, B. (2023). A dynamic
+dioxide emissions of East Asian countries based on a panel ARDL method. Front.
+                                                                                              relationship between renewable energy consumption, non-renewable energy
+Environ. Sci. 10:937837. doi: 10.3389/fenvs.2022.937837
+                                                                                              consumption, economic growth and CO2 emissions: evidence from Asian
+   Waqih, M. A. U., Bhutto, N. A., Ghumro, N. H., Kumar, S., and Salam, M. A.                 emerging economies. Front. Environ. Sci. 10:1092196. doi: 10.3389/fenvs.2022.109
+(2019). Rising environmental degradation and impact of foreign direct investment:             2196
+
+
+
+
+Frontiers in Environmental Economics                                                     15                                                                        frontiersin.org
+
