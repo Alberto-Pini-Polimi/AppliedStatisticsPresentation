@@ -13,7 +13,6 @@
 }
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:#f1f5f9}
-html.counting [data-count]{opacity:0}
 .slide-layout{position:absolute;left:50%;top:50%;width:1280px;height:720px;
   transform:translate(-50%,-50%) scale(var(--slide-scale,1));transform-origin:center;
   overflow:hidden;background:var(--bg);color:var(--fg);font-family:var(--font);
@@ -28,8 +27,6 @@ h1{font-size:49px;line-height:1.07;letter-spacing:-.02em;font-weight:760;margin:
 .body{flex:1;min-height:0;display:flex;flex-direction:column}
 .icon{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;
   stroke-linecap:round;stroke-linejoin:round}
-.icon.sm{width:18px;height:18px}
-.icon.lg{width:26px;height:26px}
 .takeaway{border-left:0;background:var(--card);border-radius:0 12px 12px 0;
   padding:16px 24px 16px 29px;font-size:23px;line-height:1.35;margin:20px 0 0;
   max-width:none;text-align:left;color:var(--fg);font-weight:400;position:relative}
@@ -50,42 +47,54 @@ html.show-all .step-hidden{visibility:visible!important;opacity:1!important}
 @keyframes ui-pop{from{opacity:0;transform:scale(.55)}to{opacity:1;transform:scale(1)}}
 @keyframes ui-zoom{from{transform:scale(1.06)}to{transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){
-  .kicker,h1,.lead,.source,.hero,.scale,.sign-row,.study,.gap,.paper,.metric,.col,.col li,.icon{
+  .kicker,h1,.lead,.source,.hero,.scale,.study,.sign-row,.gap,.paper,[class*=row],[class*=card],[class*=cell],[class*=metric]{
     animation:none!important;transition:none!important}
   .build [data-step]{transition:none!important}
-  .takeaway:before,.hero img{transition:none!important;animation:none!important}
-  .mark,.dot,.sign b{animation:none!important}
+  .hero img,.dot{animation:none!important}
 }
-
-.scales{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:44px;
-  align-content:center;flex:1;padding-top:10px}
-.scale{position:relative;border-top:1px solid var(--line);padding-top:36px}
-.scale.step-visible .dot{animation:ui-pop .55s cubic-bezier(.34,1.56,.64,1) both}
-.scale.step-visible .head .icon{animation:ui-pop .5s cubic-bezier(.34,1.56,.64,1) .08s both}
-.dot{position:absolute;top:-8px;left:0;width:15px;height:15px;border-radius:50%;
+/* ---- SLIDE-SPECIFIC CSS GOES HERE ---- */
+/* slide 9 — the review at three scales */
+.scales{flex:1;min-height:0;display:grid;grid-template-rows:repeat(3,1fr);
+  padding-top:60px}
+.scale{position:relative;display:flex;flex-direction:column;justify-content:center;
+  border-top:1px solid var(--line);min-height:0}
+.scale:last-child{border-bottom:1px solid var(--line)}
+.scale .dot{position:absolute;top:-8px;left:0;width:15px;height:15px;border-radius:50%;
   background:var(--accent);border:3px solid #fff;box-shadow:0 0 0 1px var(--line)}
 .scale.s2 .dot{background:#557b91}
 .scale.s3 .dot{background:var(--accent2)}
-.scale .num{font-size:13px;letter-spacing:.12em;color:var(--muted);font-weight:650}
-.head{display:flex;align-items:center;gap:12px;margin:12px 0 14px}
-.head .icon{width:26px;height:26px}
-.head h2{font-size:38px;line-height:1.1;letter-spacing:-.025em;margin:0;font-weight:730}
-.s1 .icon{color:var(--accent)}
-.s2 .icon{color:#557b91}
-.s3 .icon{color:var(--accent2)}
-.scale p{font-size:19px;line-height:1.45;color:var(--muted);margin:0;max-width:300px}
-.hero{position:absolute;top:38px;right:52px;width:350px;margin:0;
+.scale.step-visible .dot{animation:ui-pop .55s cubic-bezier(.34,1.56,.64,1) both}
+.head{display:flex;align-items:center;gap:14px}
+.head .num{font-size:14px;letter-spacing:.16em;color:var(--muted);font-weight:700;
+  width:44px;flex:none}
+.head .icon{width:28px;height:28px}
+.head h2{font-size:44px;line-height:1.05;letter-spacing:-.03em;margin:0;font-weight:740}
+.s1 .head .icon{color:var(--accent)}
+.s2 .head .icon{color:#557b91}
+.s3 .head .icon{color:var(--accent2)}
+.foot{display:flex;align-items:baseline;gap:14px;margin:12px 0 0 100px}
+.scale .claim{font-size:21px;line-height:1.35;font-weight:640;letter-spacing:-.01em;
+  color:var(--fg);margin:0;white-space:nowrap}
+.scale .ex{font-size:19px;line-height:1.35;color:var(--muted);margin:0;
+  white-space:nowrap}
+.scale .ex:before{content:"—  "}
+.scale .ex{text-overflow:ellipsis;overflow:hidden}
+.hero{margin:0;position:absolute;top:34px;right:52px;width:300px;
   animation:ui-rise .8s cubic-bezier(.22,.61,.36,1) .26s both}
-.hero img{width:350px;height:197px;object-fit:cover;display:block;border:1px solid var(--line);
+.hero img{display:block;width:300px;height:169px;object-fit:cover;border:1px solid var(--line);
   filter:grayscale(1) contrast(1.03) brightness(.98);
   animation:ui-zoom 1.6s cubic-bezier(.22,.61,.36,1) .26s both}
-.hero figcaption{font-size:11.5px;line-height:1.35;color:var(--muted);margin-top:7px;max-width:350px}
+.hero figcaption{font-size:12.5px;line-height:1.35;color:var(--muted);margin-top:7px;max-width:300px}
+
 </style>
 <script>
   if (window.__SLIDEUI && window.__SLIDEUI.showAll) document.documentElement.classList.add("show-all");
 </script>
 </head>
 <body>
+<!-- SPEAKER NOTES:
+The review is easiest to read by the scale of the sample, not by method. Country studies are single cases — China, Kuwait, Pakistan — with local context and findings that do not travel far. Regional panels are larger, but the signs start to disagree: MENA, BRICS and Sub-Saharan Africa do not tell one story. Only a handful of studies look at OPEC itself, and Ostic et al. (2022) and Yusuf et al. (2020) are the closest to this paper.
+-->
 <div class="slide-layout"><section class="slide build" data-steps="3">
   <p class="kicker">03 / Literature review</p>
   <h1>One question, many settings.</h1>
@@ -93,61 +102,33 @@ html.show-all .step-hidden{visibility:visible!important;opacity:1!important}
 
   <figure class="hero">
     <img src="assets/nkossa-flare.jpg" alt="Gas flaring on the N'Kossa offshore platform in Congo">
-    <figcaption>Gas flaring, N’Kossa platform, Congo.</figcaption>
+    <figcaption>Gas flaring, N&rsquo;Kossa platform, Congo.</figcaption>
   </figure>
 
   <div class="body">
     <div class="scales">
       <div class="scale s1" data-step="1">
         <span class="dot"></span>
-        <div class="num">01</div>
-        <div class="head"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.9 2.5 15.1 0 18M12 3c-2.5 2.9-2.5 15.1 0 18"/></svg><h2>Country</h2></div>
-        <p>Single cases, local context.<br>China · Kuwait · Pakistan</p>
+        <div class="head"><span class="num">01</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.9 2.5 15.1 0 18M12 3c-2.5 2.9-2.5 15.1 0 18"/></svg><h2>Country</h2></div>
+        <div class="foot"><p class="claim">Single cases, local context.</p><p class="ex">China &middot; Kuwait &middot; Pakistan</p></div>
       </div>
 
       <div class="scale s2" data-step="2">
         <span class="dot"></span>
-        <div class="num">02</div>
-        <div class="head"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/></svg><h2>Region</h2></div>
-        <p>Panels, mixed signs.<br>MENA · BRICS · Sub-Saharan Africa</p>
+        <div class="head"><span class="num">02</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/></svg><h2>Region</h2></div>
+        <div class="foot"><p class="claim">Panels, mixed signs.</p><p class="ex">MENA &middot; BRICS &middot; Sub-Saharan Africa</p></div>
       </div>
 
       <div class="scale s3" data-step="3">
         <span class="dot"></span>
-        <div class="num">03</div>
-        <div class="head"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 6.2 6 10.5A6 6 0 0 1 6 13.5C6 9.2 12 3 12 3Z"/></svg><h2>OPEC</h2></div>
-        <p>Few studies, closest fit.<br>Ostic 2022 · Yusuf 2020</p>
+        <div class="head"><span class="num">03</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 6.2 6 10.5A6 6 0 0 1 6 13.5C6 9.2 12 3 12 3Z"/></svg><h2>OPEC</h2></div>
+        <div class="foot"><p class="claim">Few studies, closest fit.</p><p class="ex">Ostic 2022 &middot; Yusuf 2020</p></div>
       </div>
     </div>
   </div>
 
-  <p class="source">Paper §2.1 — review of previous empirical studies. Photo: S. Lesbats / IFREMER (CC BY 4.0), cropped.</p>
+  <div class="takeaway" data-step="3"><b>Same question, different scale</b> &mdash; the answer changes with the sample: country, region, or OPEC.</div>
+  <p class="source">Paper &sect;2.1 &mdash; review of previous empirical studies. Photo: S. Lesbats / IFREMER (CC BY 4.0), cropped.</p>
 </section></div>
-<script>
-(function(){
-  document.documentElement.classList.add("counting");
-  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  document.querySelectorAll("[data-count]").forEach(function(el){
-    var raw = el.getAttribute("data-count");
-    var target = parseFloat(raw);
-    var dec = (raw.split(".")[1] || "").length;
-    var plus = el.hasAttribute("data-plus");
-    var delay = Number(el.getAttribute("data-count-delay") || 0);
-    var minus = target < 0 ? "−" : (plus ? "+" : "");
-    function fmt(v){ return minus + Math.abs(v).toFixed(dec); }
-    if (reduce) { el.textContent = fmt(target); el.style.opacity = "1"; return; }
-    var start = null, dur = 900;
-    function tick(now){
-      if (!start) start = now;
-      var p = Math.min(1, (now - start) / dur);
-      var e = 1 - Math.pow(1 - p, 3);
-      el.textContent = fmt(target * e);
-      if (p < 1) requestAnimationFrame(tick); else el.textContent = fmt(target);
-    }
-    function begin(){ el.style.opacity = "1"; requestAnimationFrame(tick); }
-    if (delay) setTimeout(begin, delay); else begin();
-  });
-})();
-</script>
 </body>
 </html>

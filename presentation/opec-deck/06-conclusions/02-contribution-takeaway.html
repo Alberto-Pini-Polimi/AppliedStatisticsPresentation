@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>What this adds</title>
+<title>What this adds &mdash; and what it does not</title>
 <link rel="stylesheet" href="slideui.css">
 <script src="slideui.js" defer></script>
 <style>:root{
@@ -27,8 +27,6 @@ h1{font-size:49px;line-height:1.07;letter-spacing:-.02em;font-weight:760;margin:
 .body{flex:1;min-height:0;display:flex;flex-direction:column}
 .icon{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;
   stroke-linecap:round;stroke-linejoin:round}
-.icon.sm{width:18px;height:18px}
-.icon.lg{width:26px;height:26px}
 .takeaway{border-left:0;background:var(--card);border-radius:0 12px 12px 0;
   padding:16px 24px 16px 29px;font-size:23px;line-height:1.35;margin:20px 0 0;
   max-width:none;text-align:left;color:var(--fg);font-weight:400;position:relative}
@@ -47,91 +45,111 @@ html.show-all .build [data-step]{opacity:1!important;transform:none!important;tr
 html.show-all .step-hidden{visibility:visible!important;opacity:1!important}
 @keyframes ui-rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @keyframes ui-pop{from{opacity:0;transform:scale(.55)}to{opacity:1;transform:scale(1)}}
-@keyframes ui-zoom{from{transform:scale(1.06)}to{transform:scale(1)}}
+@keyframes ui-draw{to{stroke-dashoffset:0}}
 @media(prefers-reduced-motion:reduce){
-  .kicker,h1,.lead,.source,.hero,.scale,.sign-row,.study,.gap,.paper,.metric,.col,.col li,.icon{
-    animation:none!important;transition:none!important}
+  .kicker,h1,.lead,.source,[class*=row],[class*=card],[class*=cell],[class*=metric]{animation:none!important}
   .build [data-step]{transition:none!important}
+  .head-icon path{animation:none!important;stroke-dashoffset:0!important}
 }
-
-.adds{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:stretch;margin:auto 0}
-.col{position:relative;z-index:1;border-radius:18px;padding:26px 30px;overflow:hidden;
-  border:1px solid var(--line)}
-.col.add{background:linear-gradient(180deg,#f7faf9,#ffffff);border-color:#e1ebe6;
+/* ---- slide 2: what the paper adds and does not add ---- */
+.cards{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.card{position:relative;display:flex;flex-direction:column;border-radius:18px;
+  padding:22px 28px 10px;border:1px solid var(--line);overflow:hidden}
+.card.add{background:linear-gradient(180deg,#f7faf9,#ffffff);border-color:#e1ebe6;
   border-top:2px solid var(--accent)}
-.col.not{background:linear-gradient(180deg,#fbf8f6,#ffffff);border-color:#f0e4df;
+.card.not{background:linear-gradient(180deg,#fbf8f6,#ffffff);border-color:#f0e4df;
   border-top:2px solid var(--accent2)}
-.col h2{display:flex;align-items:center;gap:8px;font-size:13px;letter-spacing:.14em;
-  text-transform:uppercase;font-weight:700;margin:0 0 22px}
-.col h2 .icon{width:18px;height:18px}
+.chead{display:flex;align-items:center;gap:12px;padding-bottom:13px;
+  border-bottom:1px solid var(--line)}
+.badge{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;
+  justify-content:center;flex:none}
+.add .badge{background:#e2efec;color:var(--accent)}
+.not .badge{background:#f7ebe5;color:var(--accent2)}
+.badge .icon{width:22px;height:22px}
+.chead h2{font-size:13px;letter-spacing:.15em;text-transform:uppercase;font-weight:760;margin:0}
+.add .chead h2{color:var(--accent)}
+.not .chead h2{color:var(--accent2)}
+.chead:after{content:"";flex:1;height:1px;background:var(--line)}
 .head-icon path{stroke-dasharray:1;stroke-dashoffset:1}
-.adds.step-visible .add .head-icon path{animation:ui-draw .7s cubic-bezier(.22,.61,.36,1) .42s both}
-.col.not.step-visible .head-icon path{animation:ui-draw .7s cubic-bezier(.22,.61,.36,1) .18s both}
+.card.step-visible .head-icon path{animation:ui-draw .8s cubic-bezier(.22,.61,.36,1) .35s both}
 html.show-all .head-icon path{stroke-dashoffset:0!important;animation:none!important}
-.col.add h2{color:var(--accent)}
-.col.not h2{color:var(--accent2)}
-.col ul{list-style:none;padding:0;margin:0}
-.col li{font-size:26px;line-height:1.35;padding:15px 0;border-top:1px solid var(--line);
-  font-weight:620;letter-spacing:-.01em}
-.col li:last-child{border-bottom:1px solid var(--line)}
-.col.not li{color:var(--muted);font-weight:500}
+.items{flex:1;min-height:0;display:flex;flex-direction:column}
+.item{flex:1;display:flex;flex-direction:column;justify-content:center;padding:12px 0;
+  border-top:1px solid var(--line);min-height:0}
+.item:first-child{border-top:0}
+.item h3{font-size:23px;line-height:1.15;letter-spacing:-.015em;margin:0;font-weight:730}
+.card.not .item h3{color:#404852}
+.item p{font-size:18px;line-height:1.38;color:var(--muted);margin:5px 0 0;max-width:452px}
 </style>
 <script>
   if (window.__SLIDEUI && window.__SLIDEUI.showAll) document.documentElement.classList.add("show-all");
 </script>
 </head>
 <body>
-<div class="slide-layout"><section class="slide build" data-steps="2">
+<!-- SPEAKER NOTES:
+Two receipts to hand over. What the paper adds: an OPEC-only panel instead of a pooled global sample, an ARDL split between the short run and the long run, and estimates a policy audience can actually use. What it does not do: it cannot prove causality, because this is an observational design and section 1.4 says causal readings need caution; it does not settle the FDI sign, which stays negative at minus 0.4191 but insignificant; and it does not claim to travel beyond OPEC. So the contribution is context-specific evidence, not a universal law.
+-->
+<div class="slide-layout"><section class="slide build" data-steps="3">
   <p class="kicker">06 / Concluding remarks</p>
-  <h1>What this adds — and what it does not.</h1>
-  <p class="lead">One panel. Two horizons. A careful reading.</p>
+  <h1>What this adds &mdash; and what it does not.</h1>
+  <p class="lead">One OPEC panel, two horizons &mdash; what the design buys, and where it stops.</p>
 
   <div class="body">
-    <div class="adds" data-step="1">
-      <div class="col add">
-        <h2><svg class="icon head-icon" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="m4 12 5 5L20 6"/></svg>Adds</h2>
-        <ul>
-          <li>An OPEC-only panel</li>
-          <li>Short run vs long run</li>
-          <li>Policy-relevant evidence</li>
-        </ul>
-      </div>
+    <div class="cards">
+      <section class="card add" data-step="1">
+        <div class="chead">
+          <span class="badge">
+            <svg class="icon head-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path pathLength="1" d="m4 12.3 5.2 5.2L20 5.5"/>
+            </svg>
+          </span>
+          <h2>Adds</h2>
+        </div>
+        <div class="items">
+          <div class="item">
+            <h3>An OPEC-only panel</h3>
+            <p>Member states only &mdash; not a pooled global sample.</p>
+          </div>
+          <div class="item">
+            <h3>Short run vs long run</h3>
+            <p>Immediate reactions, then the equilibrium relationship.</p>
+          </div>
+          <div class="item">
+            <h3>Policy-relevant evidence</h3>
+            <p>Signs and sizes that map onto real policy levers.</p>
+          </div>
+        </div>
+      </section>
 
-      <div class="col not" data-step="2">
-        <h2><svg class="icon head-icon" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M6 6l12 12M18 6 6 18"/></svg>Does not</h2>
-        <ul>
-          <li>Prove causality</li>
-          <li>Resolve the FDI effect</li>
-          <li>Generalize beyond OPEC</li>
-        </ul>
-      </div>
+      <section class="card not" data-step="2">
+        <div class="chead">
+          <span class="badge">
+            <svg class="icon head-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path pathLength="1" d="M6 6l12 12M18 6 6 18"/>
+            </svg>
+          </span>
+          <h2>Does not</h2>
+        </div>
+        <div class="items">
+          <div class="item">
+            <h3>Prove causality</h3>
+            <p>Observational design &mdash; causal reading needs care.</p>
+          </div>
+          <div class="item">
+            <h3>Resolve the FDI effect</h3>
+            <p>Negative at &minus;0.4191, but not significant.</p>
+          </div>
+          <div class="item">
+            <h3>Generalize beyond OPEC</h3>
+            <p>OPEC-specific context; may not travel.</p>
+          </div>
+        </div>
+      </section>
     </div>
   </div>
 
-  <p class="source">Paper §6.1 — concluding remarks.</p>
+  <div class="takeaway" data-step="3"><b>Context-specific evidence, not a universal law</b> &mdash; OPEC is the scope, not the world.</div>
+  <p class="source">Paper &sect;6.1 and &sect;1.4.</p>
 </section></div>
-<script>
-(function(){
-  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  document.querySelectorAll("[data-count]").forEach(function(el){
-    var raw = el.getAttribute("data-count");
-    var target = parseFloat(raw);
-    var dec = (raw.split(".")[1] || "").length;
-    var plus = el.hasAttribute("data-plus");
-    var minus = target < 0 ? "−" : (plus ? "+" : "");
-    function fmt(v){ return minus + Math.abs(v).toFixed(dec); }
-    if (reduce) { el.textContent = fmt(target); return; }
-    var start = null, dur = 900;
-    function tick(now){
-      if (!start) start = now;
-      var p = Math.min(1, (now - start) / dur);
-      var e = 1 - Math.pow(1 - p, 3);
-      el.textContent = fmt(target * e);
-      if (p < 1) requestAnimationFrame(tick); else el.textContent = fmt(target);
-    }
-    requestAnimationFrame(tick);
-  });
-})();
-</script>
 </body>
 </html>

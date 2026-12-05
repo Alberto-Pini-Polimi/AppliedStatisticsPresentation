@@ -13,7 +13,6 @@
 }
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:#f1f5f9}
-html.counting [data-count]{opacity:0}
 .slide-layout{position:absolute;left:50%;top:50%;width:1280px;height:720px;
   transform:translate(-50%,-50%) scale(var(--slide-scale,1));transform-origin:center;
   overflow:hidden;background:var(--bg);color:var(--fg);font-family:var(--font);
@@ -28,8 +27,6 @@ h1{font-size:49px;line-height:1.07;letter-spacing:-.02em;font-weight:760;margin:
 .body{flex:1;min-height:0;display:flex;flex-direction:column}
 .icon{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;
   stroke-linecap:round;stroke-linejoin:round}
-.icon.sm{width:18px;height:18px}
-.icon.lg{width:26px;height:26px}
 .takeaway{border-left:0;background:var(--card);border-radius:0 12px 12px 0;
   padding:16px 24px 16px 29px;font-size:23px;line-height:1.35;margin:20px 0 0;
   max-width:none;text-align:left;color:var(--fg);font-weight:400;position:relative}
@@ -50,51 +47,52 @@ html.show-all .step-hidden{visibility:visible!important;opacity:1!important}
 @keyframes ui-pop{from{opacity:0;transform:scale(.55)}to{opacity:1;transform:scale(1)}}
 @keyframes ui-zoom{from{transform:scale(1.06)}to{transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){
-  .kicker,h1,.lead,.source,.hero,.scale,.sign-row,.study,.gap,.paper,.metric,.col,.col li,.icon{
+  .kicker,h1,.lead,.source,.hero,.scale,.study,.sign-row,.gap,.paper,[class*=row],[class*=card],[class*=cell],[class*=metric]{
     animation:none!important;transition:none!important}
   .build [data-step]{transition:none!important}
-  .takeaway:before,.hero img{transition:none!important;animation:none!important}
-  .mark,.dot,.sign b{animation:none!important}
+  .hero img,.mark{animation:none!important}
 }
-
-.sign-table{display:flex;flex-direction:column;justify-content:center;flex:1;margin-top:2px}
-.sign-head,.sign-row{display:grid;grid-template-columns:230px repeat(3,1fr);align-items:center}
-.sign-head{padding-bottom:13px;border-bottom:2px solid var(--line)}
-.sign-head div{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:650}
-.sign-row{border-bottom:1px solid var(--line);min-height:84px;
-  animation:ui-rise .65s cubic-bezier(.22,.61,.36,1) both}
-.r1{animation-delay:.30s}.r2{animation-delay:.38s}.r3{animation-delay:.46s}.r4{animation-delay:.54s}
-.driver{display:flex;align-items:center;gap:12px;font-size:27px;font-weight:700;
+/* ---- SLIDE-SPECIFIC CSS GOES HERE ---- */
+/* slide 10 — the driver-by-sign matrix */
+.matrix{flex:1;min-height:0;display:flex;flex-direction:column}
+.sign-head,.sign-row{display:grid;grid-template-columns:252px repeat(3,1fr);align-items:center}
+.sign-head{padding-bottom:14px;border-bottom:2px solid var(--line)}
+.sign-head div{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);
+  font-weight:700}
+.sign-head div+div{text-align:center}
+.sign-row{flex:1;min-height:0;border-bottom:1px solid var(--line)}
+.driver{display:flex;align-items:center;gap:13px;font-size:27px;font-weight:700;
   letter-spacing:-.015em}
-.driver .icon{width:24px;height:24px;color:var(--muted)}
-.cell{display:flex;align-items:center;gap:10px}
-.mark{width:18px;height:18px;border-radius:50%;display:inline-block;
-  animation:ui-pop .45s cubic-bezier(.34,1.56,.64,1) both}
-.r1 .mark{animation-delay:.40s}.r2 .mark{animation-delay:.48s}
-.r3 .mark{animation-delay:.56s}.r4 .mark{animation-delay:.64s}
-.legend .mark{animation:none}
+.driver .icon{width:25px;height:25px;color:var(--muted)}
+.cell{display:flex;align-items:center;justify-content:center}
+.mark{display:inline-block;width:20px;height:20px;border-radius:50%}
 .mark.pos.main{background:var(--accent)}
 .mark.neg.main{background:var(--accent2)}
-.mark.pos.counter{border:2px solid var(--accent);background:transparent}
-.mark.neg.counter{border:2px solid var(--accent2);background:transparent}
-.mark.neutral{border:2px solid #b9c2cc;background:transparent}
-.legend{display:flex;gap:30px;font-size:13px;color:var(--muted);margin-top:15px;
-  animation:ui-rise .55s cubic-bezier(.22,.61,.36,1) .72s both}
-.legend span{display:flex;align-items:center;gap:8px}
-.legend i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.mark.pos.counter{border:2.5px solid var(--accent);background:transparent}
+.mark.neg.counter{border:2.5px solid var(--accent2);background:transparent}
+.mark.neutral{border:2.5px solid #b9c2cc;background:transparent}
+.sign-row.step-visible .mark{animation:ui-pop .5s cubic-bezier(.34,1.56,.64,1) .12s both}
+.legend{display:flex;gap:34px;font-size:14px;color:var(--muted);margin-top:16px}
+.legend span{display:flex;align-items:center;gap:9px}
+.legend .mark{width:14px;height:14px}
+.legend .mark.pos.counter,.legend .mark.neg.counter,.legend .mark.neutral{border-width:2px}
+
 </style>
 <script>
   if (window.__SLIDEUI && window.__SLIDEUI.showAll) document.documentElement.classList.add("show-all");
 </script>
 </head>
 <body>
-<div class="slide-layout"><section class="slide build" data-steps="1">
+<!-- SPEAKER NOTES:
+This matrix summarises the review in section 2.1; it is not a set of estimates from the paper. Energy use is the most consistent driver — study after study reports a positive association with emissions. Growth is mostly positive, with Bilalli et al. (2024) the clear counter-case for European economies. FDI and trade are where the evidence genuinely splits: positive in Kuwait and Pakistan, negative for OPEC and MENA, no effect across 57 emerging economies. That split is the reason this paper re-estimates all four drivers on one OPEC sample.
+-->
+<div class="slide-layout"><section class="slide build" data-steps="3">
   <p class="kicker">03 / Literature review</p>
   <h1>Energy and growth agree. FDI and trade do not.</h1>
   <p class="lead">What the review finds, at a glance.</p>
 
   <div class="body">
-    <div class="sign-table">
+    <div class="matrix">
       <div class="sign-head">
         <div>Driver</div>
         <div>Positive</div>
@@ -102,70 +100,44 @@ html.show-all .step-hidden{visibility:visible!important;opacity:1!important}
         <div>Mixed / null</div>
       </div>
 
-      <div class="sign-row r1">
-        <div class="driver"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></svg>Energy use</div>
+      <div class="sign-row" data-step="1">
+        <div class="driver"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></svg>Energy use</div>
         <div class="cell"><span class="mark pos main"></span></div>
         <div class="cell"></div>
         <div class="cell"></div>
       </div>
 
-      <div class="sign-row r2">
-        <div class="driver"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>GDP growth</div>
+      <div class="sign-row" data-step="1">
+        <div class="driver"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>GDP growth</div>
         <div class="cell"><span class="mark pos main"></span></div>
         <div class="cell"><span class="mark neg counter"></span></div>
         <div class="cell"></div>
       </div>
 
-      <div class="sign-row r3">
-        <div class="driver"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18"/></svg>FDI</div>
+      <div class="sign-row" data-step="2">
+        <div class="driver"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18"/></svg>FDI</div>
         <div class="cell"><span class="mark pos main"></span></div>
         <div class="cell"><span class="mark neg main"></span></div>
         <div class="cell"><span class="mark neutral"></span></div>
       </div>
 
-      <div class="sign-row r4">
-        <div class="driver"><svg class="icon " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14l-3-3M20 16H6l3 3"/></svg>Trade</div>
+      <div class="sign-row" data-step="2">
+        <div class="driver"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14l-3-3M20 16H6l3 3"/></svg>Trade</div>
         <div class="cell"><span class="mark pos counter"></span></div>
         <div class="cell"><span class="mark neg main"></span></div>
         <div class="cell"></div>
       </div>
     </div>
 
-    <div class="legend">
-      <span><i class="mark pos main"></i> main finding</span>
-      <span><i class="mark neg counter"></i> counter-evidence</span>
-      <span><i class="mark neutral"></i> no effect</span>
+    <div class="legend" data-step="3">
+      <span><i class="mark pos main"></i>main finding</span>
+      <span><i class="mark neg counter"></i>counter-evidence</span>
+      <span><i class="mark neutral"></i>no effect</span>
     </div>
   </div>
 
-  <div class="takeaway" data-step="1"><b>The sign depends on the sample</b> — and on the period and the method.</div>
-  <p class="source">Representative studies in §2.1 — Ostic et al. (2022), Bilalli et al. (2024), Kahia et al. (2019).</p>
+  <div class="takeaway" data-step="3"><b>The sign depends on the sample</b> &mdash; and on the period and the method.</div>
+  <p class="source">Paper &sect;2.1 &mdash; representative studies: Ostic et al. (2022), Bilalli et al. (2024), Kahia et al. (2019).</p>
 </section></div>
-<script>
-(function(){
-  document.documentElement.classList.add("counting");
-  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  document.querySelectorAll("[data-count]").forEach(function(el){
-    var raw = el.getAttribute("data-count");
-    var target = parseFloat(raw);
-    var dec = (raw.split(".")[1] || "").length;
-    var plus = el.hasAttribute("data-plus");
-    var delay = Number(el.getAttribute("data-count-delay") || 0);
-    var minus = target < 0 ? "−" : (plus ? "+" : "");
-    function fmt(v){ return minus + Math.abs(v).toFixed(dec); }
-    if (reduce) { el.textContent = fmt(target); el.style.opacity = "1"; return; }
-    var start = null, dur = 900;
-    function tick(now){
-      if (!start) start = now;
-      var p = Math.min(1, (now - start) / dur);
-      var e = 1 - Math.pow(1 - p, 3);
-      el.textContent = fmt(target * e);
-      if (p < 1) requestAnimationFrame(tick); else el.textContent = fmt(target);
-    }
-    function begin(){ el.style.opacity = "1"; requestAnimationFrame(tick); }
-    if (delay) setTimeout(begin, delay); else begin();
-  });
-})();
-</script>
 </body>
 </html>

@@ -27,8 +27,6 @@ h1{font-size:49px;line-height:1.07;letter-spacing:-.02em;font-weight:760;margin:
 .body{flex:1;min-height:0;display:flex;flex-direction:column}
 .icon{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;
   stroke-linecap:round;stroke-linejoin:round}
-.icon.sm{width:18px;height:18px}
-.icon.lg{width:26px;height:26px}
 .takeaway{border-left:0;background:var(--card);border-radius:0 12px 12px 0;
   padding:16px 24px 16px 29px;font-size:23px;line-height:1.35;margin:20px 0 0;
   max-width:none;text-align:left;color:var(--fg);font-weight:400;position:relative}
@@ -49,21 +47,26 @@ html.show-all .step-hidden{visibility:visible!important;opacity:1!important}
 @keyframes ui-pop{from{opacity:0;transform:scale(.55)}to{opacity:1;transform:scale(1)}}
 @keyframes ui-zoom{from{transform:scale(1.06)}to{transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){
-  .kicker,h1,.lead,.source,.hero,.scale,.sign-row,.study,.gap,.paper,.metric,.col,.col li,.icon{
+  .kicker,h1,.lead,.source,.hero,.scale,.study,.sign-row,.gap,.paper,[class*=row],[class*=card],[class*=cell],[class*=metric]{
     animation:none!important;transition:none!important}
   .build [data-step]{transition:none!important}
+  .hero img{animation:none!important}
 }
-
-.studies{display:flex;flex-direction:column;justify-content:center;flex:1}
-.study{display:flex;flex-direction:column;align-items:center;text-align:center;padding:18px 0;
-  border-top:1px solid var(--line);animation:ui-rise .65s cubic-bezier(.22,.61,.36,1) both}
-.st1{animation-delay:.30s}.st2{animation-delay:.40s}.st3{animation-delay:.50s}
+/* ---- SLIDE-SPECIFIC CSS GOES HERE ---- */
+/* slide 11 — the three studies closest to this paper */
+.studies{flex:1;min-height:0;display:flex;flex-direction:column}
+.study{flex:1;min-height:0;display:grid;grid-template-columns:58px 1fr;gap:26px;
+  align-items:center;border-top:1px solid var(--line)}
 .study:last-child{border-bottom:1px solid var(--line)}
-.who{display:flex;flex-direction:column;align-items:center;width:100%}
-.who-head{display:flex;flex-direction:column;align-items:center;gap:8px;max-width:1000px;margin:0 auto}
-.who-head .icon{color:var(--muted)}
-.who h2{font-size:26px;line-height:1.2;letter-spacing:-.015em;margin:0;font-weight:720;text-align:center;text-wrap:balance}
-.who p{font-size:12px;line-height:1.35;color:var(--muted);margin:8px 0 0;font-weight:500;text-align:center}
+.ictile{width:54px;height:54px;border-radius:14px;background:#e7f1ef;color:var(--accent);
+  display:flex;align-items:center;justify-content:center}
+.ictile .icon{width:24px;height:24px}
+.who h2{font-size:26px;line-height:1.28;letter-spacing:-.018em;margin:0;font-weight:720;
+  max-width:1040px}
+.who p{font-size:14px;line-height:1.35;letter-spacing:.02em;color:var(--muted);
+  margin:8px 0 0;font-weight:560}
+.who p b{color:var(--fg);font-weight:720}
+
 </style>
 <script>
   if (window.__SLIDEUI && window.__SLIDEUI.showAll) document.documentElement.classList.add("show-all");
@@ -71,63 +74,43 @@ html.show-all .step-hidden{visibility:visible!important;opacity:1!important}
 </head>
 <body>
 <!-- SPEAKER NOTES:
-Ostic et al. (2022): oil and gas exports and GDP growth go with higher CO2, FDI with lower. Yusuf et al. (2020): GDP growth and energy use go with higher GHG in African OPEC economies. Kahia et al. (2019): economic output goes with higher CO2, while FDI, renewable energy and trade go with lower emissions in MENA.
+These are the three studies closest to our setting, and they are not the same design: GMM and FMOLS for Ostic, panel ARDL for Yusuf, a MENA panel for Kahia. Ostic et al. (2022) is the only OPEC-wide study of the three — exports and growth go with higher emissions, FDI with lower. Yusuf et al. (2020) cover only the African OPEC members, 1970 to 2016, and find growth and energy use raising emissions. Kahia et al. (2019) is MENA rather than OPEC: output raises emissions, while FDI, renewables and trade lower them. These are associations from other samples, so they set expectations for our panel rather than estimates for it.
 -->
-<div class="slide-layout"><section class="slide build" data-steps="1">
+<div class="slide-layout"><section class="slide build" data-steps="3">
   <p class="kicker">03 / Literature review</p>
   <h1>The evidence closest to OPEC.</h1>
-  <p class="lead">What the nearest studies find — and where they stop.</p>
+  <p class="lead">What the nearest studies find &mdash; and where they stop.</p>
 
   <div class="body">
     <div class="studies">
-      <div class="study st1">
+      <div class="study" data-step="1">
+        <div class="ictile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
         <div class="who">
-          <div class="who-head"><svg class="icon lg" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><h2>Exports and growth go with higher emissions; FDI goes with lower.</h2></div>
-          <p>Ostic et al. (2022) · OPEC · GMM + FMOLS</p>
+          <h2>Exports and growth go with higher emissions; FDI goes with lower.</h2>
+          <p><b>Ostic et al. (2022)</b> &middot; OPEC &middot; GMM + FMOLS</p>
         </div>
       </div>
 
-      <div class="study st2">
+      <div class="study" data-step="2">
+        <div class="ictile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></div>
         <div class="who">
-          <div class="who-head"><svg class="icon lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg><h2>Growth and energy use go with higher emissions.</h2></div>
-          <p>Yusuf et al. (2020) · African OPEC · Panel ARDL</p>
+          <h2>Growth and energy use go with higher emissions.</h2>
+          <p><b>Yusuf et al. (2020)</b> &middot; African OPEC &middot; panel ARDL</p>
         </div>
       </div>
 
-      <div class="study st3">
+      <div class="study" data-step="3">
+        <div class="ictile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.9 2.5 15.1 0 18M12 3c-2.5 2.9-2.5 15.1 0 18"/></svg></div>
         <div class="who">
-          <div class="who-head"><svg class="icon lg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.9 2.5 15.1 0 18M12 3c-2.5 2.9-2.5 15.1 0 18"/></svg><h2>Output goes with higher emissions; FDI, renewables and trade with lower.</h2></div>
-          <p>Kahia et al. (2019) · MENA · selected countries</p>
+          <h2>Output goes with higher emissions; FDI, renewables and trade with lower.</h2>
+          <p><b>Kahia et al. (2019)</b> &middot; MENA &middot; selected countries</p>
         </div>
       </div>
     </div>
   </div>
 
-  <div class="takeaway" data-step="1"><b>Energy and growth repeat.</b> FDI and trade do not.</div>
-  <p class="source">Paper §2.1 — representative studies; authors and methods are listed under each finding.</p>
+  <div class="takeaway" data-step="3"><b>Energy and growth repeat.</b> FDI and trade do not.</div>
+  <p class="source">Paper &sect;2.1 &mdash; representative studies; authors and methods are listed under each finding.</p>
 </section></div>
-<script>
-(function(){
-  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  document.querySelectorAll("[data-count]").forEach(function(el){
-    var raw = el.getAttribute("data-count");
-    var target = parseFloat(raw);
-    var dec = (raw.split(".")[1] || "").length;
-    var plus = el.hasAttribute("data-plus");
-    var minus = target < 0 ? "−" : (plus ? "+" : "");
-    function fmt(v){ return minus + Math.abs(v).toFixed(dec); }
-    if (reduce) { el.textContent = fmt(target); return; }
-    var start = null, dur = 900;
-    function tick(now){
-      if (!start) start = now;
-      var p = Math.min(1, (now - start) / dur);
-      var e = 1 - Math.pow(1 - p, 3);
-      el.textContent = fmt(target * e);
-      if (p < 1) requestAnimationFrame(tick); else el.textContent = fmt(target);
-    }
-    requestAnimationFrame(tick);
-  });
-})();
-</script>
 </body>
 </html>
