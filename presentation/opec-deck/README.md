@@ -7,7 +7,7 @@ Open `presentation/pmaker.html` in Chrome/Edge/Brave, choose **Open folder** and
 head skeleton and canvas budget when adding a slide. `../paper-text.txt` is a plain-text extract of
 the published PDF used to check every number on the slides.
 
-## Slide order (35 slides, 47:30 of speaking time)
+## Slide order (36 slides; re-time the plan's 47:30 target)
 
 ### Opening
 
@@ -21,73 +21,74 @@ the published PDF used to check every number on the slides.
 | # | File | On screen | Speaker |
 |---:|---|---|---|
 | 3 | `01-introduction/01-research-question.html` | Four drivers around GHG emissions | Ali |
-| 4 | `01-introduction/02-objectives.html` | General aim + the four specific objectives of §1.1.1 | Ali |
-| 5 | `01-introduction/03-study-scope.html` | A 40-year panel of OPEC economies | Ali |
+| 4 | `01-introduction/02-main-objective.html` | The general objective in one sentence: outcome, three drivers, panel ARDL | Ali |
+| 5 | `01-introduction/03-specific-objectives.html` | The four specific objectives of §1.1.1 | Ali |
+| 6 | `01-introduction/04-study-scope.html` | A 40-year panel of OPEC economies | Ali |
 
 ### 2. Why OPEC member states? — Alberto
 
 | # | File | On screen | Speaker |
 |---:|---|---|---|
-| 6 | `02-why-opec/01-opec-in-energy-system.html` | Thirteen states, one shared tension (energy / development / environment) | Alberto |
-| 7 | `02-why-opec/02-why-this-case.html` | A unique case, for five reasons | Alberto |
-| 8 | `02-why-opec/03-opec-specific-perspective.html` | A long panel on one group, not a snapshot of many | Alberto |
+| 7 | `02-why-opec/01-opec-in-energy-system.html` | Thirteen states, one shared tension (energy / development / environment) | Alberto |
+| 8 | `02-why-opec/02-why-this-case.html` | A unique case, for five reasons | Alberto |
+| 9 | `02-why-opec/03-opec-specific-perspective.html` | A long panel on one group, not a snapshot of many | Alberto |
 
 ### 3. Literature review and research gap — Mattia
 
 | # | File | On screen | Speaker |
 |---:|---|---|---|
-| 9 | `03-literature/01-literature-landscape.html` | One question, many settings (country / region / OPEC) | Mattia |
-| 10 | `03-literature/02-where-evidence-splits.html` | Energy and growth agree; FDI and trade do not | Mattia |
-| 11 | `03-literature/03-closest-evidence.html` | The evidence closest to OPEC | Mattia |
-| 12 | `03-literature/04-research-gap.html` | Four gaps. One panel. | Mattia |
+| 10 | `03-literature/01-literature-landscape.html` | One question, many settings (country / region / OPEC) | Mattia |
+| 11 | `03-literature/02-where-evidence-splits.html` | Energy and growth agree; FDI and trade do not | Mattia |
+| 12 | `03-literature/03-closest-evidence.html` | The evidence closest to OPEC | Mattia |
+| 13 | `03-literature/04-research-gap.html` | Four gaps. One panel. | Mattia |
 
 ### 4. Methodology — Ali
 
 | # | File | On screen | Speaker |
 |---:|---|---|---|
-| 13 | `04-methodology/01-data-sample.html` | Twelve countries, forty years, 480 observations | Ali |
-| 14 | `04-methodology/02-variables.html` | Five variables with the paper's own definitions | Ali |
-| 15 | `04-methodology/03-model.html` | The estimating equation, term by term | Ali |
-| 16 | `04-methodology/04-why-panel-ardl.html` | Why panel ARDL fits here | Ali |
-| 17 | `04-methodology/05-preliminary-tests.html` | Four checks before the model | Ali |
-| 18 | `04-methodology/06-error-correction.html` | Levels for the long run, changes for the short run | Ali |
+| 14 | `04-methodology/01-data-sample.html` | Twelve countries, forty years, 480 observations | Ali |
+| 15 | `04-methodology/02-variables.html` | Five variables with the paper's own definitions | Ali |
+| 16 | `04-methodology/03-model.html` | The estimating equation, term by term | Ali |
+| 17 | `04-methodology/04-why-panel-ardl.html` | Why panel ARDL fits here | Ali |
+| 18 | `04-methodology/05-preliminary-tests.html` | Four checks before the model | Ali |
+| 19 | `04-methodology/06-error-correction.html` | Levels for the long run, changes for the short run | Ali |
 
 ### 5. Results and discussion — Ali
 
 | # | File | On screen | Speaker |
 |---:|---|---|---|
-| 19 | `05-results-discussion/01-descriptive-statistics.html` | Levels differ widely across member states (Table 2) | Ali |
-| 20 | `05-results-discussion/02-correlations.html` | Energy is the strongest correlation (Table 3) | Ali |
-| 21 | `05-results-discussion/03-unit-root.html` | FDI is stationary, the rest are not (Table 4) | Ali |
-| 22 | `05-results-discussion/04-cointegration.html` | One long-run relationship exists (Table 5) | Ali |
-| 23 | `05-results-discussion/05-short-run.html` | In the short run, little moves (Table 6) | Ali |
-| 24 | `05-results-discussion/06-long-run.html` | Three coefficients speak, FDI does not (Table 7) | Ali |
-| 25 | `05-results-discussion/07-short-vs-long-run.html` | Impulse now, structure later | Ali |
-| 26 | `05-results-discussion/08-literature-comparison.html` | The signs are familiar, the context is new | Ali |
-| 27 | `05-results-discussion/09-interpretation.html` | What the authors take from it (interdependence, inertia, coordination, EKC) | Ali |
+| 20 | `05-results-discussion/01-descriptive-statistics.html` | Levels differ widely across member states (Table 2) | Ali |
+| 21 | `05-results-discussion/02-correlations.html` | Energy is the strongest correlation (Table 3) | Ali |
+| 22 | `05-results-discussion/03-unit-root.html` | FDI is stationary, the rest are not (Table 4) | Ali |
+| 23 | `05-results-discussion/04-cointegration.html` | One long-run relationship exists (Table 5) | Ali |
+| 24 | `05-results-discussion/05-short-run.html` | In the short run, little moves (Table 6) | Ali |
+| 25 | `05-results-discussion/06-long-run.html` | Three coefficients speak, FDI does not (Table 7) | Ali |
+| 26 | `05-results-discussion/07-short-vs-long-run.html` | Impulse now, structure later | Ali |
+| 27 | `05-results-discussion/08-literature-comparison.html` | The signs are familiar, the context is new | Ali |
+| 28 | `05-results-discussion/09-interpretation.html` | What the authors take from it (interdependence, inertia, coordination, EKC) | Ali |
 
 ### 6. Concluding remarks — Mattia
 
 | # | File | On screen | Speaker |
 |---:|---|---|---|
-| 28 | `06-conclusions/01-long-run-findings.html` | What the long run says; the policy balance | Mattia |
-| 29 | `06-conclusions/02-contribution-takeaway.html` | What this adds — and what it does not | Mattia |
+| 29 | `06-conclusions/01-long-run-findings.html` | What the long run says; the policy balance | Mattia |
+| 30 | `06-conclusions/02-contribution-takeaway.html` | What this adds — and what it does not | Mattia |
 
 ### 7. Policy recommendations — Alberto
 
 | # | File | On screen | Speaker |
 |---:|---|---|---|
-| 30 | `07-policy-recommendations/01-energy-efficiency.html` | Squeeze emissions out of energy use | Alberto |
-| 31 | `07-policy-recommendations/02-clean-growth.html` | Decouple growth from emissions | Alberto |
-| 32 | `07-policy-recommendations/03-fdi-trade-renewables.html` | Investment, trade and renewables (FDI caveat on the slide) | Alberto |
+| 31 | `07-policy-recommendations/01-energy-efficiency.html` | Squeeze emissions out of energy use | Alberto |
+| 32 | `07-policy-recommendations/02-clean-growth.html` | Decouple growth from emissions | Alberto |
+| 33 | `07-policy-recommendations/03-fdi-trade-renewables.html` | Investment, trade and renewables (FDI caveat on the slide) | Alberto |
 
 ### 8. Limitations and summary — Ali
 
 | # | File | On screen | Speaker |
 |---:|---|---|---|
-| 33 | `08-limitations-summary/01-limitations.html` | What the design cannot settle + causality caveat | Ali |
-| 34 | `08-limitations-summary/02-future-research.html` | Where the next study starts | Ali |
-| 35 | `08-limitations-summary/03-final-recap.html` | The whole study in one slide (30-second close) | Ali |
+| 34 | `08-limitations-summary/01-limitations.html` | What the design cannot settle + causality caveat | Ali |
+| 35 | `08-limitations-summary/02-future-research.html` | Where the next study starts | Ali |
+| 36 | `08-limitations-summary/03-final-recap.html` | The whole study in one slide (30-second close) | Ali |
 
 ## Design system
 

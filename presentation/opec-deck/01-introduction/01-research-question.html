@@ -74,7 +74,18 @@
       letter-spacing: 3px;
       fill: #61777a;
     }
+    /* Editor preview (show-all) and reduced motion: draw every branch in its final state. */
+    html.show-all .network-branch .branch-line { stroke-dashoffset: 0 !important; animation: none !important; }
+    html.show-all .network-branch .branch-node,
+    html.show-all .network-branch .branch-label { opacity: 1 !important; animation: none !important; }
+    @media (prefers-reduced-motion: reduce) {
+      .branch-line { stroke-dashoffset: 0 !important; animation: none !important; }
+      .branch-node, .branch-label { opacity: 1 !important; animation: none !important; }
+    }
   </style>
+  <script>
+    if (window.__SLIDEUI && window.__SLIDEUI.showAll) document.documentElement.classList.add("show-all");
+  </script>
 </head>
 
 <body>
@@ -190,7 +201,7 @@
           <text x="875" y="91"
                 text-anchor="start"
                 class="branch-heading">
-            Energy
+            Energy Consumption
           </text>
           <text x="875" y="119"
                 text-anchor="start"
@@ -236,12 +247,12 @@
           <text x="875" y="361"
                 text-anchor="start"
                 class="branch-heading">
-            GDP per capita
+            Economic growth
           </text>
           <text x="875" y="389"
                 text-anchor="start"
                 class="branch-description">
-            Economic growth
+            GDP per capita
           </text>
         </g>
       </g>
