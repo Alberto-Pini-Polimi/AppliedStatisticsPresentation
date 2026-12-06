@@ -1,247 +1,120 @@
-
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <title>Study objectives</title>
-    <link rel="stylesheet" href="slideui.css">
-    <script src="slideui.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research objectives</title>
+<link rel="stylesheet" href="slideui.css">
+<script src="slideui.js" defer></script>
+<style>:root{
+  --bg:#ffffff; --fg:#11151b; --muted:#5b6472; --line:#e2e6ec;
+  --accent:#16786e; --accent2:#b8563c; --gold:#bd8b36; --blue:#557b91;
+  --card:#f5f8fb; --cardline:#dce2ea;
+  --font:"Inter","Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#f1f5f9}
+.slide-layout{position:absolute;left:50%;top:50%;width:1280px;height:720px;
+  transform:translate(-50%,-50%) scale(var(--slide-scale,1));transform-origin:center;
+  overflow:hidden;background:var(--bg);color:var(--fg);font-family:var(--font);
+  -webkit-font-smoothing:antialiased}
+.slide{width:100%;height:100%;padding:34px 52px 54px;display:flex;flex-direction:column}
+.kicker{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+  font-weight:650;margin:0 0 10px;animation:ui-rise .55s cubic-bezier(.22,.61,.36,1) .04s both}
+h1{font-size:49px;line-height:1.07;letter-spacing:-.02em;font-weight:760;margin:0 0 16px;
+  animation:ui-rise .7s cubic-bezier(.22,.61,.36,1) .1s both}
+.lead{font-size:24px;line-height:1.35;color:var(--muted);margin:0 0 22px;max-width:1040px;
+  animation:ui-rise .7s cubic-bezier(.22,.61,.36,1) .18s both}
+.body{flex:1;min-height:0;display:flex;flex-direction:column}
+.takeaway{border-left:0;background:var(--card);border-radius:0 12px 12px 0;
+  padding:16px 24px 16px 29px;font-size:23px;line-height:1.35;margin:20px 0 0;
+  max-width:none;text-align:left;color:var(--fg);font-weight:400;position:relative}
+.takeaway:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;
+  background:var(--accent);border-radius:6px 0 0 6px;transform:scaleY(0);transform-origin:top;
+  transition:transform .5s cubic-bezier(.22,.61,.36,1) .05s}
+.takeaway.step-visible:before{transform:scaleY(1)}
+html.show-all .takeaway:before{transform:scaleY(1)}
+.takeaway b{color:var(--accent)}
+.source{position:absolute;left:52px;right:118px;bottom:12px;font-size:12.5px;color:var(--muted);
+  line-height:1.3;animation:ui-rise .55s ease .8s both}
+.build [data-step]{opacity:0;transform:translateY(14px);
+  transition:opacity .55s cubic-bezier(.22,.61,.36,1),transform .55s cubic-bezier(.22,.61,.36,1)}
+.build [data-step].step-visible{opacity:1;transform:none}
+html.show-all .build [data-step]{opacity:1!important;transform:none!important;transition:none!important}
+html.show-all .step-hidden{visibility:visible!important;opacity:1!important}
+@keyframes ui-rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){
+  .kicker,h1,.lead,.source,.obj,[data-step]{animation:none!important;transition:none!important}
+  .build [data-step]{transition:none!important}
+}
+
+/* four specific objectives, one row each */
+.obj-list{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center}
+.obj-head{display:flex;align-items:center;gap:14px;margin:0 0 4px;
+  font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);
+  font-weight:750}
+.obj-head:after{content:"";flex:1;height:1px;background:var(--line)}
+.obj{display:grid;grid-template-columns:36px 50px 1fr;column-gap:18px;align-items:start;
+  padding:16px 0;border-top:1px solid var(--line)}
+.obj:last-child{border-bottom:1px solid var(--line)}
+.obj-num{font-size:12.5px;font-weight:750;letter-spacing:.12em;color:var(--muted);
+  padding-top:15px}
+.obj-ico{width:48px;height:48px;border-radius:13px;display:flex;align-items:center;
+  justify-content:center;flex:none}
+.obj-ico svg{width:23px;height:23px;fill:none;stroke-width:1.9;stroke-linecap:round;
+  stroke-linejoin:round}
+.i-energy{background:#fbeee9;stroke:var(--accent2)}
+.i-fdi{background:#e7f1ef;stroke:var(--accent)}
+.i-growth{background:#f8f2e5;stroke:var(--gold)}
+.i-trade{background:#edf2f5;stroke:var(--blue)}
+.obj-text{font-size:19px;line-height:1.34;margin:0;color:var(--fg);max-width:1010px}
+.obj-text b{font-weight:750}
+</style>
+<script>
+  if (window.__SLIDEUI && window.__SLIDEUI.showAll) document.documentElement.classList.add("show-all");
+</script>
 </head>
-
 <body>
-    <div class="slide-layout slide" style="padding: 48px 72px 74px;">
+<!-- SPEAKER NOTES:
+The paper separates one general aim from four specific objectives. The general aim is the impact of economic prosperity, energy consumption and FDI on GHG emissions in OPEC economies, estimated with a panel ARDL. These four are the specific objectives, in the paper's own terms: energy use, then FDI — which may either raise emissions through industrial activity or lower them by bringing cleaner technology and efficiency — then growth, then trade together with the policy implications. Say out loud that each objective maps onto one regressor, which is why the results chapter takes them one at a time.
+-->
+<div class="slide-layout"><section class="slide build" data-steps="3">
+  <p class="kicker">01 / Research objectives</p>
+  <h1>Four objectives, one model.</h1>
+  <p class="lead">General aim: the impact of economic prosperity, energy consumption and FDI on GHG emissions in OPEC economies.</p>
 
-        <!-- Header -->
-        <div class="eyebrow">01 / RESEARCH OBJECTIVES</div>
+  <div class="body">
+    <div class="obj-list">
+      <p class="obj-head">Specific objectives &middot; &sect;1.1.1</p>
 
-        <h1 class="slide-title" style="font-size: 48px; margin-top: 16px;">
-            From empirical evidence to policy implications.
-        </h1>
+      <div class="obj" data-step="1">
+        <div class="obj-num">01</div>
+        <div class="obj-ico i-energy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></svg></div>
+        <p class="obj-text"><b>Energy consumption</b> &mdash; evaluate how the consumption of fossil fuels and other energy resources correlates with GHG emissions in OPEC countries.</p>
+      </div>
 
-        <div class="slide-subtitle" style="font-size: 20px; margin-top: 10px;">
-            Three objectives guide the study.
-        </div>
+      <div class="obj" data-step="1">
+        <div class="obj-num">02</div>
+        <div class="obj-ico i-fdi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.9 2.5 15.1 0 18M12 3c-2.5 2.9-2.5 15.1 0 18"/></svg></div>
+        <p class="obj-text"><b>Foreign direct investment</b> &mdash; determine whether the capital involved in foreign investments contributes to the increase in CO₂ emissions resulting from industrial activity, or leads to better energy efficiency and cleaner technology.</p>
+      </div>
 
-        <!-- Three-stage research objective flow -->
-        <div style="
-            flex: 1;
-            min-height: 0;
-            display: flex;
-            align-items: center;
-            gap: 20px;
-            margin-top: 24px;
-        ">
+      <div class="obj" data-step="2">
+        <div class="obj-num">03</div>
+        <div class="obj-ico i-growth"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></div>
+        <p class="obj-text"><b>Economic growth</b> &mdash; examine whether economic progress is associated with higher GHG emissions due to increased industrial activity and energy consumption.</p>
+      </div>
 
-            <!-- Objective 1 -->
-            <div data-step="1" style="
-                flex: 1;
-                min-width: 0;
-                display: flex;
-                flex-direction: column;
-                align-items: flex-start;
-                justify-content: center;
-                height: 100%;
-                padding: 28px 24px;
-                border-top: 4px solid #16786e;
-                background: #f7faf9;
-            ">
-
-                <div style="
-                    font-size: 14px;
-                    font-weight: 800;
-                    letter-spacing: 2px;
-                    color: #16786e;
-                    margin-bottom: 24px;
-                ">01 — ASSESS</div>
-
-                <!-- Relationship icon -->
-                <svg viewBox="0 0 160 120" width="100%" height="130"
-                    role="img" aria-label="Relationship between variables">
-                    <path d="M22 96 H142" stroke="#b9cbc6" stroke-width="2.5"
-                        stroke-linecap="round"/>
-                    <path d="M30 90 L60 66 L87 77 L126 29"
-                        fill="none" stroke="#16786e" stroke-width="4"
-                        stroke-linecap="round" stroke-linejoin="round"/>
-                    <circle cx="30" cy="90" r="5" fill="#16786e"/>
-                    <circle cx="60" cy="66" r="5" fill="#16786e"/>
-                    <circle cx="87" cy="77" r="5" fill="#16786e"/>
-                    <circle cx="126" cy="29" r="6" fill="#d97952"/>
-                    <path d="M113 29 H126 V42"
-                        fill="none" stroke="#d97952" stroke-width="3"
-                        stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-
-                <div style="
-                    font-size: 28px;
-                    font-weight: 800;
-                    color: #18323a;
-                    margin-top: 20px;
-                    line-height: 1.15;
-                ">Assess the relationship</div>
-
-                <div style="
-                    font-size: 19px;
-                    color: #61777a;
-                    line-height: 1.45;
-                    margin-top: 14px;
-                ">
-                    Examine how economic factors relate to GHG emissions.
-                </div>
-            </div>
-
-            <!-- Connector -->
-            <div style="
-                width: 36px;
-                flex: none;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                color: #a4b5b0;
-                font-size: 32px;
-                font-weight: 400;
-            ">→</div>
-
-            <!-- Objective 2 -->
-            <div data-step="2" style="
-                flex: 1;
-                min-width: 0;
-                display: flex;
-                flex-direction: column;
-                align-items: flex-start;
-                justify-content: center;
-                height: 100%;
-                padding: 28px 24px;
-                border-top: 4px solid #bd8b36;
-                background: #fbfaf6;
-            ">
-
-                <div style="
-                    font-size: 14px;
-                    font-weight: 800;
-                    letter-spacing: 2px;
-                    color: #a77928;
-                    margin-bottom: 24px;
-                ">02 — DISTINGUISH</div>
-
-                <!-- Short-run / long-run icon -->
-                <svg viewBox="0 0 160 120" width="100%" height="130"
-                    role="img" aria-label="Short-run and long-run horizons">
-                    <path d="M15 57 H145" stroke="#d8c99f"
-                        stroke-width="3" stroke-linecap="round"/>
-                    <circle cx="43" cy="57" r="10"
-                        fill="#ffffff" stroke="#bd8b36" stroke-width="3"/>
-                    <circle cx="119" cy="57" r="10"
-                        fill="#ffffff" stroke="#bd8b36" stroke-width="3"/>
-                    <path d="M43 32 V20 M119 32 V20"
-                        stroke="#bd8b36" stroke-width="2.5"
-                        stroke-linecap="round"/>
-                    <path d="M43 82 V94 M119 82 V94"
-                        stroke="#bd8b36" stroke-width="2.5"
-                        stroke-linecap="round"/>
-                    <text x="43" y="12" font-size="12"
-                        text-anchor="middle" fill="#8f6c2b"
-                        font-weight="700">SHORT</text>
-                    <text x="119" y="12" font-size="12"
-                        text-anchor="middle" fill="#8f6c2b"
-                        font-weight="700">LONG</text>
-                    <text x="43" y="111" font-size="11"
-                        text-anchor="middle" fill="#8f6c2b">RUN</text>
-                    <text x="119" y="111" font-size="11"
-                        text-anchor="middle" fill="#8f6c2b">RUN</text>
-                </svg>
-
-                <div style="
-                    font-size: 28px;
-                    font-weight: 800;
-                    color: #18323a;
-                    margin-top: 20px;
-                    line-height: 1.15;
-                ">Distinguish time horizons</div>
-
-                <div style="
-                    font-size: 19px;
-                    color: #61777a;
-                    line-height: 1.45;
-                    margin-top: 14px;
-                ">
-                    Separate short-run dynamics from long-run relationships.
-                </div>
-            </div>
-
-            <!-- Connector -->
-            <div style="
-                width: 36px;
-                flex: none;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                color: #a4b5b0;
-                font-size: 32px;
-                font-weight: 400;
-            ">→</div>
-
-            <!-- Objective 3 -->
-            <div data-step="3" style="
-                flex: 1;
-                min-width: 0;
-                display: flex;
-                flex-direction: column;
-                align-items: flex-start;
-                justify-content: center;
-                height: 100%;
-                padding: 28px 24px;
-                border-top: 4px solid #557b91;
-                background: #f6f9fa;
-            ">
-
-                <div style="
-                    font-size: 14px;
-                    font-weight: 800;
-                    letter-spacing: 2px;
-                    color: #557b91;
-                    margin-bottom: 24px;
-                ">03 — INFORM</div>
-
-                <!-- Policy document icon -->
-                <svg viewBox="0 0 160 120" width="100%" height="130"
-                    role="img" aria-label="Policy recommendations">
-                    <path d="M43 13 H99 L122 36 V105 H43 Z"
-                        fill="#ffffff" stroke="#557b91"
-                        stroke-width="3" stroke-linejoin="round"/>
-                    <path d="M99 13 V36 H122"
-                        fill="none" stroke="#557b91" stroke-width="3"
-                        stroke-linejoin="round"/>
-                    <path d="M58 54 H105 M58 69 H105 M58 84 H89"
-                        stroke="#9db3c0" stroke-width="3"
-                        stroke-linecap="round"/>
-                    <path d="M105 91 L113 99 L130 79"
-                        fill="none" stroke="#16786e" stroke-width="4"
-                        stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-
-                <div style="
-                    font-size: 28px;
-                    font-weight: 800;
-                    color: #18323a;
-                    margin-top: 20px;
-                    line-height: 1.15;
-                ">Inform policy</div>
-
-                <div style="
-                    font-size: 19px;
-                    color: #61777a;
-                    line-height: 1.45;
-                    margin-top: 14px;
-                ">
-                    Derive implications for economic and environmental policy.
-                </div>
-            </div>
-
-        </div>
-
-        <div class="footer-note">THE PURPOSE OF THE STUDY</div>
+      <div class="obj" data-step="2">
+        <div class="obj-num">04</div>
+        <div class="obj-ico i-trade"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14l-3-3M20 16H6l3 3"/></svg></div>
+        <p class="obj-text"><b>Trade and policy</b> &mdash; assess the role of trade flows in reducing GHG emissions, and draw policy implications for policymakers, environmentalists and industry stakeholders.</p>
+      </div>
     </div>
-</body>
+  </div>
 
+  <div class="takeaway" data-step="3"><b>Four objectives, four coefficients</b> &mdash; each question maps onto one regressor in the model.</div>
+  <p class="source">Paper &sect;1.1.1 &mdash; general and specific objectives.</p>
+</section></div>
+</body>
 </html>

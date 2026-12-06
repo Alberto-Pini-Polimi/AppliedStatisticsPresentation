@@ -21,7 +21,7 @@ the published PDF used to check every number on the slides.
 | # | File | On screen | Speaker |
 |---:|---|---|---|
 | 3 | `01-introduction/01-research-question.html` | Four drivers around GHG emissions | Ali |
-| 4 | `01-introduction/02-objectives.html` | From empirical evidence to policy implications | Ali |
+| 4 | `01-introduction/02-objectives.html` | General aim + the four specific objectives of §1.1.1 | Ali |
 | 5 | `01-introduction/03-study-scope.html` | A 40-year panel of OPEC economies | Ali |
 
 ### 2. Why OPEC member states? — Alberto
