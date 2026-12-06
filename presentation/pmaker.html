@@ -29,6 +29,16 @@
     </div>
     <div id="folder-name" class="text-xs text-slate-500 truncate mt-1">Nessuna cartella aperta</div>
     <div id="status" class="text-xs text-slate-400 mt-0.5 h-4"></div>
+    <div class="flex items-center justify-between mt-2">
+      <label class="flex items-center gap-1.5 text-[11px] text-slate-500 cursor-pointer select-none" title="Ricontrolla la cartella ogni secondo: le modifiche fatte su disco compaiono da sole">
+        <input type="checkbox" id="live-toggle" class="accent-blue-600" checked>
+        <span>Aggiornamento live</span>
+      </label>
+      <span class="flex items-center gap-1.5">
+        <span id="live-dot" class="w-2 h-2 rounded-full bg-slate-300"></span>
+        <span id="live-time" class="text-[10px] text-slate-400 font-mono"></span>
+      </span>
+    </div>
   </div>
 
   <ul id="slide-list" class="flex-1 overflow-y-auto p-2 space-y-1"></ul>
@@ -73,6 +83,7 @@
     </div>
     <div class="space-y-4 text-sm text-slate-700">
       <p>Un file <code>NN-nome.html</code> per slide. Ogni capitolo (cartella) ha il suo <code>slideui.css</code> e <code>slideui.js</code>: l'anteprima, il Present e l'Export usano quelli della cartella della slide, non un framework unico per tutto il deck. Puoi modificarli a mano (poi premi Ricarica). Le slide possono stare in sottocartelle (es. <code>1/</code>, <code>2/</code>, <code>2/2/</code>): l'ordine è prima la cartella (ordine naturale) e poi il prefisso numerico del file, e il contatore delle slide resta unico per tutto il deck. Dentro ogni cartella la numerazione riparte da <code>01</code>; il numero globale lo calcola l'editor.</p>
+      <p><b>Aggiornamento live</b>: dopo aver aperto la cartella, l'editor la ricontrolla ogni secondo. Se un file viene modificato da un altro programma (o da un assistente AI), anteprima ed elenco si aggiornano da soli; se stai scrivendo nell'editor la modifica esterna viene segnalata con ⚠︎ e applicata solo con <b>Ricarica</b>. Il controllo si spegne dal checkbox in alto a sinistra.</p>
       <ul class="list-disc pl-5 space-y-2">
         <li><code>class="slide-layout"</code>: il div principale della slide (è la tela fissa 1280×720, 16:9).</li>
         <li><code>title</code> / <code>subtitle</code>: titoli.</li>
@@ -589,12 +600,168 @@ async function loadFromDisk(prefer) {
   $('folder-name').title = chapters.length ? chapters.join('  ·  ') : dirHandle.name;
   loadSlide(target);
   setStatus(slides.length + ' slide');
+  startLiveWatch();          // da qui in poi i cambi su disco entrano da soli
 }
 
 async function reloadFromDisk() {
   if (!dirHandle) return;
   const key = slides[current] ? relOf(slides[current]) : '';
   await loadFromDisk(key);
+}
+
+/* =====================================================================
+   AGGIORNAMENTO LIVE
+   La cartella resta leggibile tramite l'handle: ogni ~1.2 s si confrontano
+   data/ora e dimensione dei file html/css/js/immagini e si applica la
+   differenza a preview ed elenco, senza toccare l'editor mentre lo si usa.
+   ===================================================================== */
+const LIVE_MS = 1200;
+let liveEnabled = true, liveTimer = null, liveBusy = false, liveGen = 0;
+let liveMap = new Map();       // rel -> 'lastModified:size'
+let liveMsgUntil = 0;
+
+function liveDot(kind) {
+  const dot = $('live-dot');
+  if (!dot) return;
+  dot.className = 'w-2 h-2 rounded-full ' + (
+    kind === 'ok' ? 'bg-emerald-500' :
+    kind === 'warn' ? 'bg-amber-500' :
+    kind === 'error' ? 'bg-rose-500' : 'bg-slate-300');
+}
+function liveSay(kind, msg, hold) {
+  liveDot(kind);
+  const t = $('live-time');
+  if (t) t.textContent = msg;
+  if (hold) liveMsgUntil = Date.now() + hold;
+}
+function liveClock() { return new Date().toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit', second: '2-digit' }); }
+
+async function liveScan(dir, path, out) {
+  for await (const [name, handle] of dir.entries()) {
+    if (name.startsWith('.')) continue;
+    if (handle.kind === 'directory') { await liveScan(handle, path ? path + '/' + name : name, out); continue; }
+    if (!/\.(html?|css|js|png|jpe?g|webp|gif|svg|avif)$/i.test(name)) continue;
+    let file;
+    try { file = await handle.getFile(); } catch (e) { continue; }
+    out.push({ path, name, rel: path ? path + '/' + name : name, handle, sig: file.lastModified + ':' + file.size });
+  }
+}
+async function primeLiveWatch() {
+  liveMap = new Map();
+  liveMsgUntil = 0;
+  if (!dirHandle) return;
+  const files = [];
+  try { await liveScan(dirHandle, '', files); } catch (e) { return; }
+  for (const f of files) liveMap.set(f.rel, f.sig);
+  liveSay('ok', 'live');
+}
+function stopLiveWatch() {
+  liveGen++;
+  if (liveTimer) { clearInterval(liveTimer); liveTimer = null; }
+}
+function startLiveWatch() {
+  stopLiveWatch();
+  if (!liveEnabled) { liveSay('off', 'live off'); return; }
+  if (!dirHandle) { liveSay('off', 'live'); return; }
+  const gen = ++liveGen;
+  primeLiveWatch().then(() => {
+    if (gen !== liveGen || !dirHandle || !liveEnabled) return;   // un'altra partenza l'ha sostituita
+    liveTimer = setInterval(liveTick, LIVE_MS);
+  });
+}
+/* il framework di una cartella vale per lei e per le sottocartelle */
+function liveAffects(folder, slidePath) {
+  let p = slidePath || '';
+  for (;;) {
+    if (p === folder) return true;
+    if (!p) return false;
+    const cut = p.lastIndexOf('/');
+    p = cut < 0 ? '' : p.slice(0, cut);
+  }
+}
+async function liveTick() {
+  if (!dirHandle || !liveEnabled || liveBusy || document.hidden) return;
+  if (pending > 0) return;                          // lascia finire i salvataggi in corso
+  liveBusy = true;
+  try {
+    const files = [];
+    await liveScan(dirHandle, '', files);
+    const seen = new Set();
+    const changed = [];
+    let structural = false;
+    for (const f of files) {
+      seen.add(f.rel);
+      const prev = liveMap.get(f.rel);
+      if (prev === f.sig) continue;
+      liveMap.set(f.rel, f.sig);
+      if (prev === undefined) structural = true;    // file nuovo: serve un nuovo elenco
+      else changed.push(f);
+    }
+    for (const rel of Array.from(liveMap.keys())) {
+      if (!seen.has(rel)) { liveMap.delete(rel); structural = true; }   // file rimosso
+    }
+    if (structural) {
+      const key = slides[current] ? relOf(slides[current]) : '';
+      await loadFromDisk(key);
+      liveSay('ok', '↻ elenco aggiornato', 4000);
+      return;
+    }
+
+    let previewDirty = false, count = 0, blocked = false;
+    for (const f of changed) {
+      if (/\.html?$/i.test(f.name)) {
+        const slide = slides.find(s => relOf(s) === f.rel);
+        if (!slide) continue;
+        const text = await readFile(f.handle);
+        if (slide.html === text) continue;          // eco del nostro stesso salvataggio
+        if (slide === slides[current] && (slide._dirty || (editor.isFocused && editor.isFocused()))) {
+          blocked = true;                           // non sovrascrivere chi sta scrivendo
+          continue;
+        }
+        slide.html = text;
+        count++; previewDirty = true;
+        if (slide === slides[current]) {
+          isUpdatingEditor = true;
+          editor.setValue(text, -1);
+          editor.session.getUndoManager().reset();
+          isUpdatingEditor = false;
+        }
+      } else if (/slideui\.css$/i.test(f.name)) {
+        assetText.css.set(f.path, await readFile(f.handle));
+        count++;
+        if (liveAffects(f.path, slides[current] ? slides[current].path : '')) previewDirty = true;
+      } else if (/slideui\.js$/i.test(f.name)) {
+        assetText.js.set(f.path, await readFile(f.handle));
+        count++;
+        if (liveAffects(f.path, slides[current] ? slides[current].path : '')) previewDirty = true;
+      } else {
+        const data = await readDataUrl(f.handle);
+        const rel = normalizeAssetPath(f.rel);
+        imageData.set(rel, data);
+        imageData.set(rel.split('/').pop(), data);
+        count++; previewDirty = true;
+      }
+    }
+    if (previewDirty) updatePreview();
+    if (!liveEnabled) { liveSay('off', 'live off'); return; }
+    if (blocked) liveSay('warn', '⚠︎ disco cambiato', 6000);
+    else if (count) liveSay('ok', '↻ ' + count + (count === 1 ? ' file' : ' file'), 5000);
+    else if (Date.now() > liveMsgUntil) liveSay('ok', liveClock());
+  } catch (e) {
+    console.error('aggiornamento live:', e);
+    liveSay('error', 'live non disponibile', 8000);
+    liveEnabled = false;
+    const cb = $('live-toggle'); if (cb) cb.checked = false;
+    stopLiveWatch();
+  } finally {
+    liveBusy = false;
+  }
+}
+function setLiveEnabled(on) {
+  liveEnabled = !!on;
+  const cb = $('live-toggle'); if (cb) cb.checked = liveEnabled;
+  try { localStorage.setItem('pmaker.live', liveEnabled ? '1' : '0'); } catch (e) {}
+  if (liveEnabled) startLiveWatch(); else { stopLiveWatch(); liveSay('off', 'live off'); }
 }
 
 /* =====================================================================
@@ -987,8 +1154,18 @@ document.addEventListener('keydown', e => {
   if ((e.ctrlKey || e.metaKey) && e.key === 's') { e.preventDefault(); flushAll(); }
 });
 window.addEventListener('beforeunload', e => {
+  stopLiveWatch();
   if (pending > 0 || slides.some(s => s._dirty)) { e.preventDefault(); e.returnValue = ''; }
 });
+// quando la scheda torna in primo piano, recupera subito quello che è cambiato
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && liveEnabled && dirHandle) liveTick();
+});
+
+$('live-toggle').addEventListener('change', e => setLiveEnabled(e.target.checked));
+let savedLive = '1';
+try { savedLive = localStorage.getItem('pmaker.live') || '1'; } catch (e) {}
+setLiveEnabled(savedLive !== '0');
 
 if (!window.showDirectoryPicker) {
   $('welcome-msg').textContent = 'Questo browser non supporta l\'accesso alle cartelle: usa Chrome, Edge o un altro browser Chromium.';
