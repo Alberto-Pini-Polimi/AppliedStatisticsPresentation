@@ -48,7 +48,7 @@ the published PDF used to check every number on the slides.
 | 13 | `04-methodology/01-data-sample.html` | Why Equatorial Guinea is excluded: 13 − 1 → 12 countries × 40 years = 480 (build) | Ali |
 | 14 | `04-methodology/02-variables.html` | Table 1: dependent + four independent variables (blue group, Trade included) | Ali |
 | 15 | `04-methodology/03-model.html` | The estimating equation, term by term | Ali |
-| 16 | `04-methodology/04-what-is-ardl.html` | What ARDL is: definition first, then the two-channel picture (build) | Ali |
+| 16 | `04-methodology/04-what-is-ardl.html` | What ARDL is: the definition plus the AR/DL terms as two cards (build) | Ali |
 | 17 | `04-methodology/05-why-panel-ardl.html` | Why panel ARDL fits here: mixed I(0)/I(1), small sample, short + long run | Ali |
 | 18 | `04-methodology/06-preliminary-tests.html` | Four checks before the model | Ali |
 | 19 | `04-methodology/07-error-correction.html` | Levels for the long run, changes for the short run | Ali |
