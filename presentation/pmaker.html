@@ -83,7 +83,7 @@
     </div>
     <div class="space-y-4 text-sm text-slate-700">
       <p>Un file <code>NN-nome.html</code> per slide. Ogni capitolo (cartella) ha il suo <code>slideui.css</code> e <code>slideui.js</code>: l'anteprima, il Present e l'Export usano quelli della cartella della slide, non un framework unico per tutto il deck. Puoi modificarli a mano (poi premi Ricarica). Le slide possono stare in sottocartelle (es. <code>1/</code>, <code>2/</code>, <code>2/2/</code>): l'ordine è prima la cartella (ordine naturale) e poi il prefisso numerico del file, e il contatore delle slide resta unico per tutto il deck. Dentro ogni cartella la numerazione riparte da <code>01</code>; il numero globale lo calcola l'editor.</p>
-      <p><b>Aggiornamento live</b>: dopo aver aperto la cartella, l'editor la ricontrolla ogni 3 secondi. Se un file viene modificato da un altro programma (o da un assistente AI), anteprima, elenco e <b>anche la presentazione aperta</b> si aggiornano da soli; se stai scrivendo nell'editor la modifica esterna viene segnalata con ⚠︎ e applicata solo con <b>Ricarica</b>. Il controllo si spegne dal checkbox in alto a sinistra.</p>
+      <p><b>Aggiornamento live</b>: dopo aver aperto la cartella, l'editor la ricontrolla ogni 3 secondi. Se un file viene modificato da un altro programma (o da un assistente AI), anteprima, elenco e <b>anche la presentazione aperta</b> si aggiornano da soli: la slide in onda si ricarica e <b>resta sullo stesso step</b> (data-step) in cui ti trovavi. Se stai scrivendo nell'editor la modifica esterna viene segnalata con ⚠︎ e applicata solo con <b>Ricarica</b>. Il controllo si spegne dal checkbox in alto a sinistra.</p>
       <ul class="list-disc pl-5 space-y-2">
         <li><code>class="slide-layout"</code>: il div principale della slide (è la tela fissa 1280×720, 16:9).</li>
         <li><code>title</code> / <code>subtitle</code>: titoli.</li>
@@ -247,22 +247,33 @@ function playerMain(slides, start) {
     var el = document.documentElement;
     if (el.requestFullscreen) el.requestFullscreen();
   }
-  function load(n, atEnd) {
-    /* index/total let the slide runtime draw its own counter inside the canvas. */
-    var flag = '<scr' + 'ipt>window.__SLIDEUI=' + JSON.stringify({ atEnd: !!atEnd, index: n, total: slides.length }) + '</scr' + 'ipt>';
+  function load(n, atEnd, step) {
+    /* index/total let the slide runtime draw its own counter inside the canvas;
+       step lets an updated slide resume where the presenter already was. */
+    var opts = { atEnd: !!atEnd, index: n, total: slides.length };
+    if (typeof step === 'number' && step >= 0) opts.step = step;
+    var flag = '<scr' + 'ipt>window.__SLIDEUI=' + JSON.stringify(opts) + '</scr' + 'ipt>';
     var doc = slides[n];
     f.srcdoc = /<head[^>]*>/i.test(doc) ? doc.replace(/<head[^>]*>/i, function (m) { return m + flag; }) : flag + doc;
+  }
+  /* Step corrente della slide in onda (lo espone slideui.js). */
+  function currentSlideState() {
+    try {
+      var w = f.contentWindow;
+      if (w && w.__slideuiState) return w.__slideuiState();
+    } catch (e) {}
+    return null;
   }
   /* One slide at a time: fade the current one out, swap the document, then let the
      load event fade the next one in. `busy` keeps a key pressed during the fade
      from stacking a second swap. */
-  function show(n, atEnd) {
+  function show(n, atEnd, step) {
     if (n === i || busy) return;
-    if (i < 0) { i = n; load(n, atEnd); return; }
+    if (i < 0) { i = n; load(n, atEnd, step); return; }
     i = n;
     busy = true;
     f.style.opacity = '0';
-    setTimeout(function () { load(n, atEnd); }, FADE_OUT);
+    setTimeout(function () { load(n, atEnd, step); }, FADE_OUT);
   }
   f.addEventListener('load', function () {
     f.contentWindow.focus();
@@ -293,10 +304,10 @@ function playerMain(slides, start) {
   });
   /* API per l'aggiornamento live: l'editor sostituisce i documenti senza uscire
      dalla presentazione, e la slide che si sta mostrando viene ricaricata. */
-  function showNow(n) {
-    if (busy) { setTimeout(function () { showNow(n); }, 220); return; }
+  function showNow(n, step) {
+    if (busy) { setTimeout(function () { showNow(n, step); }, 220); return; }
     i = -1;
-    show(n, false);
+    show(n, false, step);
   }
   window.__pmakerLive = {
     current: function () { return i; },
@@ -304,11 +315,15 @@ function playerMain(slides, start) {
     replace: function (n, doc) {
       if (n < 0 || n >= slides.length) return;
       slides[n] = doc;
-      if (n === i) showNow(n);
+      if (n === i) {
+        var st = currentSlideState();
+        showNow(n, st ? st.index : undefined);   // resta sullo stesso reveal
+      }
     },
     replaceAll: function (docs, keep) {
+      var st = currentSlideState();
       slides = docs;
-      showNow(Math.max(0, Math.min(keep | 0, slides.length - 1)));
+      showNow(Math.max(0, Math.min(keep | 0, slides.length - 1)), st ? st.index : undefined);
     }
   };
   show(start, false);
