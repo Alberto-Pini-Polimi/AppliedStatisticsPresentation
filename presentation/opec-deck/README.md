@@ -7,7 +7,7 @@ Open `presentation/pmaker.html` in Chrome/Edge/Brave, choose **Open folder** and
 head skeleton and canvas budget when adding a slide. `../paper-text.txt` is a plain-text extract of
 the published PDF used to check every number on the slides.
 
-## Slide order (36 slides; re-time the plan's 47:30 target)
+## Slide order (35 slides; re-time the plan's 47:30 target)
 
 ### Opening
 
@@ -64,31 +64,30 @@ the published PDF used to check every number on the slides.
 | 24 | `05-results-discussion/05-short-run.html` | In the short run, little moves (Table 6) | Ali |
 | 25 | `05-results-discussion/06-long-run.html` | Three coefficients speak, FDI does not (Table 7) | Ali |
 | 26 | `05-results-discussion/07-short-vs-long-run.html` | Impulse now, structure later | Ali |
-| 27 | `05-results-discussion/08-literature-comparison.html` | The signs are familiar, the context is new | Ali |
-| 28 | `05-results-discussion/09-interpretation.html` | What the authors take from it (interdependence, inertia, coordination, EKC) | Ali |
+| 27 | `05-results-discussion/08-interpretation.html` | What the authors take from it: interdependence, inertia, coordination | Ali |
 
 ### 6. Concluding remarks — Mattia
 
 | # | File | On screen | Speaker |
 |---:|---|---|---|
-| 29 | `06-conclusions/01-long-run-findings.html` | What the long run says; the policy balance | Mattia |
-| 30 | `06-conclusions/02-contribution-takeaway.html` | What this adds — and what it does not | Mattia |
+| 28 | `06-conclusions/01-long-run-findings.html` | What the long run says; the policy balance | Mattia |
+| 29 | `06-conclusions/02-contribution-takeaway.html` | What this adds — and what it does not | Mattia |
 
 ### 7. Policy recommendations — Alberto
 
 | # | File | On screen | Speaker |
 |---:|---|---|---|
-| 31 | `07-policy-recommendations/01-energy-efficiency.html` | Squeeze emissions out of energy use | Alberto |
-| 32 | `07-policy-recommendations/02-clean-growth.html` | Decouple growth from emissions | Alberto |
-| 33 | `07-policy-recommendations/03-fdi-trade-renewables.html` | Investment, trade and renewables (FDI caveat on the slide) | Alberto |
+| 30 | `07-policy-recommendations/01-energy-efficiency.html` | Squeeze emissions out of energy use | Alberto |
+| 31 | `07-policy-recommendations/02-clean-growth.html` | Decouple growth from emissions | Alberto |
+| 32 | `07-policy-recommendations/03-fdi-trade-renewables.html` | Investment, trade and renewables (FDI caveat on the slide) | Alberto |
 
 ### 8. Limitations and summary — Ali
 
 | # | File | On screen | Speaker |
 |---:|---|---|---|
-| 34 | `08-limitations-summary/01-limitations.html` | What the design cannot settle + causality caveat | Ali |
-| 35 | `08-limitations-summary/02-future-research.html` | Where the next study starts | Ali |
-| 36 | `08-limitations-summary/03-final-recap.html` | The whole study in one slide (30-second close) | Ali |
+| 33 | `08-limitations-summary/01-limitations.html` | What the design cannot settle + causality caveat | Ali |
+| 34 | `08-limitations-summary/02-future-research.html` | Where the next study starts | Ali |
+| 35 | `08-limitations-summary/03-final-recap.html` | The whole study in one slide (30-second close) | Ali |
 
 ## Design system
 
