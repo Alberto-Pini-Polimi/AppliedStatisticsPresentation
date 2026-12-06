@@ -30,7 +30,7 @@
     <div id="folder-name" class="text-xs text-slate-500 truncate mt-1">Nessuna cartella aperta</div>
     <div id="status" class="text-xs text-slate-400 mt-0.5 h-4"></div>
     <div class="flex items-center justify-between mt-2">
-      <label class="flex items-center gap-1.5 text-[11px] text-slate-500 cursor-pointer select-none" title="Ricontrolla la cartella ogni secondo: le modifiche fatte su disco compaiono da sole">
+      <label class="flex items-center gap-1.5 text-[11px] text-slate-500 cursor-pointer select-none" title="Ricontrolla la cartella ogni 3 secondi: le modifiche fatte su disco compaiono da sole">
         <input type="checkbox" id="live-toggle" class="accent-blue-600" checked>
         <span>Aggiornamento live</span>
       </label>
@@ -83,7 +83,7 @@
     </div>
     <div class="space-y-4 text-sm text-slate-700">
       <p>Un file <code>NN-nome.html</code> per slide. Ogni capitolo (cartella) ha il suo <code>slideui.css</code> e <code>slideui.js</code>: l'anteprima, il Present e l'Export usano quelli della cartella della slide, non un framework unico per tutto il deck. Puoi modificarli a mano (poi premi Ricarica). Le slide possono stare in sottocartelle (es. <code>1/</code>, <code>2/</code>, <code>2/2/</code>): l'ordine è prima la cartella (ordine naturale) e poi il prefisso numerico del file, e il contatore delle slide resta unico per tutto il deck. Dentro ogni cartella la numerazione riparte da <code>01</code>; il numero globale lo calcola l'editor.</p>
-      <p><b>Aggiornamento live</b>: dopo aver aperto la cartella, l'editor la ricontrolla ogni secondo. Se un file viene modificato da un altro programma (o da un assistente AI), anteprima ed elenco si aggiornano da soli; se stai scrivendo nell'editor la modifica esterna viene segnalata con ⚠︎ e applicata solo con <b>Ricarica</b>. Il controllo si spegne dal checkbox in alto a sinistra.</p>
+      <p><b>Aggiornamento live</b>: dopo aver aperto la cartella, l'editor la ricontrolla ogni 3 secondi. Se un file viene modificato da un altro programma (o da un assistente AI), anteprima, elenco e <b>anche la presentazione aperta</b> si aggiornano da soli; se stai scrivendo nell'editor la modifica esterna viene segnalata con ⚠︎ e applicata solo con <b>Ricarica</b>. Il controllo si spegne dal checkbox in alto a sinistra.</p>
       <ul class="list-disc pl-5 space-y-2">
         <li><code>class="slide-layout"</code>: il div principale della slide (è la tela fissa 1280×720, 16:9).</li>
         <li><code>title</code> / <code>subtitle</code>: titoli.</li>
@@ -291,6 +291,26 @@ function playerMain(slides, start) {
     else if (a === 'fullscreen') fullscreen();
     else if (a === 'exit' && window.parent !== window) window.parent.postMessage({ slideui: 'exit' }, '*');
   });
+  /* API per l'aggiornamento live: l'editor sostituisce i documenti senza uscire
+     dalla presentazione, e la slide che si sta mostrando viene ricaricata. */
+  function showNow(n) {
+    if (busy) { setTimeout(function () { showNow(n); }, 220); return; }
+    i = -1;
+    show(n, false);
+  }
+  window.__pmakerLive = {
+    current: function () { return i; },
+    total: function () { return slides.length; },
+    replace: function (n, doc) {
+      if (n < 0 || n >= slides.length) return;
+      slides[n] = doc;
+      if (n === i) showNow(n);
+    },
+    replaceAll: function (docs, keep) {
+      slides = docs;
+      showNow(Math.max(0, Math.min(keep | 0, slides.length - 1)));
+    }
+  };
   show(start, false);
 }
 
@@ -611,11 +631,12 @@ async function reloadFromDisk() {
 
 /* =====================================================================
    AGGIORNAMENTO LIVE
-   La cartella resta leggibile tramite l'handle: ogni ~1.2 s si confrontano
+   La cartella resta leggibile tramite l'handle: ogni 3 s si confrontano
    data/ora e dimensione dei file html/css/js/immagini e si applica la
-   differenza a preview ed elenco, senza toccare l'editor mentre lo si usa.
+   differenza a preview, elenco e presentazione, senza toccare l'editor
+   mentre lo si usa.
    ===================================================================== */
-const LIVE_MS = 1200;
+const LIVE_MS = 3000;
 let liveEnabled = true, liveTimer = null, liveBusy = false, liveGen = 0;
 let liveMap = new Map();       // rel -> 'lastModified:size'
 let liveMsgUntil = 0;
@@ -669,6 +690,27 @@ function startLiveWatch() {
     liveTimer = setInterval(liveTick, LIVE_MS);
   });
 }
+/* Contenuti aggiornati per il player aperto con "Present": sostituisce il documento
+   della slide cambiata (o tutti, se è cambiato il framework) senza uscire dalla
+   presentazione; se la slide in onda è quella cambiata viene ricaricata. */
+function presentationPlayer() {
+  if (!presMode) return null;
+  try { return $('presentation-frame').contentWindow.__pmakerLive || null; } catch (e) { return null; }
+}
+function syncPresentation(changedSlides, assetsChanged) {
+  const api = presentationPlayer();
+  if (!api) return;
+  try {
+    if (assetsChanged) {
+      const keep = api.current();
+      api.replaceAll(slides.map(s => inlineAssets(s.html, s.path)), keep);
+      return;
+    }
+    (changedSlides || []).forEach(n => {
+      if (n >= 0 && slides[n]) api.replace(n, inlineAssets(slides[n].html, slides[n].path));
+    });
+  } catch (e) { console.warn('presentazione live:', e); }
+}
 /* il framework di una cartella vale per lei e per le sottocartelle */
 function liveAffects(folder, slidePath) {
   let p = slidePath || '';
@@ -703,11 +745,13 @@ async function liveTick() {
     if (structural) {
       const key = slides[current] ? relOf(slides[current]) : '';
       await loadFromDisk(key);
+      if (presMode) syncPresentation(null, true);      // nuovo/eliminato: rimpiazza tutto
       liveSay('ok', '↻ elenco aggiornato', 4000);
       return;
     }
 
-    let previewDirty = false, count = 0, blocked = false;
+    let previewDirty = false, count = 0, blocked = false, assetsChanged = false;
+    const changedSlides = [];
     for (const f of changed) {
       if (/\.html?$/i.test(f.name)) {
         const slide = slides.find(s => relOf(s) === f.rel);
@@ -720,6 +764,7 @@ async function liveTick() {
         }
         slide.html = text;
         count++; previewDirty = true;
+        changedSlides.push(slides.indexOf(slide));
         if (slide === slides[current]) {
           isUpdatingEditor = true;
           editor.setValue(text, -1);
@@ -728,21 +773,22 @@ async function liveTick() {
         }
       } else if (/slideui\.css$/i.test(f.name)) {
         assetText.css.set(f.path, await readFile(f.handle));
-        count++;
+        count++; assetsChanged = true;
         if (liveAffects(f.path, slides[current] ? slides[current].path : '')) previewDirty = true;
       } else if (/slideui\.js$/i.test(f.name)) {
         assetText.js.set(f.path, await readFile(f.handle));
-        count++;
+        count++; assetsChanged = true;
         if (liveAffects(f.path, slides[current] ? slides[current].path : '')) previewDirty = true;
       } else {
         const data = await readDataUrl(f.handle);
         const rel = normalizeAssetPath(f.rel);
         imageData.set(rel, data);
         imageData.set(rel.split('/').pop(), data);
-        count++; previewDirty = true;
+        count++; assetsChanged = true; previewDirty = true;
       }
     }
     if (previewDirty) updatePreview();
+    if (presMode && (changedSlides.length || assetsChanged)) syncPresentation(changedSlides, assetsChanged);
     if (!liveEnabled) { liveSay('off', 'live off'); return; }
     if (blocked) liveSay('warn', '⚠︎ disco cambiato', 6000);
     else if (count) liveSay('ok', '↻ ' + count + (count === 1 ? ' file' : ' file'), 5000);
