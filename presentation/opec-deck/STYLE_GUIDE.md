@@ -131,9 +131,14 @@ html.show-all .step-hidden{visibility:visible!important;opacity:1!important}
 - **Coefficient rows**: label + estimate (`tabular-nums`) + significance marker (`***`, `**`, `*`,
   `n.s.`) + tiny p-value/SE line; positive estimates in `--accent`, negative in `--accent2`,
   insignificant ones in `--muted` with a dashed left rule.
-- **Equation strip**: `background:var(--card);border:1px solid var(--cardline);border-radius:14px`;
-  formula in a serif-italic `Georgia` face (~30 px) with sub/sup; term explanations as a
-  small legend underneath, never as a paragraph.
+- **Equation strip**: `background:var(--card);border:1px solid var(--cardline);border-radius:14px`.
+  Write real LaTeX inside a `.math` wrapper: display formulas as `\[ ... \]` (with `\tag{1}` for
+  the number), inline symbols as `\( ... \)`. The shared `slideui.js` loads MathJax (tex-svg, from
+  jsdelivr) only on slides that contain these delimiters and keeps math hidden until it is
+  typeset (`html.math-pending .math{opacity:0}`); if the CDN is unreachable the raw TeX stays
+  readable. Size display math with `.strip .math mjx-container{font-size:158%!important}`
+  (160%+ starts to overflow a 1176 px strip). Term explanations as a small legend underneath,
+  never as a paragraph.
 - **Two columns / 2×2 matrix**: `display:grid;gap:32-48px`; panels `border-top:2px solid` accent.
 - **Flow / sequence**: 4-5 numbered nodes on one row with 1 px connectors, or a vertical rail.
 - **Icons**: inline `<svg class="icon" viewBox="0 0 24 24">` line icons, 18-26 px, stroke width 1.8.

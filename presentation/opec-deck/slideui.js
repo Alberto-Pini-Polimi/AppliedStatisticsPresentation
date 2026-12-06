@@ -45,6 +45,30 @@
     c.appendChild(b);
     host.appendChild(c);
   }
+  function loadMath() {
+    if (window.MathJax) return;
+    var body = document.body ? document.body.textContent : '';
+    if (!/\\\(|\\\[/.test(body)) return;
+    document.documentElement.classList.add('math-pending');
+    window.MathJax = {
+      tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+      svg: { fontCache: 'global' }
+    };
+    var ready = function () {
+      document.documentElement.classList.remove('math-pending');
+      document.documentElement.classList.add('math-ready');
+    };
+    var sc = document.createElement('script');
+    sc.src = 'https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js';
+    sc.async = true;
+    sc.onload = function () {
+      if (window.MathJax && window.MathJax.startup && window.MathJax.startup.promise) {
+        window.MathJax.startup.promise.then(ready, ready);
+      } else ready();
+    };
+    sc.onerror = ready;   // qualunque problema: resta visibile il TeX grezzo
+    document.head.appendChild(sc);
+  }
   function init() {
     fit();
     addEventListener('resize', fit);
@@ -69,6 +93,7 @@
       if (e.data && e.data.slideui === 'key') key(e.data.key);
     });
     drawCounter();
+    loadMath();
   }
   /* Il player legge qui lo step corrente prima di ricaricare la slide aggiornata. */
   window.__slideuiState = function () { return { index: state.index, count: state.count }; };

@@ -103,8 +103,12 @@ the published PDF used to check every number on the slides.
 - **Slide counter**: `slideui.js` draws the current/total number in the bottom-right of the canvas in
   Present and in the exported file (big current number, small muted total), like the reference deck.
   The editor preview does not draw it. `.source` lines stop at `right:118px` to clear it.
-- Icons are inline 24×24 line SVGs (stroke 1.8); no external images, fonts, scripts or CDNs on any
-  slide. The only local images are the team portraits and the CC BY 4.0 gas-flaring photograph.
+- Icons are inline 24×24 line SVGs (stroke 1.8); no external images, fonts or scripts on the
+  slides. The only local images are the team portraits and the CC BY 4.0 gas-flaring photograph.
+- **LaTeX formulas** (slide 15) are typed as math and typeset by MathJax (tex-svg) loaded from
+  jsdelivr the first time a slide contains `\[`/`\(`: rendering needs a network connection,
+  otherwise the raw TeX remains visible. Display math is hidden until typeset, so nothing
+  flashes as source text.
 - Reduced-motion preferences disable the entrance animations, counters and build transitions.
 
 ## Assets and credits

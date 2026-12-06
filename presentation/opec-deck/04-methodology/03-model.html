@@ -8,7 +8,7 @@
 <script src="slideui.js" defer></script>
 <style>:root{
   --bg:#ffffff; --fg:#11151b; --muted:#5b6472; --line:#e2e6ec;
-  --accent:#16786e; --accent2:#b8563c; --card:#f5f8fb; --cardline:#dce2ea;
+  --accent:#16786e; --accent2:#b8563c; --blue:#557b91; --card:#f5f8fb; --cardline:#dce2ea;
   --font:"Inter","Helvetica Neue",Helvetica,Arial,sans-serif;
 }
 *{box-sizing:border-box}
@@ -22,11 +22,9 @@ html,body{margin:0;height:100%;overflow:hidden;background:#f1f5f9}
   font-weight:650;margin:0 0 10px;animation:ui-rise .55s cubic-bezier(.22,.61,.36,1) .04s both}
 h1{font-size:49px;line-height:1.07;letter-spacing:-.02em;font-weight:760;margin:0 0 16px;
   animation:ui-rise .7s cubic-bezier(.22,.61,.36,1) .1s both}
-.lead{font-size:24px;line-height:1.35;color:var(--muted);margin:0 0 24px;max-width:1020px;
+.lead{font-size:24px;line-height:1.35;color:var(--muted);margin:0 0 22px;max-width:1020px;
   animation:ui-rise .7s cubic-bezier(.22,.61,.36,1) .18s both}
 .body{flex:1;min-height:0;display:flex;flex-direction:column}
-.icon{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;
-  stroke-linecap:round;stroke-linejoin:round}
 .takeaway{border-left:0;background:var(--card);border-radius:0 12px 12px 0;
   padding:16px 24px 16px 29px;font-size:23px;line-height:1.35;margin:20px 0 0;
   max-width:none;text-align:left;color:var(--fg);font-weight:400;position:relative}
@@ -44,32 +42,24 @@ html.show-all .takeaway:before{transform:scaleY(1)}
 html.show-all .build [data-step]{opacity:1!important;transform:none!important;transition:none!important}
 html.show-all .step-hidden{visibility:visible!important;opacity:1!important}
 @keyframes ui-rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-@keyframes ui-pop{from{opacity:0;transform:scale(.55)}to{opacity:1;transform:scale(1)}}
-@keyframes ui-draw{to{stroke-dashoffset:0}}
 @media(prefers-reduced-motion:reduce){
-  .kicker,h1,.lead,.source,[class*=row],[class*=card],[class*=cell],[class*=metric]{animation:none!important}
+  .kicker,h1,.lead,.source,.strip,.legend,[data-step]{animation:none!important;transition:none!important}
   .build [data-step]{transition:none!important}
 }
-/* ---- SLIDE-SPECIFIC CSS GOES HERE ---- */
-/* slide 3 — the estimating equation */
+
+/* slide 15 — the estimating equation, typeset with LaTeX (MathJax) */
 .eqs{flex:1;display:flex;flex-direction:column;justify-content:center;gap:18px;min-height:0}
 .strip{position:relative;background:var(--card);border:1px solid var(--cardline);border-radius:14px;
-  padding:19px 64px 21px 26px}
+  padding:17px 26px 19px}
 .strip .tag{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);
-  font-weight:700;margin:0 0 9px}
-.formula{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:30px;
-  line-height:1.3;letter-spacing:-.005em;color:var(--fg);margin:0;white-space:nowrap}
-.formula sub{font-size:.6em;font-style:normal;vertical-align:-.3em;letter-spacing:0}
-.formula .fn{font-style:normal}
-.eqnum{position:absolute;right:24px;bottom:16px;font-family:Georgia,"Times New Roman",serif;
-  font-size:16px;color:var(--muted)}
+  font-weight:700;margin:0 0 6px}
+.strip .math{min-height:1px}
+.strip .math mjx-container{font-size:164%!important;margin:0!important;display:block;text-align:center}
 .legend{display:grid;grid-template-columns:1fr 1fr;gap:11px 30px;margin:4px 2px 0}
-.legend div{display:flex;gap:11px;align-items:baseline;font-size:15.5px;color:var(--muted);
+.legend div{display:flex;gap:12px;align-items:baseline;font-size:15.5px;color:var(--muted);
   line-height:1.35}
-.legend b{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:18px;
-  font-weight:400;color:var(--fg);min-width:54px;display:inline-block}
-.legend b sub{font-size:.62em;vertical-align:-.28em}
-.legend .rule{width:26px;height:1px;background:var(--line);flex:none;transform:translateY(-4px)}
+.legend .math{display:inline-block;min-width:56px;color:var(--fg)}
+.legend .math mjx-container{font-size:118%!important;margin:0!important}
 </style>
 <script>
   if (window.__SLIDEUI && window.__SLIDEUI.showAll) document.documentElement.classList.add("show-all");
@@ -77,7 +67,7 @@ html.show-all .step-hidden{visibility:visible!important;opacity:1!important}
 </head>
 <body>
 <!-- SPEAKER NOTES:
-Equation 1 only says that emissions are a function of the four series; Equation 2 is the specification actually estimated. The country effect αi absorbs whatever is specific to a member state and does not vary over time, and εit is the random disturbance. The βs measure percentage changes, which is why the paper expresses GDP per capita in logs while the other series are already percentages. The indices are the cross-section i and the year t.
+Equation 1 only says that emissions are a function of the four series; Equation 2 is the specification actually estimated. The country effect alpha-i absorbs whatever is specific to a member state and does not vary over time, and epsilon-it is the random disturbance. The betas measure percentage changes, which is why the paper expresses GDP per capita in logs while the other series are already percentages. The indices are the cross-section i and the year t.
 -->
 <div class="slide-layout"><section class="slide build" data-steps="3">
   <p class="kicker">04 / Methodology</p>
@@ -88,21 +78,19 @@ Equation 1 only says that emissions are a function of the four series; Equation 
     <div class="eqs">
       <div class="strip" data-step="1">
         <p class="tag">Equation 1 &middot; functional form</p>
-        <p class="formula">GHG<sub>it</sub> <span class="fn">= f (</span>FDI<sub>it</sub>, EC<sub>it</sub>, GDPG<sub>it</sub>, TRADE<sub>it</sub><span class="fn">)</span></p>
-        <span class="eqnum">(1)</span>
+        <div class="math">\[ \text{GHG}_{i}^{t} = f\!\left(\text{FDI}_{i}^{t},\ \text{EC}_{i}^{t},\ \text{GDPG}_{i}^{t},\ \text{TRADE}_{i}^{t}\right) \tag{1} \]</div>
       </div>
 
       <div class="strip" data-step="2">
         <p class="tag">Equation 2 &middot; statistical specification</p>
-        <p class="formula">GHG<sub>it</sub> <span class="fn">=</span> &beta;<sub>0</sub> + &beta;<sub>1</sub>FDI<sub>it</sub> + &beta;<sub>2</sub>EC<sub>it</sub> + &beta;<sub>3</sub>lnGDPG<sub>it</sub> + &beta;<sub>4</sub>TRADE<sub>it</sub> + &alpha;<sub>i</sub> + &epsilon;<sub>it</sub></p>
-        <span class="eqnum">(2)</span>
+        <div class="math">\[ \text{GHG}_{i}^{t} = \beta_{0} + \beta_{1}\text{FDI}_{i}^{t} + \beta_{2}\text{EC}_{i}^{t} + \beta_{3}\ln\text{GDPG}_{i}^{t} + \beta_{4}\text{TRADE}_{i}^{t} + \alpha_{i} + \varepsilon_{i}^{t} \tag{2} \]</div>
       </div>
 
       <div class="legend" data-step="3">
-        <div><b>i</b><span>country &mdash; the cross-section index</span></div>
-        <div><b>t</b><span>year &mdash; the time index</span></div>
-        <div><b>&alpha;<sub>i</sub></b><span>unobserved country-specific effect</span></div>
-        <div><b>&epsilon;<sub>it</sub></b><span>random disturbance term</span></div>
+        <div><span class="math">\(i\)</span><span>country &mdash; the cross-section index</span></div>
+        <div><span class="math">\(t\)</span><span>year &mdash; the time index</span></div>
+        <div><span class="math">\(\alpha_{i}\)</span><span>unobserved country-specific effect</span></div>
+        <div><span class="math">\(\varepsilon_{i}^{t}\)</span><span>random disturbance term</span></div>
       </div>
     </div>
   </div>
