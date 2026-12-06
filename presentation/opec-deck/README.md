@@ -46,7 +46,7 @@ the published PDF used to check every number on the slides.
 | # | File | On screen | Speaker |
 |---:|---|---|---|
 | 13 | `04-methodology/01-data-sample.html` | Why Equatorial Guinea is excluded: 13 − 1 → 12 countries × 40 years = 480 (build) | Ali |
-| 14 | `04-methodology/02-variables.html` | Five variables with the paper's own definitions | Ali |
+| 14 | `04-methodology/02-variables.html` | Table 1: dependent + four independent variables (blue group, Trade included) | Ali |
 | 15 | `04-methodology/03-model.html` | The estimating equation, term by term | Ali |
 | 16 | `04-methodology/04-why-panel-ardl.html` | Why panel ARDL fits here | Ali |
 | 17 | `04-methodology/05-preliminary-tests.html` | Four checks before the model | Ali |

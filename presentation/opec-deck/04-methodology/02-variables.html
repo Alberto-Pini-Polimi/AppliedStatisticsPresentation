@@ -8,7 +8,7 @@
 <script src="slideui.js" defer></script>
 <style>:root{
   --bg:#ffffff; --fg:#11151b; --muted:#5b6472; --line:#e2e6ec;
-  --accent:#16786e; --accent2:#b8563c; --card:#f5f8fb; --cardline:#dce2ea;
+  --accent:#16786e; --accent2:#b8563c; --blue:#557b91; --card:#f5f8fb; --cardline:#dce2ea;
   --font:"Inter","Helvetica Neue",Helvetica,Arial,sans-serif;
 }
 *{box-sizing:border-box}
@@ -53,18 +53,22 @@ html.show-all .step-hidden{visibility:visible!important;opacity:1!important}
 /* ---- SLIDE-SPECIFIC CSS GOES HERE ---- */
 /* slide 2 — Table 1 */
 .vars-wrap{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
-table.vars{width:100%;border-collapse:collapse}
+table.vars{width:100%;border-collapse:separate;border-spacing:0}
 table.vars th{font-size:13px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);
-  font-weight:700;text-align:left;padding:0 18px 13px 0;border-bottom:2px solid var(--line)}
-table.vars th:first-child{width:146px}
+  font-weight:700;text-align:left;padding:0 18px 13px 0;border-bottom:2px solid var(--line);vertical-align:bottom}
+table.vars th:first-child{width:146px;padding-left:18px}
 table.vars th:nth-child(2){width:330px}
 table.vars td{padding:14px 18px 14px 0;border-bottom:1px solid var(--line);
-  font-size:19px;line-height:1.35;vertical-align:middle}
+  font-size:19px;line-height:1.35;vertical-align:middle;background:var(--bg)}
 table.vars tr[data-step]{transform:none}
 table.vars tr.dep td{background:var(--card)}
+table.vars tr.ind td{background:#eaf1f6}
 .role{font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:750;
-  color:var(--muted);white-space:nowrap}
-.role.dep{color:var(--accent)}
+  color:var(--muted);white-space:nowrap;padding-left:14px!important}
+table.vars tr.dep td:first-child{background:var(--card)}
+table.vars tr.ind td:first-child{background:#eaf1f6}
+.role.dep{color:var(--accent);border-left:4px solid var(--accent)}
+.role.ind{color:var(--blue);border-left:4px solid var(--blue)}
 .vname{font-size:20px;font-weight:730;letter-spacing:-.01em}
 .sym{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:16px;
   color:var(--muted);margin-left:9px;font-weight:400}
@@ -78,12 +82,12 @@ table.vars tr.dep td{background:var(--card)}
 </head>
 <body>
 <!-- SPEAKER NOTES:
-These are the paper's own operational definitions, not textbook ones: Table 1 lists exactly five series. GHG is CO₂ as a percentage of total fuel combustion, FDI is net inflows as a share of GDP, and energy consumption is the fossil-fuel share of total energy use. GDP per capita enters in logs, which the paper labels lnGDPG — a level, not a growth-rate series. Trade is the single control, measured as a share of GDP.
+These are the paper's own operational definitions, not textbook ones: Table 1 lists exactly five series. GHG is CO₂ as a percentage of total fuel combustion, FDI is net inflows as a share of GDP, and energy consumption is the fossil-fuel share of total energy use. GDP per capita enters in logs, which the paper labels lnGDPG — a level, not a growth-rate series. Trade, which Table 1 calls the control variable, is grouped here with the independent series: the model includes it as the fourth regressor, measured as a share of GDP.
 -->
 <div class="slide-layout"><section class="slide build" data-steps="3">
   <p class="kicker">04 / Methodology</p>
   <h1>Five variables, paper definitions.</h1>
-  <p class="lead">Table 1 in full: one dependent variable, three regressors, one control.</p>
+  <p class="lead">Table 1 in full: one dependent variable, four independent variables.</p>
 
   <div class="body">
     <div class="vars-wrap">
@@ -101,21 +105,20 @@ These are the paper's own operational definitions, not textbook ones: Table 1 li
             <td><span class="vname">GHG emissions</span><span class="sym">GHG</span></td>
             <td class="measure">CO&#8322; as a percentage of total fuel combustion</td>
           </tr>
-          <tr data-step="2">
-            <td class="role" rowspan="3">Explanatory</td>
+          <tr class="ind" data-step="2">
+            <td class="role ind" rowspan="4">Independent</td>
             <td><span class="vname">Foreign direct investment</span><span class="sym">FDI</span></td>
             <td class="measure">Net inflows, % of GDP</td>
           </tr>
-          <tr data-step="2">
+          <tr class="ind" data-step="2">
             <td><span class="vname">Energy consumption</span><span class="sym">EC</span></td>
             <td class="measure">Fossil-fuel energy use, % of total energy use</td>
           </tr>
-          <tr data-step="2">
+          <tr class="ind" data-step="2">
             <td><span class="vname">Economic growth</span><span class="sym">GDPG</span></td>
             <td class="measure">GDP per capita, current US$, entered in logs as lnGDPG</td>
           </tr>
-          <tr data-step="3">
-            <td class="role">Control</td>
+          <tr class="ind" data-step="2">
             <td><span class="vname">Trade</span><span class="sym">TRADE</span></td>
             <td class="measure">Trade as % of GDP</td>
           </tr>
