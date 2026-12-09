@@ -8,7 +8,8 @@
 <script src="slideui.js" defer></script>
 <style>:root{
   --bg:#ffffff; --fg:#11151b; --muted:#5b6472; --line:#e2e6ec;
-  --accent:#16786e; --accent2:#b8563c; --card:#f5f8fb; --cardline:#dce2ea;
+  --accent:#16786e; --accent2:#b8563c; --gold:#bd8b36; --blue:#557b91;
+  --card:#f5f8fb; --cardline:#dce2ea;
   --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
   --font:"Inter","Helvetica Neue",Helvetica,Arial,sans-serif;
 }
@@ -21,24 +22,13 @@ html,body{margin:0;height:100%;overflow:hidden;background:#f1f5f9}
 .slide{width:100%;height:100%;padding:34px 52px 54px;display:flex;flex-direction:column}
 .kicker{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
   font-weight:650;margin:0 0 10px;animation:ui-rise .55s cubic-bezier(.22,.61,.36,1) .04s both}
-h1{font-size:49px;line-height:1.07;letter-spacing:-.02em;font-weight:760;margin:0 0 16px;
+h1{font-size:51px;line-height:1.07;letter-spacing:-.02em;font-weight:760;margin:0 0 12px;
   animation:ui-rise .7s cubic-bezier(.22,.61,.36,1) .1s both}
-.lead{font-size:24px;line-height:1.35;color:var(--muted);margin:0 0 24px;max-width:1020px;
+.lead{font-size:25px;line-height:1.35;color:var(--muted);margin:0 0 20px;max-width:1060px;
   animation:ui-rise .7s cubic-bezier(.22,.61,.36,1) .18s both}
 .body{flex:1;min-height:0;display:flex;flex-direction:column}
 .icon{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;
   stroke-linecap:round;stroke-linejoin:round}
-.icon.sm{width:18px;height:18px}
-.icon.lg{width:26px;height:26px}
-.takeaway{border-left:0;background:var(--card);border-radius:0 12px 12px 0;
-  padding:16px 24px 16px 29px;font-size:23px;line-height:1.35;margin:20px 0 0;
-  max-width:none;text-align:left;color:var(--fg);font-weight:400;position:relative}
-.takeaway:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;
-  background:var(--accent);border-radius:6px 0 0 6px;transform:scaleY(0);transform-origin:top;
-  transition:transform .5s cubic-bezier(.22,.61,.36,1) .05s}
-.takeaway.step-visible:before{transform:scaleY(1)}
-html.show-all .takeaway:before{transform:scaleY(1)}
-.takeaway b{color:var(--accent)}
 .source{position:absolute;left:52px;right:118px;bottom:12px;font-size:12.5px;color:var(--muted);
   line-height:1.3;animation:ui-rise .55s ease .8s both}
 .build [data-step]{opacity:0;transform:translateY(14px);
@@ -48,33 +38,71 @@ html.show-all .build [data-step]{opacity:1!important;transform:none!important;tr
 html.show-all .step-hidden{visibility:visible!important;opacity:1!important}
 @keyframes ui-rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @keyframes ui-pop{from{opacity:0;transform:scale(.55)}to{opacity:1;transform:scale(1)}}
+@keyframes ui-draw{to{stroke-dashoffset:0}}
 @media(prefers-reduced-motion:reduce){
-  .kicker,h1,.lead,.source,.rec,.card,.pcard,.lim,.item,.chip,.evi,.ctx,.caveat,.cav,.strip{
-    animation:none!important;transition:none!important}
+  .kicker,h1,.lead,.source,.anchor-card,.pillar{animation:none!important;transition:none!important}
   .build [data-step]{transition:none!important}
+  .draw-path,.pop-node{animation:none!important;stroke-dashoffset:0!important;opacity:1!important;transform:none!important}
 }
 
-.ctx{display:flex;align-items:center;gap:20px;background:var(--card);border:1px solid var(--cardline);
-  border-radius:14px;padding:13px 22px}
-.ctx .ic{width:40px;height:40px;border-radius:11px;background:#ffffff;border:1px solid var(--cardline);
-  display:flex;align-items:center;justify-content:center;color:var(--accent);flex:none}
-.ctx-top{display:flex;align-items:baseline;gap:12px}
-.ctx-num{font-size:27px;line-height:1;font-weight:780;letter-spacing:-.025em;
-  font-variant-numeric:tabular-nums;color:var(--accent)}
-.ctx-sig{font-size:13px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:700}
-.ctx p{font-size:18px;line-height:1.35;margin:4px 0 0;color:var(--fg)}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px;flex:1;margin-top:20px}
-.card{background:linear-gradient(180deg,#fbfcfd,#ffffff);border:1px solid var(--line);
-  border-radius:18px;padding:18px 22px;display:flex;flex-direction:column;justify-content:center}
-.card .hd{display:flex;align-items:center;gap:11px}
-.card .hd .icon{color:var(--accent)}
-.card h2{font-size:21.5px;line-height:1.2;letter-spacing:-.015em;margin:0;font-weight:720}
-.card p{font-size:18.5px;line-height:1.38;color:var(--muted);margin:9px 0 0}
+/* ---- slide-specific: +7.467*** anchor + decoupling curve + 4 pillars ---- */
+.split{flex:1;min-height:0;display:grid;grid-template-columns:490px 1fr;gap:28px;align-items:stretch}
 
-/* ---- editorial scale (deck-wide) ---- */
-h1{font-size:51px}
-.lead{font-size:26px;max-width:1040px}
-.takeaway{font-size:24px}
+.anchor-card{
+  background:linear-gradient(165deg,#fdf6f3 0%,#ffffff 100%);
+  border:1.5px solid #eed8cf;border-top:4px solid var(--accent2);
+  border-radius:18px;padding:22px 26px;display:flex;flex-direction:column;justify-content:space-between;
+}
+.anc-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.anc-k{font-size:11.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--accent2);
+  font-weight:800;margin:0 0 6px}
+.anc-num{font-size:66px;line-height:.95;letter-spacing:-.05em;font-weight:830;color:var(--fg);
+  font-variant-numeric:tabular-nums}
+.anc-num .stars{color:var(--accent2);font-size:38px;vertical-align:super;margin-left:2px}
+.anc-badge{font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+  background:#f7e9e3;color:var(--accent2);padding:5px 11px;border-radius:999px;white-space:nowrap}
+.anc-sub{font-size:16.5px;line-height:1.35;color:var(--muted);margin:10px 0 0}
+.anc-sub b{color:var(--fg);font-weight:700}
+
+/* Decoupling chart SVG */
+.chart-box{background:#ffffff;border:1px solid #e6ecea;border-radius:12px;padding:10px 14px;margin:12px 0}
+.chart-svg{width:100%;height:152px;display:block;overflow:visible}
+.draw-path{stroke-dasharray:1;stroke-dashoffset:1}
+.anchor-card.step-visible .draw-path{animation:ui-draw .9s cubic-bezier(.22,.61,.36,1) .2s forwards}
+.anchor-card.step-visible .draw-path.d2{animation-delay:.5s}
+.pop-node{opacity:0;transform-box:fill-box;transform-origin:center}
+.anchor-card.step-visible .pop-node{animation:ui-pop .45s cubic-bezier(.34,1.56,.64,1) .45s forwards}
+.anchor-card.step-visible .pop-node.n2{animation-delay:.85s}
+html.show-all .draw-path{stroke-dashoffset:0!important;animation:none!important}
+html.show-all .pop-node{opacity:1!important;transform:none!important;animation:none!important}
+
+.anc-take{border-top:1px solid var(--line);padding-top:11px;font-size:16.5px;line-height:1.35;color:var(--fg);margin:0}
+.anc-take b{color:var(--accent)}
+
+/* Right column: 4 growth-reshaping pillars */
+.pillars-col{display:flex;flex-direction:column;justify-content:space-between;min-height:0}
+.p-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.p-lbl{font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);font-weight:780}
+.p-tag{font-size:13px;font-weight:720;color:var(--accent)}
+
+.pillars{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.pillar{
+  flex:1;display:grid;grid-template-columns:52px 1fr auto;gap:16px;align-items:center;
+  background:var(--card);border:1px solid var(--cardline);border-left:4px solid var(--accent);
+  border-radius:0 14px 14px 0;padding:12px 20px;
+}
+.pillar.p2{border-left-color:var(--gold)}
+.pillar.p3{border-left-color:var(--blue)}
+.pillar.p4{border-left-color:var(--accent2);background:#ffffff}
+
+.p-ic{width:46px;height:46px;border-radius:12px;background:#ffffff;border:1px solid var(--cardline);
+  display:flex;align-items:center;justify-content:center;color:var(--accent)}
+.p2 .p-ic{color:var(--gold)}
+.p3 .p-ic{color:var(--blue)}
+.p4 .p-ic{color:var(--accent2);background:#fdf5f2;border-color:#efd8cf}
+.pillar h2{font-size:20px;line-height:1.15;letter-spacing:-.015em;font-weight:760;margin:0 0 4px}
+.pillar p{font-size:16px;line-height:1.32;color:var(--muted);margin:0}
+.p-num{font-family:var(--serif);font-style:italic;font-size:28px;color:#b8c3ce;line-height:1}
 </style>
 <script>
   if (window.__SLIDEUI && window.__SLIDEUI.showAll) document.documentElement.classList.add("show-all");
@@ -82,46 +110,139 @@ h1{font-size:51px}
 </head>
 <body>
 <!-- SPEAKER NOTES:
-Growth is the largest coefficient in the table, +7.467 and significant at 1 per cent, so the authors do not argue about whether to grow; they argue about how. The four proposals change the content of growth — clean technology, circular economy, sustainable production and consumption, environmental criteria in planning. Stress that none of this removes the estimate: it is a policy response to a positive long-run association, not a demonstration that the association can be engineered away.
+Economic growth (logged GDP per capita) has the largest long-run estimate in Table 7: +7.467, significant at 1 per cent. Because growth is essential for living standards, the authors do not argue for halting growth—they argue for changing its content. The chart on the left illustrates the policy goal: bend the emissions trajectory downward while keeping GDP rising. On the right are the four concrete levers from §6.2: clean technologies, circular economy practices, sustainable production and consumption models, and integrating environmental criteria into economic planning (alongside renewables and green-tilted FDI/trade).
 -->
 <div class="slide-layout"><section class="slide build" data-steps="3">
-  <p class="kicker">07 / Policy recommendations</p>
+  <p class="kicker">07 / Policy recommendations - Alberto</p>
   <h1>Decouple growth from emissions.</h1>
-  <p class="lead">Growth is the strongest positive estimate — so the authors argue about its content.</p>
+  <p class="lead">Growth is the strongest positive estimate (<b>+7.467***</b>) &mdash; so policy must change how OPEC grows.</p>
 
   <div class="body">
-    <div class="ctx" data-step="1">
-      <span class="ic"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span>
-      <div>
-        <div class="ctx-top"><span class="ctx-num">+7.467</span><span class="ctx-sig">long-run growth coefficient · significant at 1%</span></div>
-        <p>Growth carries the largest estimated increase in emissions, so the quality of growth is the policy question.</p>
-      </div>
-    </div>
+    <div class="split">
 
-    <div class="grid2">
-      <div class="card" data-step="2">
-        <div class="hd"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M12 17v4M4.2 7.5l3.5 2M16.3 14.5l3.5 2M4.2 16.5l3.5-2M16.3 9.5l3.5-2"/><circle cx="12" cy="12" r="3.2"/></svg><h2>Clean technologies</h2></div>
-        <p>Invest in clean technologies that lower emissions per unit of output.</p>
+      <!-- Left: Central Result + Decoupling Curve SVG -->
+      <aside class="anchor-card" data-step="1">
+        <div>
+          <div class="anc-top">
+            <div>
+              <p class="anc-k">Empirical anchor &middot; Table 7</p>
+              <div class="anc-num">+<span data-count="7.467">7.467</span><span class="stars">***</span></div>
+            </div>
+            <span class="anc-badge">1% sig. &middot; Largest driver</span>
+          </div>
+          <p class="anc-sub"><b>+1% GDP per capita &rarr; +7.47% GHG</b> in the long run.</p>
+        </div>
+
+        <div class="chart-box">
+          <svg class="chart-svg" viewBox="0 0 400 144" role="img" aria-label="Decoupling chart: GDP continues rising while clean policies bend the GHG curve downward">
+            <!-- Axes -->
+            <line x1="28" y1="126" x2="380" y2="126" stroke="#d5dde6" stroke-width="1.5"/>
+            <line x1="28" y1="14" x2="28" y2="126" stroke="#d5dde6" stroke-width="1.5"/>
+
+            <!-- GDP rising curve (teal) -->
+            <path class="draw-path" pathLength="1" d="M34 110 C110 92 210 60 338 22" stroke="#16786e" stroke-width="3.6" stroke-linecap="round" fill="none"/>
+            <text x="344" y="25" font-size="11.5" font-weight="800" fill="#16786e">GDP &uarr;</text>
+
+            <!-- Coupled GHG path (dashed coral) -->
+            <path class="draw-path" pathLength="1" d="M34 114 C105 96 190 68 332 34" stroke="#b8563c" stroke-width="2.4" stroke-dasharray="5 4" stroke-linecap="round" fill="none" opacity=".75"/>
+            <text x="336" y="42" font-size="10.5" font-weight="720" fill="#b8563c">Coupled GHG</text>
+
+            <!-- Policy pivot point -->
+            <circle class="pop-node" cx="156" cy="81" r="5.5" fill="#ffffff" stroke="#16786e" stroke-width="2.6"/>
+            <text x="156" y="69" text-anchor="middle" font-size="10" font-weight="780" fill="#5b6472">Policy shift</text>
+
+            <!-- Decoupled GHG curve bending down -->
+            <path class="draw-path d2" pathLength="1" d="M156 81 C218 82 268 96 334 113" stroke="#16786e" stroke-width="3.2" stroke-dasharray="6 3" stroke-linecap="round" fill="none"/>
+            <circle class="pop-node n2" cx="334" cy="113" r="4.5" fill="#16786e"/>
+            <text x="342" y="116" font-size="11.5" font-weight="800" fill="#16786e">GHG &darr;</text>
+
+            <text x="204" y="140" text-anchor="middle" font-size="10.5" font-weight="700" fill="#8d99a6" letter-spacing=".06em">TIME HORIZON (DECOUPLING)</text>
+          </svg>
+        </div>
+
+        <p class="anc-take"><b>The authors&rsquo; deduction:</b> keep growth, <b>bend the carbon intensity</b> of production.</p>
+      </aside>
+
+      <!-- Right: 4 Pillars -->
+      <div class="pillars-col">
+        <div class="p-hdr" data-step="2">
+          <span class="p-lbl">How &sect;6.2 reshapes growth</span>
+          <span class="p-tag">Four structural levers</span>
+        </div>
+
+        <div class="pillars">
+          <article class="pillar" data-step="2">
+            <span class="p-ic"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M12 17v4M4.2 7.5l3.5 2M16.3 14.5l3.5 2M4.2 16.5l3.5-2M16.3 9.5l3.5-2"/><circle cx="12" cy="12" r="3.2"/></svg></span>
+            <div>
+              <h2>Clean technologies &amp; renewables</h2>
+              <p>Invest in solar, wind, hydro, and low-carbon tech per unit of GDP.</p>
+            </div>
+            <span class="p-num">01</span>
+          </article>
+
+          <article class="pillar p2" data-step="2">
+            <span class="p-ic"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.9M4 13a8 8 0 0 0 14.3 4.9"/><path d="M20 4v7h-7M4 20v-7h7"/></svg></span>
+            <div>
+              <h2>Circular economy</h2>
+              <p>Promote practices that reuse materials and keep energy in circulation.</p>
+            </div>
+            <span class="p-num">02</span>
+          </article>
+
+          <article class="pillar p3" data-step="3">
+            <span class="p-ic"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 8v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></span>
+            <div>
+              <h2>Sustainable models &amp; trade</h2>
+              <p>Shift production/consumption and align trade &amp; green FDI with climate rules.</p>
+            </div>
+            <span class="p-num">03</span>
+          </article>
+
+          <article class="pillar p4" data-step="3">
+            <span class="p-ic"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h9M4 12h6M4 18h9"/><path d="M17 8l3 3-3 3"/><path d="M20 11h-7"/></svg></span>
+            <div>
+              <h2>Environmental economic planning</h2>
+              <p>Embed emissions targets directly into national development strategies.</p>
+            </div>
+            <span class="p-num">04</span>
+          </article>
+        </div>
       </div>
 
-      <div class="card" data-step="2">
-        <div class="hd"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.9M4 13a8 8 0 0 0 14.3 4.9"/><path d="M20 4v7h-7M4 20v-7h7"/></svg><h2>Circular economy</h2></div>
-        <p>Promote circular-economy practices that keep materials and energy in use.</p>
-      </div>
-
-      <div class="card" data-step="3">
-        <div class="hd"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 8v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg><h2>Sustainable models</h2></div>
-        <p>Adopt more sustainable production and consumption models.</p>
-      </div>
-
-      <div class="card" data-step="3">
-        <div class="hd"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h9M4 12h6M4 18h9"/><path d="M17 8l3 3-3 3"/><path d="M20 11h-7"/></svg><h2>Economic planning</h2></div>
-        <p>Include environmental considerations in economic planning.</p>
-      </div>
     </div>
   </div>
 
-  <p class="source">Paper §6.2 — Policy recommendations.</p>
+  <p class="source">Paper &sect;6.2 (Policy recommendations) &amp; Table 7 (long-run lnGDPG = +7.467***, p &lt; 0.01; trade = &minus;0.3667***; FDI n.s.).</p>
 </section></div>
+<script>
+(function(){
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var started = false;
+  function runCount(){
+    if (started) return;
+    var card = document.querySelector(".anchor-card");
+    if (!card || (!card.classList.contains("step-visible") && !document.documentElement.classList.contains("show-all"))) return;
+    started = true;
+    var el = document.querySelector("[data-count]");
+    if (!el) return;
+    var target = parseFloat(el.getAttribute("data-count"));
+    if (reduce || document.documentElement.classList.contains("show-all")) { el.textContent = target.toFixed(3); return; }
+    var start = null, dur = 850;
+    function tick(now){
+      if (!start) start = now;
+      var p = Math.min(1, (now - start) / dur), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = (target * e).toFixed(3);
+      if (p < 1) requestAnimationFrame(tick); else el.textContent = target.toFixed(3);
+    }
+    requestAnimationFrame(tick);
+  }
+  var card = document.querySelector(".anchor-card");
+  if (card) {
+    new MutationObserver(runCount).observe(card, { attributes: true, attributeFilter: ["class"] });
+    new MutationObserver(runCount).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    runCount();
+  }
+})();
+</script>
 </body>
 </html>

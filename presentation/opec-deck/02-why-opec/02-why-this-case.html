@@ -3,12 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Why this group is a distinctive case</title>
+<title>Global climate weight and extreme diversity</title>
 <link rel="stylesheet" href="slideui.css">
 <script src="slideui.js" defer></script>
 <style>:root{
   --bg:#ffffff; --fg:#11151b; --muted:#5b6472; --line:#e2e6ec;
-  --accent:#16786e; --accent2:#b8563c; --card:#f5f8fb; --cardline:#dce2ea;
+  --accent:#16786e; --accent2:#b8563c; --gold:#bd8b36; --blue:#557b91;
+  --card:#f5f8fb; --cardline:#dce2ea;
   --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
   --font:"Inter","Helvetica Neue",Helvetica,Arial,sans-serif;
 }
@@ -21,22 +22,13 @@ html,body{margin:0;height:100%;overflow:hidden;background:#f1f5f9}
 .slide{width:100%;height:100%;padding:34px 52px 54px;display:flex;flex-direction:column}
 .kicker{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
   font-weight:650;margin:0 0 10px;animation:ui-rise .55s cubic-bezier(.22,.61,.36,1) .04s both}
-h1{font-size:49px;line-height:1.07;letter-spacing:-.02em;font-weight:760;margin:0 0 16px;
+h1{font-size:50px;line-height:1.07;letter-spacing:-.02em;font-weight:760;margin:0 0 12px;
   animation:ui-rise .7s cubic-bezier(.22,.61,.36,1) .1s both}
-.lead{font-size:24px;line-height:1.35;color:var(--muted);margin:0 0 24px;max-width:1020px;
+.lead{font-size:24px;line-height:1.35;color:var(--muted);margin:0 0 18px;max-width:1060px;
   animation:ui-rise .7s cubic-bezier(.22,.61,.36,1) .18s both}
-.body{flex:1;min-height:0;display:flex;flex-direction:column}
+.body{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
 .icon{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;
   stroke-linecap:round;stroke-linejoin:round}
-.takeaway{border-left:0;background:var(--card);border-radius:0 12px 12px 0;
-  padding:16px 24px 16px 29px;font-size:23px;line-height:1.35;margin:20px 0 0;
-  max-width:none;text-align:left;color:var(--fg);font-weight:400;position:relative}
-.takeaway:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;
-  background:var(--accent);border-radius:6px 0 0 6px;transform:scaleY(0);transform-origin:top;
-  transition:transform .5s cubic-bezier(.22,.61,.36,1) .05s}
-.takeaway.step-visible:before{transform:scaleY(1)}
-html.show-all .takeaway:before{transform:scaleY(1)}
-.takeaway b{color:var(--accent)}
 .source{position:absolute;left:52px;right:118px;bottom:12px;font-size:12.5px;color:var(--muted);
   line-height:1.3;animation:ui-rise .55s ease .8s both}
 .build [data-step]{opacity:0;transform:translateY(14px);
@@ -45,39 +37,74 @@ html.show-all .takeaway:before{transform:scaleY(1)}
 html.show-all .build [data-step]{opacity:1!important;transform:none!important;transition:none!important}
 html.show-all .step-hidden{visibility:visible!important;opacity:1!important}
 @keyframes ui-rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-@keyframes ui-pop{from{opacity:0;transform:scale(.55)}to{opacity:1;transform:scale(1)}}
-@keyframes ui-draw{to{stroke-dashoffset:0}}
 @media(prefers-reduced-motion:reduce){
-  .kicker,h1,.lead,.source,[class*=row],[class*=card],[class*=cell],[class*=metric]{animation:none!important}
+  .kicker,h1,.lead,.source,.climate-band,.div-card{animation:none!important}
   .build [data-step]{transition:none!important}
+  .bar-fill{transition:none!important;transform:scaleX(1)!important}
 }
-/* ---- SLIDE-SPECIFIC CSS GOES HERE ---- */
-.reasons{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
-.reason{display:grid;grid-template-columns:44px 38px minmax(0,1fr);column-gap:18px;
-  align-items:center;padding:10px 0;border-top:1px solid var(--line)}
-.reason:last-child{border-bottom:1px solid var(--line)}
-.reason .num{font-size:15px;font-weight:760;color:var(--muted);letter-spacing:.05em;
-  font-variant-numeric:tabular-nums;text-align:right}
-.reason .ricon{width:26px;height:26px;color:var(--accent)}
-.reason h2{font-size:21px;line-height:1.2;font-weight:730;letter-spacing:-.015em;margin:0}
-.reason p{font-size:18px;line-height:1.35;color:var(--muted);margin:3px 0 0;max-width:1060px}
-.reason p b{color:var(--fg);font-weight:640}
-/* Five reasons as a compact visual constellation */
-.reasons{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;align-content:center;flex:1;min-height:0}
-.reason{display:flex;flex-direction:column;align-items:flex-start;gap:11px;padding:15px 14px;border:1px solid var(--cardline);border-top:3px solid var(--accent);border-radius:13px;background:var(--card);min-height:235px}
-.reason .num{font-size:12px;letter-spacing:.13em;text-align:left;color:var(--muted)}
-.reason .ricon{width:31px;height:31px;margin:0;color:var(--accent)}
-.reason h2{font-size:16px;line-height:1.22}
-.reason p{font-size:14.5px;line-height:1.34;margin:0;max-width:none}
-.reason:nth-of-type(2){border-top-color:var(--accent2)}
-.reason:nth-of-type(3){border-top-color:#557b91}
-.reason:nth-of-type(4){border-top-color:#bd8b36}
-.reason:nth-of-type(5){border-top-color:var(--accent)}
 
-/* ---- editorial scale (deck-wide) ---- */
-h1{font-size:51px}
-.lead{font-size:26px;max-width:1040px}
-.takeaway{font-size:24px}
+/* ---- Concept 1: Global climate weight ---- */
+.climate-band{
+  display:grid;grid-template-columns:52px 1fr auto;gap:18px;align-items:center;
+  background:linear-gradient(135deg,#fdf6f3 0%,#ffffff 100%);
+  border:1px solid #efdcd4;border-left:5px solid var(--accent2);
+  border-radius:0 14px 14px 0;padding:13px 22px;
+}
+.clim-ic{width:46px;height:46px;border-radius:12px;background:#ffffff;border:1px solid #efdcd4;
+  display:flex;align-items:center;justify-content:center;color:var(--accent2)}
+.clim-ic .icon{width:25px;height:25px}
+.clim-k{font-size:11.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--accent2);
+  font-weight:800;margin:0 0 3px}
+.clim-copy p{font-size:17.5px;line-height:1.34;margin:0;color:var(--fg)}
+.clim-copy p b{font-weight:740}
+.clim-pills{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;max-width:310px}
+.clim-pill{font-size:12.5px;font-weight:660;color:var(--accent2);background:#ffffff;
+  border:1px solid #ecd4ca;border-radius:999px;padding:5px 11px;white-space:nowrap}
+
+/* ---- Concept 2: Extreme internal diversity ---- */
+.div-section{flex:1;min-height:0;display:flex;flex-direction:column}
+.div-label{font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);
+  font-weight:780;margin:0 0 10px;display:flex;align-items:center;gap:10px}
+.div-label span.sub{color:var(--muted);font-weight:600;letter-spacing:.04em;text-transform:none;font-size:14px}
+
+.div-grid{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:14px 20px}
+.div-card{background:var(--card);border:1px solid var(--cardline);border-top:3px solid var(--accent);
+  border-radius:14px;padding:14px 20px;display:flex;flex-direction:column;justify-content:space-between;min-height:0}
+.div-card.c-pop{border-top-color:var(--gold)}
+.div-card.c-area{border-top-color:var(--blue)}
+.div-card.c-pol{border-top-color:var(--accent2);background:#ffffff}
+
+.dc-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.dc-title{display:flex;align-items:center;gap:8px;font-size:18px;font-weight:760;letter-spacing:-.015em;margin:0}
+.dc-title .icon{width:19px;height:19px;color:var(--accent)}
+.c-pop .dc-title .icon{color:var(--gold)}
+.c-area .dc-title .icon{color:var(--blue)}
+.c-pol .dc-title .icon{color:var(--accent2)}
+.dc-ratio{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+  padding:3px 9px;border-radius:999px;background:#e2f0ed;color:var(--accent)}
+.c-pop .dc-ratio{background:#f7efe0;color:#996c1f}
+.c-area .dc-ratio{background:#e7eff4;color:var(--blue)}
+.c-pol .dc-ratio{background:#f7ebe6;color:var(--accent2)}
+
+.bars{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.bar-row{display:grid;grid-template-columns:112px 1fr 94px;gap:10px;align-items:center}
+.bar-country{font-size:15.5px;font-weight:680;color:var(--fg);white-space:nowrap}
+.bar-track{height:11px;background:#e3e8ef;border-radius:999px;overflow:hidden}
+.bar-fill{height:100%;border-radius:999px;background:var(--accent);transform-origin:left;
+  transform:scaleX(0);transition:transform .85s cubic-bezier(.22,.61,.36,1) .15s}
+.c-pop .bar-fill{background:var(--gold)}
+.c-area .bar-fill{background:var(--blue)}
+.bar-fill.low{opacity:.42}
+.div-grid.step-visible .bar-fill,
+html.show-all .bar-fill{transform:scaleX(1)}
+.bar-val{font-size:15.5px;font-weight:760;font-variant-numeric:tabular-nums;text-align:right;color:var(--fg)}
+.dc-foot{font-size:13px;color:var(--muted);margin:6px 0 0;line-height:1.25}
+
+/* Political system chips */
+.pol-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.pol-item{background:var(--card);border:1px solid var(--cardline);border-radius:9px;padding:7px 11px}
+.pol-item strong{display:block;font-size:13.5px;font-weight:740;color:var(--fg);line-height:1.2}
+.pol-item span{display:block;font-size:12.5px;color:var(--muted);margin-top:2px;line-height:1.2}
 </style>
 <script>
   if (window.__SLIDEUI && window.__SLIDEUI.showAll) document.documentElement.classList.add("show-all");
@@ -85,63 +112,144 @@ h1{font-size:51px}
 </head>
 <body>
 <!-- SPEAKER NOTES:
-The paper gives five reasons for treating OPEC as a distinctive case rather than one more country group. Dependence on oil and gas, and the scale of fossil-fuel consumption, link the group's economy directly to global emissions. FDI matters because capital and technology can be directed toward sustainable projects, while international agreements and the low-carbon transition put the group under both environmental and economic pressure. The five reasons are argued qualitatively in §1.2: the paper reports no magnitudes for them, so this slide states directions and mechanisms only.
+Why focus on OPEC? Two key facts frame the study. First, OPEC countries carry huge global climate weight: their oil and gas dependence, energy-intensive domestic sectors, and cheap fossil fuels make their growth-emissions trajectory decisive for worldwide GHG emissions. Second, OPEC is not a uniform bloc—far from it. Comparing members shows extreme diversity: GDP per capita ranges from ~$50.8k in the UAE to ~$2.2k in Nigeria (~23x); population from ~224M in Nigeria to ~4.9M in Kuwait (~46x); land area from 2.38M km² in Algeria (2.15M km² in Saudi Arabia) down to 17.8k km² in Kuwait (>130x); and governance spans monarchies, emirates, and presidential or parliamentary republics.
 -->
 <div class="slide-layout"><section class="slide build" data-steps="2">
-  <p class="kicker">02 / Why OPEC member states?</p>
-  <h1>A unique case, for five reasons.</h1>
-  <p class="lead">What §1.2 says sets this group apart from a generic country sample.</p>
+  <p class="kicker">02 / Why OPEC member states? - Alberto</p>
+  <h1>High climate stakes, extreme diversity.</h1>
+  <p class="lead">One oil-exporting bloc shapes global emissions &mdash; yet spans vastly different economies and states.</p>
 
   <div class="body">
-    <div class="reasons">
-      <div class="reason" data-step="1">
-        <div class="num">01</div>
-        <svg class="icon ricon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6c0-1.4 3.1-2.6 7-2.6s7 1.2 7 2.6-3.1 2.6-7 2.6S5 7.4 5 6Z"/><path d="M5 6v12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V6"/><path d="M5 12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6"/></svg>
-        <div>
-          <h2>Oil and gas dependence</h2>
-          <p>Oil and gas underpin economic survival and are major GHG sources.</p>
-        </div>
+    <!-- Concept 1: Global Climate Impact -->
+    <div class="climate-band" data-step="1">
+      <div class="clim-ic">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8"/><path d="M12 3a13 13 0 0 1 0 18M12 3a13 13 0 0 0 0 18"/>
+        </svg>
+      </div>
+      <div class="clim-copy">
+        <p class="clim-k">01 &middot; Global climate impact (GHG emissions)</p>
+        <p><b>OPEC trajectories matter worldwide:</b> heavy oil &amp; gas reliance, energy-intensive industry, and cheap fossil energy make member choices a primary driver of global GHG emissions and climate-transition risk.</p>
+      </div>
+      <div class="clim-pills">
+        <span class="clim-pill">Fossil-fuel intensity</span>
+        <span class="clim-pill">Paris &amp; climate pledges</span>
+      </div>
+    </div>
+
+    <!-- Concept 2: Extreme Diversity across OPEC -->
+    <div class="div-section">
+      <div class="div-label" data-step="2">
+        02 &middot; Extreme internal diversity
+        <span class="sub">Contrasts across actual OPEC member states (World Bank data)</span>
       </div>
 
-      <div class="reason" data-step="1">
-        <div class="num">02</div>
-        <svg class="icon ricon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5s5 4.4 5 9a5 5 0 0 1-10 0c0-2.1 1.1-3.8 2.5-5.3.2 1.5.9 2.3 1.7 2.7-.2-2.3-.1-4.3.8-6.4Z"/></svg>
-        <div>
-          <h2>Fossil-fuel consumption</h2>
-          <p>High fossil-fuel use, energy-intensive industry and low-cost resources.</p>
-        </div>
-      </div>
+      <div class="div-grid" data-step="2">
+        <!-- GDP per capita -->
+        <article class="div-card">
+          <div class="dc-head">
+            <h2 class="dc-title">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              GDP per capita
+            </h2>
+            <span class="dc-ratio">23&times; gap</span>
+          </div>
+          <div class="bars">
+            <div class="bar-row">
+              <span class="bar-country">UAE</span>
+              <div class="bar-track"><div class="bar-fill" style="width:100%"></div></div>
+              <span class="bar-val">$50,760</span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-country">Nigeria</span>
+              <div class="bar-track"><div class="bar-fill low" style="width:4.5%"></div></div>
+              <span class="bar-val">$2,163</span>
+            </div>
+          </div>
+          <p class="dc-foot">Also Kuwait ($40,056) &amp; Saudi Arabia ($30,436) vs. Venezuela ($3,155).</p>
+        </article>
 
-      <div class="reason" data-step="1">
-        <div class="num">03</div>
-        <svg class="icon ricon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/></svg>
-        <div>
-          <h2>Foreign direct investment</h2>
-          <p>Energy-sector inflows bring capital and technology that can be steered toward sustainability.</p>
-        </div>
-      </div>
+        <!-- Population -->
+        <article class="div-card c-pop">
+          <div class="dc-head">
+            <h2 class="dc-title">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              Population
+            </h2>
+            <span class="dc-ratio">46&times; gap</span>
+          </div>
+          <div class="bars">
+            <div class="bar-row">
+              <span class="bar-country">Nigeria</span>
+              <div class="bar-track"><div class="bar-fill" style="width:100%"></div></div>
+              <span class="bar-val">223.8M</span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-country">Kuwait</span>
+              <div class="bar-track"><div class="bar-fill low" style="width:3%"></div></div>
+              <span class="bar-val">4.85M</span>
+            </div>
+          </div>
+          <p class="dc-foot">Middle range: Algeria (45.6M), Saudi Arabia (38.0M), UAE (9.5M).</p>
+        </article>
 
-      <div class="reason" data-step="2">
-        <div class="num">04</div>
-        <svg class="icon ricon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5"/><path d="M9 14l2 2 4-4"/></svg>
-        <div>
-          <h2>International commitments</h2>
-          <p>Climate commitments add pressure to cut emissions while pursuing development.</p>
-        </div>
-      </div>
+        <!-- Territory / Land area -->
+        <article class="div-card c-area">
+          <div class="dc-head">
+            <h2 class="dc-title">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
+              Land area
+            </h2>
+            <span class="dc-ratio">134&times; gap</span>
+          </div>
+          <div class="bars">
+            <div class="bar-row">
+              <span class="bar-country">Algeria</span>
+              <div class="bar-track"><div class="bar-fill" style="width:100%"></div></div>
+              <span class="bar-val">2.38M km&sup2;</span>
+            </div>
+            <div class="bar-row">
+              <span class="bar-country">Kuwait</span>
+              <div class="bar-track"><div class="bar-fill low" style="width:2.5%"></div></div>
+              <span class="bar-val">17.8k km&sup2;</span>
+            </div>
+          </div>
+          <p class="dc-foot">Continental states (Saudi Arabia 2.15M km&sup2;) vs. compact Gulf states.</p>
+        </article>
 
-      <div class="reason" data-step="2">
-        <div class="num">05</div>
-        <svg class="icon ricon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.3"/><path d="M21 3.5v6h-6"/></svg>
-        <div>
-          <h2>The low-carbon transition</h2>
-          <p>A climate necessity and a strategy as fossil-fuel markets fluctuate.</p>
-        </div>
+        <!-- Political systems -->
+        <article class="div-card c-pol">
+          <div class="dc-head">
+            <h2 class="dc-title">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M4 18h16M6 18V9M10 18V9M14 18V9M18 18V9M12 3L3 8h18L12 3Z"/></svg>
+              Political systems
+            </h2>
+            <span class="dc-ratio">4+ regime types</span>
+          </div>
+          <div class="pol-grid">
+            <div class="pol-item">
+              <strong>Monarchies</strong>
+              <span>Saudi Arabia (abs.), UAE (fed.)</span>
+            </div>
+            <div class="pol-item">
+              <strong>Constitutional Emirate</strong>
+              <span>Kuwait</span>
+            </div>
+            <div class="pol-item">
+              <strong>Presidential Republics</strong>
+              <span>Nigeria, Algeria, Venezuela</span>
+            </div>
+            <div class="pol-item">
+              <strong>Theocratic / Parl. Rep.</strong>
+              <span>Iran, Iraq</span>
+            </div>
+          </div>
+        </article>
       </div>
     </div>
   </div>
 
-  <p class="source">Paper §1.2 — Why OPEC member states.</p>
+  <p class="source">Paper &sect;1.2&ndash;&sect;1.4 (climate stakes &amp; member heterogeneity); country figures: World Bank WDI (2022&ndash;2023).</p>
 </section></div>
 </body>
 </html>

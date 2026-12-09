@@ -3,12 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OPEC in the global energy system</title>
+<title>What is OPEC?</title>
 <link rel="stylesheet" href="slideui.css">
 <script src="slideui.js" defer></script>
 <style>:root{
   --bg:#ffffff; --fg:#11151b; --muted:#5b6472; --line:#e2e6ec;
-  --accent:#16786e; --accent2:#b8563c; --card:#f5f8fb; --cardline:#dce2ea;
+  --accent:#16786e; --accent2:#b8563c; --gold:#bd8b36; --blue:#557b91;
+  --card:#f5f8fb; --cardline:#dce2ea;
   --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
   --font:"Inter","Helvetica Neue",Helvetica,Arial,sans-serif;
 }
@@ -21,22 +22,13 @@ html,body{margin:0;height:100%;overflow:hidden;background:#f1f5f9}
 .slide{width:100%;height:100%;padding:34px 52px 54px;display:flex;flex-direction:column}
 .kicker{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
   font-weight:650;margin:0 0 10px;animation:ui-rise .55s cubic-bezier(.22,.61,.36,1) .04s both}
-h1{font-size:49px;line-height:1.07;letter-spacing:-.02em;font-weight:760;margin:0 0 16px;
+h1{font-size:51px;line-height:1.07;letter-spacing:-.02em;font-weight:760;margin:0 0 12px;
   animation:ui-rise .7s cubic-bezier(.22,.61,.36,1) .1s both}
-.lead{font-size:24px;line-height:1.35;color:var(--muted);margin:0 0 24px;max-width:1020px;
+.lead{font-size:25px;line-height:1.35;color:var(--muted);margin:0 0 22px;max-width:1040px;
   animation:ui-rise .7s cubic-bezier(.22,.61,.36,1) .18s both}
-.body{flex:1;min-height:0;display:flex;flex-direction:column}
+.body{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-between;gap:22px}
 .icon{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;
   stroke-linecap:round;stroke-linejoin:round}
-.takeaway{border-left:0;background:var(--card);border-radius:0 12px 12px 0;
-  padding:16px 24px 16px 29px;font-size:23px;line-height:1.35;margin:20px 0 0;
-  max-width:none;text-align:left;color:var(--fg);font-weight:400;position:relative}
-.takeaway:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;
-  background:var(--accent);border-radius:6px 0 0 6px;transform:scaleY(0);transform-origin:top;
-  transition:transform .5s cubic-bezier(.22,.61,.36,1) .05s}
-.takeaway.step-visible:before{transform:scaleY(1)}
-html.show-all .takeaway:before{transform:scaleY(1)}
-.takeaway b{color:var(--accent)}
 .source{position:absolute;left:52px;right:118px;bottom:12px;font-size:12.5px;color:var(--muted);
   line-height:1.3;animation:ui-rise .55s ease .8s both}
 .build [data-step]{opacity:0;transform:translateY(14px);
@@ -45,51 +37,69 @@ html.show-all .takeaway:before{transform:scaleY(1)}
 html.show-all .build [data-step]{opacity:1!important;transform:none!important;transition:none!important}
 html.show-all .step-hidden{visibility:visible!important;opacity:1!important}
 @keyframes ui-rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-@keyframes ui-pop{from{opacity:0;transform:scale(.55)}to{opacity:1;transform:scale(1)}}
-@keyframes ui-draw{to{stroke-dashoffset:0}}
 @media(prefers-reduced-motion:reduce){
-  .kicker,h1,.lead,.source,[class*=row],[class*=card],[class*=cell],[class*=metric]{animation:none!important}
+  .kicker,h1,.lead,.source,.acronym-card,.hero-export,.side-stat{animation:none!important}
   .build [data-step]{transition:none!important}
-}
-/* ---- SLIDE-SPECIFIC CSS GOES HERE ---- */
-.split{display:grid;grid-template-columns:minmax(0,1fr) 500px;column-gap:48px;
-  align-items:center;flex:1;min-height:0}
-.stat-eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);
-  font-weight:720;margin:0 0 6px}
-.big{font-size:104px;line-height:.88;font-weight:800;letter-spacing:-.055em;color:var(--accent);
-  font-variant-numeric:tabular-nums}
-.big-label{font-size:15px;letter-spacing:.13em;text-transform:uppercase;font-weight:750;
-  color:var(--fg);margin:12px 0 20px}
-.stat-note{font-size:20px;line-height:1.4;color:var(--muted);margin:0 0 12px;max-width:620px}
-.stat-note b{color:var(--fg);font-weight:650}
-.venn{position:relative;width:430px;height:390px;justify-self:center}
-.venn > svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.c{fill-opacity:.12;stroke-width:1.7}
-.c1{fill:#a77928;stroke:#a77928;stroke-opacity:.6}
-.c2{fill:#b8563c;stroke:#b8563c;stroke-opacity:.6}
-.c3{fill:#16786e;stroke:#16786e;stroke-opacity:.6}
-.vlabel{position:absolute;display:flex;flex-direction:column;align-items:center;gap:7px;
-  text-align:center;width:180px;font-size:18px;line-height:1.25;font-weight:720;
-  letter-spacing:-.01em;color:var(--fg)}
-.vlabel .icon{width:22px;height:22px}
-.vlabel.top{left:125px;top:24px}
-.vlabel.top .icon{color:#a77928}
-.vlabel.bl{left:2px;top:250px}
-.vlabel.bl .icon{color:var(--accent2)}
-.vlabel.br{left:248px;top:250px}
-.vlabel.br .icon{color:var(--accent)}
-.vcore{position:absolute;left:177px;top:178px;width:76px;height:76px;border-radius:50%;
-  background:#fff;border:2px solid var(--accent);display:flex;align-items:center;
-  justify-content:center;font-size:15px;font-weight:800;letter-spacing:.12em;
-  color:var(--accent);box-shadow:0 0 0 7px rgba(22,120,110,.09),0 6px 18px rgba(17,21,27,.06)}
-@media(prefers-reduced-motion:reduce){
-  .venn,.vlabel,.vcore{animation:none!important;transition:none!important}
+  .ring-fill{transition:none!important}
 }
 
-/* ---- editorial scale (deck-wide) ---- */
-h1{font-size:51px}
-.lead{font-size:26px;max-width:1040px}
-.takeaway{font-size:24px}
+/* ---- slide-specific: giant acronym + export share ---- */
+.acronym-card{
+  background:linear-gradient(135deg,#f3f9f7 0%,#ffffff 100%);
+  border:1px solid #cce3dd;border-left:6px solid var(--accent);
+  border-radius:0 18px 18px 0;padding:22px 32px;
+  display:flex;align-items:center;justify-content:space-between;gap:28px;
+  animation:ui-rise .75s cubic-bezier(.22,.61,.36,1) .24s both;
+}
+.acronym-words{display:flex;flex-wrap:wrap;align-items:baseline;gap:14px 26px}
+.acro-word{display:inline-flex;align-items:baseline;font-size:38px;font-weight:720;
+  letter-spacing:-.025em;line-height:1.1;color:var(--fg)}
+.acro-word .init{display:inline-flex;align-items:center;justify-content:center;
+  width:52px;height:52px;border-radius:12px;background:var(--accent);color:#ffffff;
+  font-size:36px;font-weight:820;margin-right:4px;transform:translateY(-2px);
+  box-shadow:0 6px 16px rgba(22,120,110,.18)}
+.acro-word .prep{font-size:24px;font-weight:500;color:var(--muted);margin-left:10px}
+.founded-tag{flex:none;text-align:right;border-left:1px solid #d5e5e0;padding-left:24px}
+.founded-tag .yr{font-size:36px;font-weight:800;letter-spacing:-.04em;color:var(--accent);line-height:1}
+.founded-tag .lbl{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+  font-weight:750;margin-top:5px}
+
+.impact-grid{flex:1;min-height:0;display:grid;grid-template-columns:1.25fr .75fr;gap:28px;align-items:stretch}
+
+.hero-export{
+  background:var(--card);border:1px solid var(--cardline);border-top:4px solid var(--accent);
+  border-radius:18px;padding:24px 32px;display:grid;grid-template-columns:220px 1fr;
+  gap:28px;align-items:center;
+}
+.gauge-wrap{position:relative;width:210px;height:210px;display:flex;align-items:center;justify-content:center}
+.gauge-svg{width:210px;height:210px;transform:rotate(-90deg)}
+.ring-bg{fill:none;stroke:#dce6e3;stroke-width:18}
+.ring-fill{fill:none;stroke:var(--accent);stroke-width:18;stroke-linecap:round;
+  stroke-dasharray:528;stroke-dashoffset:528;
+  transition:stroke-dashoffset 1.15s cubic-bezier(.22,.61,.36,1) .15s}
+.hero-export.step-visible .ring-fill,
+html.show-all .ring-fill{stroke-dashoffset:264}
+.gauge-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.gauge-num{font-size:56px;font-weight:850;letter-spacing:-.05em;line-height:1;color:var(--accent);
+  font-variant-numeric:tabular-nums}
+.gauge-sub{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:780;
+  color:var(--muted);margin-top:4px}
+
+.export-copy .eyebrow{font-size:12.5px;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--accent);font-weight:780;margin:0 0 8px}
+.export-copy h2{font-size:34px;line-height:1.12;letter-spacing:-.025em;font-weight:780;margin:0 0 12px}
+.export-copy p{font-size:19px;line-height:1.4;color:var(--muted);margin:0}
+.export-copy p b{color:var(--fg);font-weight:680}
+
+.side-stats{display:flex;flex-direction:column;gap:18px}
+.side-stat{flex:1;background:#ffffff;border:1px solid var(--cardline);border-top:3px solid var(--gold);
+  border-radius:16px;padding:18px 24px;display:flex;align-items:center;gap:20px}
+.side-stat.s-res{border-top-color:var(--accent2)}
+.side-num{font-size:58px;font-weight:840;letter-spacing:-.05em;line-height:1;
+  font-variant-numeric:tabular-nums;color:var(--gold);min-width:118px}
+.side-stat.s-res .side-num{color:var(--accent2)}
+.side-meta strong{display:block;font-size:20px;line-height:1.2;font-weight:740;color:var(--fg)}
+.side-meta span{display:block;font-size:15.5px;line-height:1.35;color:var(--muted);margin-top:4px}
 </style>
 <script>
   if (window.__SLIDEUI && window.__SLIDEUI.showAll) document.documentElement.classList.add("show-all");
@@ -97,51 +107,96 @@ h1{font-size:51px}
 </head>
 <body>
 <!-- SPEAKER NOTES:
-OPEC is a group of 13 member states with an important role in the global oil industry. What makes it a useful case is its position rather than its size: energy production, economic development and environmental sustainability all meet here. Oil and gas resources have driven substantial economic growth, but they have also contributed significantly to carbon emissions, so what happens in these economies matters well beyond their borders. The paper argues this qualitatively at this point and gives no member-level breakdown.
+OPEC stands for the Organization of the Petroleum Exporting Countries, founded in 1960 to coordinate petroleum policies among major producers. In the period studied by the paper, OPEC comprises 13 member states, and together they account for roughly half (~50%) of all crude oil exported worldwide—and nearly 80% of global proven crude reserves. That sheer export share explains why economic and energy choices inside OPEC ripple directly into global energy markets and emissions.
 -->
 <div class="slide-layout"><section class="slide build" data-steps="1">
-  <p class="kicker">02 / Why OPEC member states?</p>
-  <h1>Thirteen states, one shared tension.</h1>
-  <p class="lead">Three spheres meet here: energy, development and environment.</p>
+  <p class="kicker">02 / Why OPEC member states? - Alberto</p>
+  <h1>What is OPEC?</h1>
+  <p class="lead">An intergovernmental coalition coordinating oil supply across major petroleum-exporting nations.</p>
 
   <div class="body">
-    <div class="split">
-      <div class="stat-col">
-        <p class="stat-eyebrow">The group</p>
-        <div class="big">13</div>
-        <div class="big-label">Member states</div>
-        <p class="stat-note">Known for their <b>significant role in the global oil industry</b>.</p>
-        <p class="stat-note">Oil and gas resources have driven substantial economic growth — and contributed significantly to carbon emissions.</p>
+    <div class="acronym-card">
+      <div class="acronym-words">
+        <span class="acro-word"><span class="init">O</span>rganization<span class="prep">of the</span></span>
+        <span class="acro-word"><span class="init">P</span>etroleum</span>
+        <span class="acro-word"><span class="init">E</span>xporting</span>
+        <span class="acro-word"><span class="init">C</span>ountries</span>
+      </div>
+      <div class="founded-tag">
+        <div class="yr">1960</div>
+        <div class="lbl">Founded</div>
+      </div>
+    </div>
+
+    <div class="impact-grid">
+      <div class="hero-export" data-step="1">
+        <div class="gauge-wrap" role="img" aria-label="Gauge showing approximately 50 percent of world crude oil exports">
+          <svg class="gauge-svg" viewBox="0 0 210 210" aria-hidden="true">
+            <circle class="ring-bg" cx="105" cy="105" r="84"/>
+            <circle class="ring-fill" cx="105" cy="105" r="84"/>
+          </svg>
+          <div class="gauge-center">
+            <div class="gauge-num">~<span data-count="50">50</span>%</div>
+            <div class="gauge-sub">Global share</div>
+          </div>
+        </div>
+        <div class="export-copy">
+          <p class="eyebrow">Global oil trade weight</p>
+          <h2>Half of the world&rsquo;s exported crude oil.</h2>
+          <p>OPEC members ship roughly <b>~19&ndash;20 million barrels/day</b> internationally &mdash; around <b>50% of all traded crude</b>.</p>
+        </div>
       </div>
 
-      <div class="venn" data-step="1" role="img" aria-label="Three overlapping circles for energy production, economic development and environmental sustainability, meeting at OPEC">
-        <svg viewBox="0 0 430 390" aria-hidden="true">
-          <circle class="c c1" cx="215" cy="132" r="130"/>
-          <circle class="c c2" cx="142.3" cy="258" r="130"/>
-          <circle class="c c3" cx="287.7" cy="258" r="130"/>
-        </svg>
-
-        <div class="vlabel top">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.7c3.6 4.6 6.3 7.7 6.3 10.8a6.3 6.3 0 0 1-12.6 0C5.7 10.4 8.4 7.3 12 2.7Z"/></svg>
-          <span>Energy<br>production</span>
+      <div class="side-stats" data-step="1">
+        <div class="side-stat">
+          <div class="side-num"><span data-count="13">13</span></div>
+          <div class="side-meta">
+            <strong>Member states</strong>
+            <span>Paper&rsquo;s OPEC framing across Middle East, Africa &amp; South America.</span>
+          </div>
         </div>
-
-        <div class="vlabel bl">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>
-          <span>Economic<br>development</span>
+        <div class="side-stat s-res">
+          <div class="side-num">~<span data-count="79">79</span>%</div>
+          <div class="side-meta">
+            <strong>Proven crude reserves</strong>
+            <span>Concentrated long-term fossil-fuel capacity worldwide.</span>
+          </div>
         </div>
-
-        <div class="vlabel br">
-          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4C10 4 4 9 4 18c0 1 0 2 .5 2.5C13 21 20 14 20 4Z"/><path d="M4.6 20.6C8.4 15 12.4 11 17.4 8"/></svg>
-          <span>Environmental<br>sustainability</span>
-        </div>
-
-        <div class="vcore">OPEC</div>
       </div>
     </div>
   </div>
 
-  <p class="source">Paper §1.2 — Why OPEC member states; §1.3 — Background of the study.</p>
+  <p class="source">Paper &sect;1.2; global export (~50%) and proven reserves (~79%) shares from U.S. EIA &amp; OPEC Annual Statistical Bulletin (2022&ndash;2023).</p>
 </section></div>
+<script>
+(function(){
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var started = false;
+  function runCounters(){
+    if (started) return;
+    var hero = document.querySelector(".hero-export");
+    if (!hero || (!hero.classList.contains("step-visible") && !document.documentElement.classList.contains("show-all"))) return;
+    started = true;
+    document.querySelectorAll("[data-count]").forEach(function(el){
+      var raw = el.getAttribute("data-count"), target = parseFloat(raw);
+      if (reduce || document.documentElement.classList.contains("show-all")) { el.textContent = target; return; }
+      var start = null, dur = 900;
+      function tick(now){
+        if (!start) start = now;
+        var p = Math.min(1, (now - start) / dur), e = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(target * e);
+        if (p < 1) requestAnimationFrame(tick); else el.textContent = target;
+      }
+      requestAnimationFrame(tick);
+    });
+  }
+  var hero = document.querySelector(".hero-export");
+  if (hero) {
+    new MutationObserver(runCounters).observe(hero, { attributes: true, attributeFilter: ["class"] });
+    new MutationObserver(runCounters).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    runCounters();
+  }
+})();
+</script>
 </body>
 </html>
