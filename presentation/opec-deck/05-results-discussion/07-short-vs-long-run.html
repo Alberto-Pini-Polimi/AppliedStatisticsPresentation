@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Your window decides what you see</title>
+<title>Short run vs long run, labeled</title>
 <link rel="stylesheet" href="slideui.css">
 <script src="slideui.js" defer></script>
 <style>:root{
@@ -66,58 +66,85 @@ html.show-all .scene .draw{stroke-dashoffset:0!important;animation:none!importan
 </head>
 <body>
 <!-- SPEAKER NOTES:
-The same relationship at two windows. Inside one year, the differenced terms are the noise in the magnifier: none of the drivers separates from zero at the 10 percent level - say that precisely. Pull back to the levels and three slopes stand: growth hardest up, energy gently up, trade down; FDI stays flat and unresolved. The error-correction term is the bridge between the two views - about 3 percent of a gap per year, decades rather than years. Two questions, two answers; never merge them.
+Two windows on the same model. Left, the short run from Table 6: every differenced driver is insignificant at the 10 percent level - the only movers are the lagged change in emissions itself, minus 0.095, and the correction term. Right, the long run from Table 7 with the curves labeled: growth plus 7.467 up, energy plus 0.1105 gently up, trade minus 0.3667 down, FDI flat and unresolved. The bridge is the error-correction term, minus 0.0307: about 3 percent of any gap closes per year, which is why the long run means decades, not years. Two questions, two answers - never merge them.
 -->
 <div class="slide-layout"><section class="slide build" data-steps="3">
   <p class="kicker">05 / Results and discussion - Ali</p>
-  <h1>Your window decides what you see.</h1>
-  <p class="lead">Magnify a single year and you get noise. Pull back to the levels and the structure appears.</p>
+  <h1>Short run: no driver moves. Long run: three do.</h1>
+  <p class="lead">No driver moves in the short run; three act in the long run &mdash; equilibrium returns slowly.</p>
 
   <div class="body">
     <div class="stage">
-      <svg class="scene" viewBox="0 0 1160 420" role="img"
-           aria-label="A one-year window over a chart of long-run relationships: inside the window the curves are noise; at the levels growth raises emissions hardest, energy gently, trade lowers them, FDI shows no clear effect; a slow correction bridges the two views.">
+      <svg class="scene" viewBox="0 0 1160 430" role="img"
+           aria-label="Two panels. Left, the short run inside one year: only noise, with chips reading the lagged emissions change -0.095 significant and all differenced drivers not significant at 10 percent. Right, the long run with labeled curves: GDP per capita +7.467, Energy use +0.1105, Trade -0.3667, FDI flat and not significant. An arrow bridges the panels with the error-correction term -0.0307, about 3 percent of any gap closing per year.">
         <g data-step="1" font-family="Inter, Helvetica, Arial, sans-serif">
-          <g class="fade"><rect x="330" y="60" width="260" height="112" rx="12" fill="#fbfcfd" stroke="#c9d2dc" stroke-width="2"/>
-            <text x="460" y="46" text-anchor="middle" font-size="12.5" font-weight="750" fill="#5b6472">inside one year</text>
-            <path d="M348 88 l12 -6 12 9 12 -8 12 7 12 -9 12 8 12 -6 12 9 12 -8 12 7 12 -5 12 6 12 -7" fill="none" stroke="#b6c1cc" stroke-width="2" stroke-linecap="round"/>
-            <path d="M348 112 l12 7 12 -8 12 6 12 -7 12 8 12 -6 12 7 12 -9 12 8 12 -6 12 7 12 -8 12 6" fill="none" stroke="#b6c1cc" stroke-width="2" stroke-linecap="round"/>
-            <path d="M348 136 l12 -7 12 8 12 -6 12 7 12 -8 12 6 12 -7 12 9 12 -8 12 6 12 -7 12 8 12 -6" fill="none" stroke="#b6c1cc" stroke-width="2" stroke-linecap="round"/>
-            <text x="460" y="190" text-anchor="middle" font-size="12.5" font-style="italic" fill="#8b96a3">only noise &mdash; nothing separates from zero</text></g>
+          <g class="fade">
+            <rect x="20" y="18" width="525" height="300" rx="14" fill="#f5f8fb" stroke="#dce2ea" stroke-width="1.5"/>
+            <text x="44" y="52" font-size="13.5" font-weight="800" letter-spacing="1.2" fill="#5b6472">SHORT RUN &mdash; INSIDE ONE YEAR (TABLE 6)</text>
+            <rect x="44" y="76" width="256" height="140" rx="10" fill="#fbfcfd" stroke="#c9d2dc" stroke-width="1.5"/>
+            <path d="M58 111 l12 -6 12 9 12 -8 12 7 12 -9 12 8 12 -6 12 9 12 -8 12 7 12 -5 12 6 12 -7 12 8 12 -6 12 9 12 -8 12 7" fill="none" stroke="#b6c1cc" stroke-width="2" stroke-linecap="round"/>
+            <path d="M58 146 l12 6 12 -9 12 8 12 -7 12 9 12 -8 12 6 12 -9 12 8 12 -7 12 5 12 -6 12 7 12 -8 12 6 12 -9 12 8 12 -7" fill="none" stroke="#b6c1cc" stroke-width="2" stroke-linecap="round"/>
+            <path d="M58 181 l12 -6 12 9 12 -8 12 7 12 -9 12 8 12 -6 12 9 12 -8 12 7 12 -5 12 6 12 -7 12 8 12 -6 12 9 12 -8 12 7" fill="none" stroke="#b6c1cc" stroke-width="2" stroke-linecap="round"/>
+            <text x="172" y="238" text-anchor="middle" font-size="12.5" font-style="italic" fill="#8b96a3">only noise &mdash; no driver separates from zero</text>
+          </g>
+          <g class="fade" style="--fd:.15s">
+            <rect x="326" y="82" width="196" height="88" rx="10" fill="#ffffff" stroke="#16786e" stroke-width="1.8"/>
+            <text x="340" y="106" font-size="13" font-weight="800" fill="#11151b">&Delta; GHG (&minus;1)</text>
+            <text x="340" y="130" font-size="18" font-weight="800" fill="#16786e">&minus;0.095 **</text>
+            <text x="340" y="150" font-size="12.5" fill="#8b96a3">last year's move</text>
+            <text x="340" y="164" font-size="12.5" fill="#8b96a3">partly reverses</text>
+          </g>
+          <g class="fade" style="--fd:.3s">
+            <rect x="326" y="190" width="196" height="88" rx="10" fill="#ffffff" stroke="#aab4bf" stroke-width="1.8"/>
+            <text x="340" y="214" font-size="13" font-weight="800" fill="#11151b">all differenced drivers</text>
+            <text x="340" y="238" font-size="15.5" font-weight="800" fill="#5b6472">not significant at 10%</text>
+            <text x="340" y="258" font-size="12.5" fill="#8b96a3">no effect inside</text>
+            <text x="340" y="272" font-size="12.5" fill="#8b96a3">the year</text>
+          </g>
         </g>
 
         <g data-step="2" font-family="Inter, Helvetica, Arial, sans-serif">
-          <g class="fade"><line x1="170" y1="340" x2="1040" y2="340" stroke="#c9d2dc" stroke-width="2"/>
-            <polygon points="1050,340 1036,334 1036,346" fill="#c9d2dc"/>
-            <line x1="170" y1="340" x2="170" y2="78" stroke="#c9d2dc" stroke-width="2"/>
-            <polygon points="170,68 164,82 176,82" fill="#c9d2dc"/>
-            <text x="150" y="110" text-anchor="middle" font-size="12" fill="#8b96a3" transform="rotate(-90 150 110)">emissions</text>
-            <text x="180" y="366" font-size="12" fill="#8b96a3">the drivers, at their levels</text>
-            <text x="760" y="54" text-anchor="middle" font-size="12.5" font-weight="750" fill="#5b6472">pull back: the structure appears</text></g>
-          <path class="draw" pathLength="1" style="--d:0s" d="M170 340 C420 330, 700 300, 1000 110" fill="none" stroke="#16786e" stroke-width="5" stroke-linecap="round"/>
-          <path class="draw" pathLength="1" style="--d:.2s" d="M170 340 C470 338, 760 326, 1000 262" fill="none" stroke="#16786e" stroke-width="3.5" stroke-linecap="round"/>
-          <path class="draw" pathLength="1" style="--d:.4s" d="M170 340 C470 344, 750 366, 1000 396" fill="none" stroke="#b8563c" stroke-width="4" stroke-linecap="round"/>
-          <g class="fade" style="--fd:.2s"><path d="M170 340 q52 -9 104 0 t104 0 t104 0 t104 0 t104 0 t104 0 t104 0" fill="none" stroke="#aab4bf" stroke-width="2.6" stroke-dasharray="7 8" stroke-linecap="round"/></g>
-          <g class="fade" style="--fd:1.1s">
-            <text x="1008" y="106" font-size="13" font-weight="700" fill="#16786e">raises &mdash; hardest</text>
-            <text x="1008" y="258" font-size="13" font-weight="700" fill="#16786e">raises &mdash; gently</text>
-            <text x="1008" y="344" font-size="12.5" font-weight="650" fill="#8b96a3">no clear effect</text>
-            <text x="1008" y="400" font-size="13" font-weight="700" fill="#b8563c">lowers</text>
-            <line x1="560" y1="172" x2="598" y2="304" stroke="#8b96a3" stroke-width="1.6" stroke-dasharray="4 5"/>
-            <circle cx="600" cy="306" r="6" fill="#fff" stroke="#8b96a3" stroke-width="2"/>
+          <g class="fade">
+            <rect x="600" y="18" width="540" height="300" rx="14" fill="#ffffff" stroke="#dce2ea" stroke-width="1.5"/>
+            <text x="624" y="52" font-size="13.5" font-weight="800" letter-spacing="1.2" fill="#5b6472">LONG RUN &mdash; THE LEVELS, OVER DECADES (TABLE 7)</text>
+            <line x1="640" y1="288" x2="1100" y2="288" stroke="#c9d2dc" stroke-width="2"/>
+            <polygon points="1112,288 1098,282 1098,294" fill="#c9d2dc"/>
+            <line x1="648" y1="288" x2="648" y2="84" stroke="#c9d2dc" stroke-width="2"/>
+            <polygon points="648,74 642,88 654,88" fill="#c9d2dc"/>
+            <text x="628" y="190" text-anchor="middle" font-size="12.5" fill="#8b96a3" transform="rotate(-90 628 190)">emissions</text>
+            <text x="870" y="312" text-anchor="middle" font-size="12.5" fill="#8b96a3">the drivers, at their levels</text>
+          </g>
+          <path class="draw" pathLength="1" style="--d:0s" d="M652 288 C 810 282, 940 218, 1040 92" fill="none" stroke="#16786e" stroke-width="6" stroke-linecap="round"/>
+          <path class="draw" pathLength="1" style="--d:.25s" d="M652 288 C 830 284, 960 260, 1040 232" fill="none" stroke="#16786e" stroke-width="3" stroke-linecap="round"/>
+          <path class="draw" pathLength="1" style="--d:.5s" d="M652 288 C 830 292, 960 298, 1040 300" fill="none" stroke="#b8563c" stroke-width="4.5" stroke-linecap="round"/>
+          <g class="fade" style="--fd:.75s"><path d="M652 280 C 830 272, 960 268, 1040 266" fill="none" stroke="#aab4bf" stroke-width="2.6" stroke-dasharray="7 8" stroke-linecap="round"/></g>
+          <g class="fade" style="--fd:.6s">
+            <text x="1042" y="88" font-size="13" font-weight="800" fill="#11151b">GDP per capita</text>
+            <text x="1042" y="106" font-size="13.5" font-weight="800" fill="#16786e">+7.467 ***</text>
+            <text x="1042" y="228" font-size="13" font-weight="800" fill="#11151b">Energy use</text>
+            <text x="1042" y="246" font-size="13.5" font-weight="800" fill="#16786e">+0.1105 **</text>
+            <text x="1042" y="262" font-size="13" font-weight="800" fill="#11151b">FDI</text>
+            <text x="1042" y="280" font-size="13.5" font-weight="800" fill="#8b96a3">&minus;0.4191 n.s.</text>
+            <text x="1042" y="296" font-size="13" font-weight="800" fill="#11151b">Trade</text>
+            <text x="1042" y="314" font-size="13.5" font-weight="800" fill="#b8563c">&minus;0.3667 ***</text>
           </g>
         </g>
 
         <g data-step="3" font-family="Inter, Helvetica, Arial, sans-serif">
-          <g class="fade"><path d="M448 180 C500 240, 560 292, 622 322" fill="none" stroke="#16786e" stroke-width="3" stroke-linecap="round"/>
-            <polygon points="634,328 614,318 618,338" fill="#16786e"/>
-            <text x="345" y="252" text-anchor="middle" font-size="13" font-weight="700" fill="#16786e">the slow correction &mdash; decades, not years</text></g>
+          <g class="fade">
+            <text x="580" y="352" text-anchor="middle" font-size="14" font-weight="700" fill="#5b6472">the error-correction term <tspan fill="#16786e" font-weight="800">&minus;0.0307</tspan>: about <tspan fill="#16786e" font-weight="800">3%</tspan> of any gap closes each year &mdash; decades, not years</text>
+            <line x1="280" y1="368" x2="852" y2="368" stroke="#16786e" stroke-width="3"/>
+            <polygon points="868,368 850,361 850,375" fill="#16786e"/>
+            <circle cx="280" cy="368" r="4.5" fill="#16786e"/>
+            <text x="280" y="392" font-size="12.5" fill="#8b96a3">one year</text>
+            <text x="868" y="392" text-anchor="end" font-size="12.5" fill="#8b96a3">the long-run equilibrium</text>
+          </g>
         </g>
       </svg>
     </div>
   </div>
 
-  <p class="source">Paper Tables 6&ndash;7 (&sect;4.5.1&ndash;4.5.2). Direction and significance only &mdash; estimates in the paper.</p>
+  <p class="source">Paper Tables 6&ndash;7 (&sect;4.5.1&ndash;&sect;4.5.2). Stars: *** 1%, ** 5%; ECT &minus;0.0307, &asymp;3% of the gap closes per year.</p>
 </section></div>
 </body>
 </html>

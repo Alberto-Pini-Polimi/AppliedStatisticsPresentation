@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>What pours in, what drains out</title>
+<title>The long run, in numbers</title>
 <link rel="stylesheet" href="slideui.css">
 <script src="slideui.js" defer></script>
 <style>:root{
@@ -50,18 +50,9 @@ html.show-all .step-hidden{visibility:visible!important;opacity:1!important}
 .scene .fade{opacity:0}
 .scene g[data-step].step-visible .fade{animation:fdin .45s ease both;
   animation-delay:calc(var(--d,0s) + var(--fd,0s))}
-.scene .flow{stroke-dasharray:11 13;animation:march 1.25s linear infinite}
-.water{transform-box:fill-box;transform-origin:50% 100%}
-.build .water[data-step]{transform:translateY(14px) scaleY(.12);
-  transition:transform 2s cubic-bezier(.22,.61,.36,1) .2s}
-.build .water[data-step].step-visible{transform:none}
-html.show-all .water{transform:none!important;transition:none!important}
 html.show-all .scene .fade{opacity:1!important;animation:none!important}
-html.show-all .scene .flow{animation:none!important}
 @media(prefers-reduced-motion:reduce){
-  .water{transform:none!important;transition:none!important}
   .scene .fade{opacity:1!important;animation:none!important}
-  .scene .flow{animation:none!important}
 }
 </style>
 <script>
@@ -70,64 +61,71 @@ html.show-all .scene .flow{animation:none!important}
 </head>
 <body>
 <!-- SPEAKER NOTES:
-Table 7, spoken: growth plus 7.467, significant at 1 percent - about plus 7.47 percent emissions for a one percent rise in GDP per capita, the thick stream. Energy plus 0.1105 at 5 percent, about plus 0.11 - the thin one. Trade minus 0.3667 at 1 percent, about minus 0.37 - the drain. FDI is minus 0.4191 with standard error 0.3249 and t of minus 1.29: not statistically significant. The pipe is connected, but no flow can be measured - say it that way, and never present FDI as a finding.
+Table 7 with the numbers on screen. Growth, plus 7.467, significant at 1 percent - about plus 7.47 percent in emissions for a one percent rise in GDP per capita, by far the largest estimate on the paper's percent-change reading. Energy, plus 0.1105 at 5 percent, about plus 0.11. Trade, minus 0.3667 at 1 percent, about minus 0.37 - the one brake. FDI, minus 0.4191, standard error 0.3249, t of minus 1.29: negative but not significant - say it that way, and never present FDI as a finding. The bar lengths follow that same percent-change reading, so the honest visual message is: growth dwarfs the other two significant effects.
 -->
-<div class="slide-layout"><section class="slide build" data-steps="4">
+<div class="slide-layout"><section class="slide build" data-steps="5">
   <p class="kicker">05 / Results and discussion - Ali</p>
-  <h1>What pours in, what drains out.</h1>
-  <p class="lead">The long-run budget of emissions &mdash; two streams in, one drain out, one pipe with no measurable flow.</p>
+  <h1>Growth dominates the long run.</h1>
+  <p class="lead">Table 7's long-run estimates: the % change in emissions for a 1% rise in each driver.</p>
 
   <div class="body">
     <div class="stage">
-      <svg class="scene" viewBox="0 0 1160 420" role="img"
-           aria-label="A tank of emissions fed by a thick growth stream and a thin energy stream, drained by trade, with an FDI pipe whose flow meter reads zero; the level rises.">
+      <svg class="scene" viewBox="0 0 1160 430" role="img"
+           aria-label="Bar chart of the Table 7 long-run coefficients: GDP per capita +7.467, Energy use +0.1105, Trade -0.3667, FDI -0.4191 not significant; the growth bar dwarfs the others.">
         <g data-step="1" font-family="Inter, Helvetica, Arial, sans-serif">
-          <g class="fade"><path d="M620 176 V372 Q620 380 628 380 H972 Q980 380 980 372 V176" fill="none" stroke="#b9c6d0" stroke-width="2.5" stroke-linecap="round"/>
-            <text x="800" y="100" text-anchor="middle" font-size="15" font-weight="800" fill="#11151b">GHG emissions</text>
-            <text x="800" y="120" text-anchor="middle" font-size="12" fill="#8b96a3">the long run</text></g>
+          <g class="fade">
+            <line x1="560" y1="64" x2="560" y2="388" stroke="#c9d2dc" stroke-width="2"/>
+            <line x1="688" y1="64" x2="688" y2="388" stroke="#e2e6ec" stroke-width="1.5" stroke-dasharray="3 6"/>
+            <line x1="816" y1="64" x2="816" y2="388" stroke="#e2e6ec" stroke-width="1.5" stroke-dasharray="3 6"/>
+            <line x1="944" y1="64" x2="944" y2="388" stroke="#e2e6ec" stroke-width="1.5" stroke-dasharray="3 6"/>
+            <text x="560" y="52" text-anchor="middle" font-size="12.5" fill="#8b96a3">0</text>
+            <text x="688" y="52" text-anchor="middle" font-size="12.5" fill="#8b96a3">+2</text>
+            <text x="816" y="52" text-anchor="middle" font-size="12.5" fill="#8b96a3">+4</text>
+            <text x="944" y="52" text-anchor="middle" font-size="12.5" fill="#8b96a3">+6</text>
+            <text x="580" y="414" text-anchor="middle" font-size="12.5" fill="#8b96a3">bars = % change in GHG emissions for a 1% rise in the driver &middot; *** 1% &middot; ** 5% &middot; n.s. = not significant</text>
+          </g>
         </g>
 
         <g data-step="2" font-family="Inter, Helvetica, Arial, sans-serif">
-          <g class="fade"><line x1="380" y1="84" x2="652" y2="84" stroke="#16786e" stroke-width="13" stroke-linecap="round"/>
-            <rect x="646" y="74" width="13" height="21" rx="3" fill="#0f5f57"/>
-            <text x="360" y="80" text-anchor="end" font-size="15" font-weight="800" fill="#11151b">growth</text>
-            <text x="360" y="98" text-anchor="end" font-size="12.5" font-weight="700" fill="#16786e">the hard push</text></g>
-          <g class="fade" style="--fd:.25s"><path class="flow" d="M665 96 V254" fill="none" stroke="#16786e" stroke-width="9" stroke-linecap="round"/></g>
-          <g class="water" data-step="2">
-            <rect x="624" y="262" width="352" height="116" fill="rgba(22,120,110,.16)"/>
-            <line x1="624" y1="262" x2="976" y2="262" stroke="#16786e" stroke-width="3" opacity=".85"/>
+          <g class="fade">
+            <rect x="560" y="85" width="478" height="30" rx="4" fill="#16786e"/>
+            <text x="1044" y="105" font-size="20" font-weight="800" fill="#16786e">+7.467 ***</text>
+            <text x="404" y="94" text-anchor="end" font-size="15.5" font-weight="800" fill="#11151b">GDP per capita</text>
+            <text x="404" y="114" text-anchor="end" font-size="12.5" fill="#8b96a3">lnGDPG &mdash; the dominant driver</text>
           </g>
-          <g class="fade" style="--fd:1.6s"><rect x="740" y="224" width="112" height="36" rx="9" fill="#16786e"/>
-            <polygon points="756,244 764,230 772,244" fill="#fff"/>
-            <text x="784" y="248" font-size="14" font-weight="700" fill="#fff">rising</text></g>
         </g>
 
         <g data-step="3" font-family="Inter, Helvetica, Arial, sans-serif">
-          <g class="fade"><line x1="380" y1="124" x2="712" y2="124" stroke="#16786e" stroke-width="9" stroke-linecap="round"/>
-            <rect x="706" y="116" width="10" height="17" rx="3" fill="#0f5f57"/>
-            <text x="360" y="120" text-anchor="end" font-size="15" font-weight="800" fill="#11151b">energy</text>
-            <text x="360" y="138" text-anchor="end" font-size="12.5" font-weight="700" fill="#16786e">a gentle push</text></g>
-          <g class="fade" style="--fd:.25s"><path class="flow" d="M725 136 V254" fill="none" stroke="#16786e" stroke-width="5" stroke-linecap="round"/></g>
-          <g class="fade" style="--d:.3s"><path class="flow" d="M930 300 C955 320, 965 335, 980 345 C1000 360, 1040 372, 1082 380" fill="none" stroke="#b8563c" stroke-width="7" stroke-linecap="round"/>
-            <polygon points="1096,384 1078,372 1080,392" fill="#b8563c"/>
-            <text x="992" y="296" font-size="15" font-weight="800" fill="#b8563c">trade</text>
-            <text x="992" y="314" font-size="12.5" font-weight="700" fill="#b8563c">pulls emissions down</text></g>
+          <g class="fade">
+            <rect x="560" y="173" width="8" height="30" rx="3" fill="#16786e"/>
+            <text x="578" y="193" font-size="20" font-weight="800" fill="#16786e">+0.1105 **</text>
+            <text x="404" y="182" text-anchor="end" font-size="15.5" font-weight="800" fill="#11151b">Energy use</text>
+            <text x="404" y="202" text-anchor="end" font-size="12.5" fill="#8b96a3">EC &mdash; a gentle push</text>
+          </g>
         </g>
 
         <g data-step="4" font-family="Inter, Helvetica, Arial, sans-serif">
-          <g class="fade"><line x1="380" y1="164" x2="758" y2="164" stroke="#aab4bf" stroke-width="6" stroke-dasharray="8 7" stroke-linecap="round"/>
-            <circle cx="786" cy="164" r="24" fill="#fff" stroke="#aab4bf" stroke-width="2.5"/>
-            <line x1="786" y1="144" x2="786" y2="150" stroke="#8b96a3" stroke-width="2.5"/>
-            <line x1="786" y1="164" x2="786" y2="147" stroke="#5b6472" stroke-width="2.5" stroke-linecap="round"/>
-            <circle cx="786" cy="164" r="3" fill="#5b6472"/>
-            <text x="360" y="160" text-anchor="end" font-size="15" font-weight="800" fill="#11151b">FDI</text>
-            <text x="360" y="178" text-anchor="end" font-size="12.5" font-weight="700" fill="#8b96a3">no measurable flow</text></g>
+          <g class="fade">
+            <rect x="536" y="261" width="24" height="30" rx="4" fill="#b8563c"/>
+            <text x="526" y="281" text-anchor="end" font-size="20" font-weight="800" fill="#b8563c">&minus;0.3667 ***</text>
+            <text x="404" y="270" text-anchor="end" font-size="15.5" font-weight="800" fill="#11151b">Trade</text>
+            <text x="404" y="290" text-anchor="end" font-size="12.5" fill="#8b96a3">TRADE &mdash; the one brake</text>
+          </g>
+        </g>
+
+        <g data-step="5" font-family="Inter, Helvetica, Arial, sans-serif">
+          <g class="fade">
+            <rect x="533" y="349" width="27" height="30" rx="4" fill="#eef1f4" stroke="#aab4bf" stroke-width="2" stroke-dasharray="6 5"/>
+            <text x="522" y="369" text-anchor="end" font-size="18" font-weight="800" fill="#8b96a3">&minus;0.4191 n.s.</text>
+            <text x="404" y="358" text-anchor="end" font-size="15.5" font-weight="800" fill="#11151b">FDI</text>
+            <text x="404" y="378" text-anchor="end" font-size="12.5" fill="#8b96a3">net inflows &mdash; no measurable effect</text>
+          </g>
         </g>
       </svg>
     </div>
   </div>
 
-  <p class="source">Paper Table 7 (&sect;4.5.2). Direction and relative strength only &mdash; estimates in the paper.</p>
+  <p class="source">Paper Table 7 (&sect;4.5.2). Stars: *** 1%, ** 5%. FDI n.s. (SE 0.3249, t = &minus;1.29); bars follow the paper's percent-change reading.</p>
 </section></div>
 </body>
 </html>
