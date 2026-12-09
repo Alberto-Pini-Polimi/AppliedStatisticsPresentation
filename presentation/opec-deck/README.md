@@ -103,7 +103,8 @@ the published PDF used to check every number on the slides.
   Present and in the exported file (big current number, small muted total), like the reference deck.
   The editor preview does not draw it. `.source` lines stop at `right:118px` to clear it.
 - Icons are inline 24×24 line SVGs (stroke 1.8); no external images, fonts or scripts on the
-  slides. The only local images are the team portraits and the CC BY 4.0 gas-flaring photograph.
+  slides. The team portraits and the CC BY 4.0 gas-flaring photograph are embedded as base64
+  data URIs, so each slide file is self-contained (the source JPEGs stay in the repo as assets).
 - **LaTeX formulas** (slide 15) are typed as math and typeset by MathJax (tex-svg) loaded from
   jsdelivr the first time a slide contains `\[`/`\(`: rendering needs a network connection,
   otherwise the raw TeX remains visible. Display math is hidden until typeset, so nothing
