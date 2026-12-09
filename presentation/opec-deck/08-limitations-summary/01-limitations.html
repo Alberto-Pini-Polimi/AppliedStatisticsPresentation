@@ -8,7 +8,9 @@
 <script src="slideui.js" defer></script>
 <style>:root{
   --bg:#ffffff; --fg:#11151b; --muted:#5b6472; --line:#e2e6ec;
-  --accent:#16786e; --accent2:#b8563c; --card:#f5f8fb; --cardline:#dce2ea;
+  --accent:#16786e; --accent2:#b8563c; --gold:#bd8b36; --blue:#557b91;
+  --card:#f5f8fb; --cardline:#dce2ea;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
   --font:"Inter","Helvetica Neue",Helvetica,Arial,sans-serif;
 }
 *{box-sizing:border-box}
@@ -20,17 +22,15 @@ html,body{margin:0;height:100%;overflow:hidden;background:#f1f5f9}
 .slide{width:100%;height:100%;padding:34px 52px 54px;display:flex;flex-direction:column}
 .kicker{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
   font-weight:650;margin:0 0 10px;animation:ui-rise .55s cubic-bezier(.22,.61,.36,1) .04s both}
-h1{font-size:49px;line-height:1.07;letter-spacing:-.02em;font-weight:760;margin:0 0 16px;
+h1{font-size:50px;line-height:1.07;letter-spacing:-.02em;font-weight:760;margin:0 0 16px;
   animation:ui-rise .7s cubic-bezier(.22,.61,.36,1) .1s both}
-.lead{font-size:24px;line-height:1.35;color:var(--muted);margin:0 0 24px;max-width:1020px;
+.lead{font-size:25px;line-height:1.35;color:var(--muted);margin:0 0 22px;max-width:1020px;
   animation:ui-rise .7s cubic-bezier(.22,.61,.36,1) .18s both}
 .body{flex:1;min-height:0;display:flex;flex-direction:column}
 .icon{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;
   stroke-linecap:round;stroke-linejoin:round}
-.icon.sm{width:18px;height:18px}
-.icon.lg{width:26px;height:26px}
 .takeaway{border-left:0;background:var(--card);border-radius:0 12px 12px 0;
-  padding:16px 24px 16px 29px;font-size:23px;line-height:1.35;margin:20px 0 0;
+  padding:16px 24px 16px 29px;font-size:24px;line-height:1.35;margin:20px 0 0;
   max-width:none;text-align:left;color:var(--fg);font-weight:400;position:relative}
 .takeaway:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;
   background:var(--accent);border-radius:6px 0 0 6px;transform:scaleY(0);transform-origin:top;
@@ -47,29 +47,27 @@ html.show-all .build [data-step]{opacity:1!important;transform:none!important;tr
 html.show-all .step-hidden{visibility:visible!important;opacity:1!important}
 @keyframes ui-rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @keyframes ui-pop{from{opacity:0;transform:scale(.55)}to{opacity:1;transform:scale(1)}}
+@keyframes ui-draw{to{stroke-dashoffset:0}}
 @media(prefers-reduced-motion:reduce){
-  .kicker,h1,.lead,.source,.rec,.card,.pcard,.lim,.item,.chip,.evi,.ctx,.caveat,.cav,.strip{
-    animation:none!important;transition:none!important}
+  .kicker,h1,.lead,.source,[class*=row],[class*=card],[class*=cell],[class*=metric]{animation:none!important}
   .build [data-step]{transition:none!important}
 }
-
-.lims{display:flex;flex-direction:column;justify-content:center}
-.lim{display:grid;grid-template-columns:38px 236px 1fr;gap:16px;align-items:center;
-  padding:9px 0;border-top:1px solid var(--line)}
-.lim:last-child{border-bottom:1px solid var(--line)}
-.ic{width:38px;height:38px;border-radius:10px;background:var(--card);border:1px solid var(--cardline);
-  display:flex;align-items:center;justify-content:center;color:var(--muted)}
-.ic .icon{width:19px;height:19px}
-.lim h2{font-size:21px;line-height:1.2;letter-spacing:-.015em;margin:0;font-weight:720}
-.lim p{font-size:18.5px;line-height:1.35;color:var(--muted);margin:0}
-.cav{margin-top:16px;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;
+/* ---- slide-specific ---- */
+.lims{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px;flex:1;align-content:center}
+.lim{display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-items:start;
+  border:1px solid var(--cardline);border-radius:16px;padding:16px 20px 17px;background:#fff}
+.lim .num{font-family:var(--serif);font-style:italic;font-size:34px;line-height:1;
+  color:#aeb9c4;grid-row:1 / span 2}
+.lim h2{font-size:21px;line-height:1.18;letter-spacing:-.015em;margin:0;font-weight:740}
+.lim p{font-size:16.5px;line-height:1.38;color:var(--muted);margin:5px 0 0}
+.cav{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;margin-top:14px;
   background:linear-gradient(180deg,#fbf6f4,#ffffff);border:1px solid #efdfd8;
-  border-radius:14px;padding:12px 20px}
-.cav .cic{width:40px;height:40px;border-radius:11px;background:#ffffff;border:1px solid #efdfd8;
+  border-radius:14px;padding:13px 20px}
+.cav .cic{width:42px;height:42px;border-radius:12px;background:#fff;border:1px solid #efdfd8;
   display:flex;align-items:center;justify-content:center;color:var(--accent2);flex:none}
-.cav-k{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent2);
-  font-weight:800;margin:0 0 3px}
-.cav p{font-size:18px;line-height:1.36;margin:0}
+.cav-k{font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--accent2);
+  font-weight:800;margin:0 0 4px}
+.cav p{font-size:17.5px;line-height:1.38;margin:0}
 .cav b{color:var(--accent2)}
 </style>
 <script>
@@ -78,9 +76,9 @@ html.show-all .step-hidden{visibility:visible!important;opacity:1!important}
 </head>
 <body>
 <!-- SPEAKER NOTES:
-Four limits, all from the authors' own §1.4: measurement error in GHG, energy use and FDI; uneven recording and reporting across members; omitted determinants that the specification cannot hold; and uncertainty that survives even the robust methods. Then the caveat that matters most for this audience: the data are observational, and the authors say endogeneity and reverse causality — especially between growth and emissions — cannot be completely ruled out. So the estimates are associations, not established causes.
+Four technical limits, then the one that matters for how the audience should hear every result: the authors themselves say causality cannot be completely ruled out. The takeaway is the framing sentence: the caveats bound the claim, they do not erase the finding.
 -->
-<div class="slide-layout"><section class="slide build" data-steps="4">
+<div class="slide-layout"><section class="slide build" data-steps="3">
   <p class="kicker">08 / Limitations and summary</p>
   <h1>What the design cannot settle.</h1>
   <p class="lead">The authors' own list, before the results are read as proof.</p>
@@ -88,25 +86,22 @@ Four limits, all from the authors' own §1.4: measurement error in GHG, energy u
   <div class="body">
     <div class="lims">
       <div class="lim" data-step="1">
-        <span class="ic"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.5"/></svg></span>
+        <div class="num">01</div>
         <h2>Measurement error</h2>
         <p>GHG, energy use and FDI may be measured with error across countries.</p>
       </div>
-
       <div class="lim" data-step="1">
-        <span class="ic"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/></svg></span>
+        <div class="num">02</div>
         <h2>Uneven reporting</h2>
-        <p>Recording and reporting differ across members, so data quality is uneven.</p>
+        <p>Recording and reporting differ between members, so data quality is uneven.</p>
       </div>
-
       <div class="lim" data-step="2">
-        <span class="ic"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/><path d="M8 11h6"/></svg></span>
+        <div class="num">03</div>
         <h2>Omitted variables</h2>
-        <p>Specification may miss determinants of emissions, which can bias the estimates.</p>
+        <p>The specification may miss determinants of emissions, which can bias the estimates.</p>
       </div>
-
       <div class="lim" data-step="2">
-        <span class="ic"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg></span>
+        <div class="num">04</div>
         <h2>Residual uncertainty</h2>
         <p>Robust methods reduce the noise, but some uncertainty always remains.</p>
       </div>
@@ -116,13 +111,12 @@ Four limits, all from the authors' own §1.4: measurement error in GHG, energy u
       <span class="cic"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13-5.7"/><path d="M20 12a8 8 0 0 1-13 5.7"/><path d="M17 3v4.2h-4.2M7 21v-4.2h4.2"/></svg></span>
       <div>
         <p class="cav-k">Causality caveat</p>
-        <p>The data are observational: the authors state that endogeneity and reverse causality cannot be completely ruled out, so the estimates read as <b>associations</b>, not established causes.</p>
+        <p>Observational data: the authors say endogeneity and reverse causality cannot be completely ruled out, so the estimates read as <b>associations</b>.</p>
       </div>
     </div>
   </div>
 
-  <div class="takeaway" data-step="4"><b>Bounded, not void</b> — the caveats limit what the numbers may be used to claim, not what they show.</div>
-  <p class="source">Paper §1.4 — Limitations.</p>
+  <p class="source">Paper &sect;1.4 &mdash; Limitations.</p>
 </section></div>
 </body>
 </html>

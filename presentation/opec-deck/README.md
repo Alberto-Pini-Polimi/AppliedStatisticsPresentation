@@ -118,9 +118,9 @@ the published PDF used to check every number on the slides.
 - `03-literature/assets/nkossa-flare.jpg` — gas flaring, N'Kossa platform, Congo; attribution and
   license text in `03-literature/assets/CREDITS.md`.
 
-## Verification done
+## Verification history and current visual refresh
 
-- Every slide was rendered headless at 1280 × 720 (Chromium): no content below the 666 px content
+- The earlier deck baseline was rendered headless at 1280 × 720 (Chromium): no content below the 666 px content
   line except the source credit, no horizontal overflow, no clipped text, no JS errors.
 - Every number on the new slides was checked against `../paper-text.txt` (Tables 2–7, §4.1–§4.5.2):
   means/SD/min/max, correlations, unit-root orders, bounds-test F and critical values, short-run
@@ -130,6 +130,7 @@ the published PDF used to check every number on the slides.
   differenced regressors are insignificant at 10% while D(GHG)(−1) and the ECT are significant;
   trade is a single `TRADE (% of GDP)` regressor; `lnGDPG` is logged GDP per capita; the EKC is
   explicitly the authors' interpretation, not an estimated inverted U.
+- **Current visual refresh:** all 35 HTML slides were reviewed and restyled toward the figure-led level of slides 3, 6 and 7, with takeaway sentence bars removed from every slide at the presenter's request (each slide closes with its source credit only) and data-steps recomputed. The results chapter now runs on distinct visual worlds: 01-descriptive-statistics (20) is an energy road dotted with readings, with the group average standing on it as a dashed ghost - the average member that does not exist, 03-unit-root (22) five stationarity journeys with a Δ detour, 05-short-run (24) a gear machine whose driver gears spin but never grip, 06-long-run (25) a filling-and-draining tank with a dead FDI meter, and 07-short-vs-long-run (26) a one-year magnifier over the long-run curves. HTML structure and build-step ranges passed checks; the refreshed slides have not yet been rendered after these edits. Review them in pmaker Present/Export before using the exported deck.
 
 ## Still to do before the talk
 

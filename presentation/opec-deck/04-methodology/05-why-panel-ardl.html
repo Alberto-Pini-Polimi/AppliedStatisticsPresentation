@@ -9,6 +9,7 @@
 <style>:root{
   --bg:#ffffff; --fg:#11151b; --muted:#5b6472; --line:#e2e6ec;
   --accent:#16786e; --accent2:#b8563c; --card:#f5f8fb; --cardline:#dce2ea;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
   --font:"Inter","Helvetica Neue",Helvetica,Arial,sans-serif;
 }
 *{box-sizing:border-box}
@@ -59,6 +60,11 @@ html.show-all .step-hidden{visibility:visible!important;opacity:1!important}
 .card .icon{width:24px;height:24px;margin-top:3px;color:var(--accent)}
 .card h2{font-size:26px;font-weight:730;letter-spacing:-.012em;margin:0;line-height:1.2}
 .card p{font-size:22px;line-height:1.45;color:var(--muted);margin:14px 0 0}
+
+/* ---- editorial scale (deck-wide) ---- */
+h1{font-size:51px}
+.lead{font-size:26px;max-width:1040px}
+.takeaway{font-size:24px}
 </style>
 <script>
   if (window.__SLIDEUI && window.__SLIDEUI.showAll) document.documentElement.classList.add("show-all");
@@ -101,7 +107,6 @@ The authors justify the choice with Pesaran et al. (2001): the series are a mix 
     </div>
   </div>
 
-  <div class="takeaway" data-step="3"><b>The pay-off is a split:</b> what happens now, separately from where the relationship settles.</div>
   <p class="source">Paper &sect;3.1 and &sect;4.5 &mdash; the ARDL bounds motivation.</p>
 </section></div>
 </body>

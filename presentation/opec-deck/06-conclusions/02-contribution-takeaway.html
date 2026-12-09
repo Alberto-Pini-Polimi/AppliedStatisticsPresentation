@@ -3,12 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>What this adds &mdash; and what it does not</title>
+<title>What this adds and what it does not</title>
 <link rel="stylesheet" href="slideui.css">
 <script src="slideui.js" defer></script>
 <style>:root{
   --bg:#ffffff; --fg:#11151b; --muted:#5b6472; --line:#e2e6ec;
-  --accent:#16786e; --accent2:#b8563c; --card:#f5f8fb; --cardline:#dce2ea;
+  --accent:#16786e; --accent2:#b8563c; --gold:#bd8b36; --blue:#557b91;
+  --card:#f5f8fb; --cardline:#dce2ea;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
   --font:"Inter","Helvetica Neue",Helvetica,Arial,sans-serif;
 }
 *{box-sizing:border-box}
@@ -20,15 +22,15 @@ html,body{margin:0;height:100%;overflow:hidden;background:#f1f5f9}
 .slide{width:100%;height:100%;padding:34px 52px 54px;display:flex;flex-direction:column}
 .kicker{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
   font-weight:650;margin:0 0 10px;animation:ui-rise .55s cubic-bezier(.22,.61,.36,1) .04s both}
-h1{font-size:49px;line-height:1.07;letter-spacing:-.02em;font-weight:760;margin:0 0 16px;
+h1{font-size:50px;line-height:1.07;letter-spacing:-.02em;font-weight:760;margin:0 0 16px;
   animation:ui-rise .7s cubic-bezier(.22,.61,.36,1) .1s both}
-.lead{font-size:24px;line-height:1.35;color:var(--muted);margin:0 0 24px;max-width:1020px;
+.lead{font-size:25px;line-height:1.35;color:var(--muted);margin:0 0 22px;max-width:1020px;
   animation:ui-rise .7s cubic-bezier(.22,.61,.36,1) .18s both}
 .body{flex:1;min-height:0;display:flex;flex-direction:column}
 .icon{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;
   stroke-linecap:round;stroke-linejoin:round}
 .takeaway{border-left:0;background:var(--card);border-radius:0 12px 12px 0;
-  padding:16px 24px 16px 29px;font-size:23px;line-height:1.35;margin:20px 0 0;
+  padding:16px 24px 16px 29px;font-size:24px;line-height:1.35;margin:20px 0 0;
   max-width:none;text-align:left;color:var(--fg);font-weight:400;position:relative}
 .takeaway:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;
   background:var(--accent);border-radius:6px 0 0 6px;transform:scaleY(0);transform-origin:top;
@@ -49,37 +51,28 @@ html.show-all .step-hidden{visibility:visible!important;opacity:1!important}
 @media(prefers-reduced-motion:reduce){
   .kicker,h1,.lead,.source,[class*=row],[class*=card],[class*=cell],[class*=metric]{animation:none!important}
   .build [data-step]{transition:none!important}
-  .head-icon path{animation:none!important;stroke-dashoffset:0!important}
 }
-/* ---- slide 2: what the paper adds and does not add ---- */
-.cards{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:32px}
+/* ---- slide-specific ---- */
+.cards{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:26px}
 .card{position:relative;display:flex;flex-direction:column;border-radius:18px;
-  padding:22px 28px 10px;border:1px solid var(--line);overflow:hidden}
-.card.add{background:linear-gradient(180deg,#f7faf9,#ffffff);border-color:#e1ebe6;
-  border-top:2px solid var(--accent)}
-.card.not{background:linear-gradient(180deg,#fbf8f6,#ffffff);border-color:#f0e4df;
-  border-top:2px solid var(--accent2)}
-.chead{display:flex;align-items:center;gap:12px;padding-bottom:13px;
-  border-bottom:1px solid var(--line)}
-.badge{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;
-  justify-content:center;flex:none}
-.add .badge{background:#e2efec;color:var(--accent)}
-.not .badge{background:#f7ebe5;color:var(--accent2)}
-.badge .icon{width:22px;height:22px}
-.chead h2{font-size:13px;letter-spacing:.15em;text-transform:uppercase;font-weight:760;margin:0}
+  padding:24px 28px 12px;border:1px solid var(--line);overflow:hidden}
+.card.add{background:linear-gradient(180deg,#f7faf9,#ffffff);border-top:3px solid var(--accent)}
+.card.not{background:linear-gradient(180deg,#fbf8f6,#ffffff);border-top:3px solid var(--accent2)}
+.mark{position:absolute;right:20px;top:16px;width:64px;height:64px;opacity:.12}
+.mark svg{width:64px;height:64px;fill:none;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.card.add .mark svg{stroke:var(--accent)}
+.card.not .mark svg{stroke:var(--accent2)}
+.chead{display:flex;align-items:baseline;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.chead h2{font-size:15px;letter-spacing:.17em;text-transform:uppercase;font-weight:800;margin:0}
 .add .chead h2{color:var(--accent)}
 .not .chead h2{color:var(--accent2)}
-.chead:after{content:"";flex:1;height:1px;background:var(--line)}
-.head-icon path{stroke-dasharray:1;stroke-dashoffset:1}
-.card.step-visible .head-icon path{animation:ui-draw .8s cubic-bezier(.22,.61,.36,1) .35s both}
-html.show-all .head-icon path{stroke-dashoffset:0!important;animation:none!important}
+.chead span{font-size:14px;color:var(--muted)}
 .items{flex:1;min-height:0;display:flex;flex-direction:column}
-.item{flex:1;display:flex;flex-direction:column;justify-content:center;padding:12px 0;
+.item{flex:1;display:flex;flex-direction:column;justify-content:center;padding:14px 0;
   border-top:1px solid var(--line);min-height:0}
 .item:first-child{border-top:0}
-.item h3{font-size:23px;line-height:1.15;letter-spacing:-.015em;margin:0;font-weight:730}
-.card.not .item h3{color:#404852}
-.item p{font-size:18px;line-height:1.38;color:var(--muted);margin:5px 0 0;max-width:452px}
+.item h3{font-size:24px;line-height:1.14;letter-spacing:-.018em;margin:0;font-weight:750}
+.item p{font-size:18px;line-height:1.4;color:var(--muted);margin:6px 0 0;max-width:440px}
 </style>
 <script>
   if (window.__SLIDEUI && window.__SLIDEUI.showAll) document.documentElement.classList.add("show-all");
@@ -87,9 +80,9 @@ html.show-all .head-icon path{stroke-dashoffset:0!important;animation:none!impor
 </head>
 <body>
 <!-- SPEAKER NOTES:
-Two receipts to hand over. What the paper adds: an OPEC-only panel instead of a pooled global sample, an ARDL split between the short run and the long run, and estimates a policy audience can actually use. What it does not do: it cannot prove causality, because this is an observational design and section 1.4 says causal readings need caution; it does not settle the FDI sign, which stays negative at minus 0.4191 but insignificant; and it does not claim to travel beyond OPEC. So the contribution is context-specific evidence, not a universal law.
+Two columns, one sentence each. On the left: what the paper genuinely adds — a panel restricted to OPEC, a model that separates horizons, evidence that maps to levers. On the right: the honest limits — no causal claim, an FDI coefficient that stays unresolved, and scope tied to OPEC.
 -->
-<div class="slide-layout"><section class="slide build" data-steps="3">
+<div class="slide-layout"><section class="slide build" data-steps="2">
   <p class="kicker">06 / Concluding remarks</p>
   <h1>What this adds &mdash; and what it does not.</h1>
   <p class="lead">One OPEC panel, two horizons &mdash; what the design buys, and where it stops.</p>
@@ -97,58 +90,27 @@ Two receipts to hand over. What the paper adds: an OPEC-only panel instead of a 
   <div class="body">
     <div class="cards">
       <section class="card add" data-step="1">
-        <div class="chead">
-          <span class="badge">
-            <svg class="icon head-icon" viewBox="0 0 24 24" aria-hidden="true">
-              <path pathLength="1" d="m4 12.3 5.2 5.2L20 5.5"/>
-            </svg>
-          </span>
-          <h2>Adds</h2>
-        </div>
+        <div class="mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12.3 5.2 5.2L20 5.5"/></svg></div>
+        <div class="chead"><h2>Adds</h2><span>what the design buys</span></div>
         <div class="items">
-          <div class="item">
-            <h3>An OPEC-only panel</h3>
-            <p>Member states only &mdash; not a pooled global sample.</p>
-          </div>
-          <div class="item">
-            <h3>Short run vs long run</h3>
-            <p>Immediate reactions, then the equilibrium relationship.</p>
-          </div>
-          <div class="item">
-            <h3>Policy-relevant evidence</h3>
-            <p>Signs and sizes that map onto real policy levers.</p>
-          </div>
+          <div class="item"><h3>An OPEC-only panel</h3><p>Member states only &mdash; not a pooled global sample.</p></div>
+          <div class="item"><h3>Short run vs long run</h3><p>Immediate reactions, then the equilibrium relationship.</p></div>
+          <div class="item"><h3>Policy-relevant evidence</h3><p>Signs that map onto real policy levers.</p></div>
         </div>
       </section>
 
       <section class="card not" data-step="2">
-        <div class="chead">
-          <span class="badge">
-            <svg class="icon head-icon" viewBox="0 0 24 24" aria-hidden="true">
-              <path pathLength="1" d="M6 6l12 12M18 6 6 18"/>
-            </svg>
-          </span>
-          <h2>Does not</h2>
-        </div>
+        <div class="mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></div>
+        <div class="chead"><h2>Does not</h2><span>where it stops</span></div>
         <div class="items">
-          <div class="item">
-            <h3>Prove causality</h3>
-            <p>Observational design &mdash; causal reading needs care.</p>
-          </div>
-          <div class="item">
-            <h3>Resolve the FDI effect</h3>
-            <p>Negative at &minus;0.4191, but not significant.</p>
-          </div>
-          <div class="item">
-            <h3>Generalize beyond OPEC</h3>
-            <p>OPEC-specific context.</p>
-          </div>
+          <div class="item"><h3>Prove causality</h3><p>Observational design &mdash; causal reading needs care.</p></div>
+          <div class="item"><h3>Settle the FDI effect</h3><p>Negative sign, but not distinguishable from zero.</p></div>
+          <div class="item"><h3>Travel beyond OPEC</h3><p>Context-specific evidence, not a law.</p></div>
         </div>
       </section>
     </div>
   </div>
 
-  <div class="takeaway" data-step="3"><b>Context-specific evidence, not a universal law</b> &mdash; OPEC is the scope, not the world.</div>
   <p class="source">Paper &sect;6.1 and &sect;1.4.</p>
 </section></div>
 </body>

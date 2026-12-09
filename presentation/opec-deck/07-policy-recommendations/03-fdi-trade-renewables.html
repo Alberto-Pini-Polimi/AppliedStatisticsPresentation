@@ -9,6 +9,7 @@
 <style>:root{
   --bg:#ffffff; --fg:#11151b; --muted:#5b6472; --line:#e2e6ec;
   --accent:#16786e; --accent2:#b8563c; --card:#f5f8fb; --cardline:#dce2ea;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
   --font:"Inter","Helvetica Neue",Helvetica,Arial,sans-serif;
 }
 *{box-sizing:border-box}
@@ -80,6 +81,11 @@ html.show-all .step-hidden{visibility:visible!important;opacity:1!important}
   padding:5px 11px;white-space:nowrap}
 .caveat p{font-size:18px;line-height:1.36;margin:0}
 .caveat b{color:var(--accent2)}
+
+/* ---- editorial scale (deck-wide) ---- */
+h1{font-size:51px}
+.lead{font-size:26px;max-width:1040px}
+.takeaway{font-size:24px}
 </style>
 <script>
   if (window.__SLIDEUI && window.__SLIDEUI.showAll) document.documentElement.classList.add("show-all");
@@ -89,7 +95,7 @@ html.show-all .step-hidden{visibility:visible!important;opacity:1!important}
 <!-- SPEAKER NOTES:
 Three levers: investment, trade, and renewable energy. Green investment and environmental criteria in project selection; climate-friendly trade agreements, clean technology in trade and shared best practice; and solar, wind and hydro to cut dependence on fossil fuels. Then state the awkward part out loud: the FDI coefficient, −0.4191, is not statistically significant, and the authors recommend sustainable-FDI policies anyway. The recommendation is a judgement about direction, not a proven FDI effect.
 -->
-<div class="slide-layout"><section class="slide build" data-steps="4">
+<div class="slide-layout"><section class="slide build" data-steps="3">
   <p class="kicker">07 / Policy recommendations</p>
   <h1>Investment, trade and renewables.</h1>
   <p class="lead">Three levers the authors name — one rests on an estimate that is not significant.</p>
@@ -135,7 +141,6 @@ Three levers: investment, trade, and renewable energy. Green investment and envi
     </div>
   </div>
 
-  <div class="takeaway" data-step="4"><b>Two levers rest on significant estimates</b> — trade and energy — while sustainable FDI rests on judgement.</div>
   <p class="source">Paper §6.2 — Policy recommendations.</p>
 </section></div>
 </body>

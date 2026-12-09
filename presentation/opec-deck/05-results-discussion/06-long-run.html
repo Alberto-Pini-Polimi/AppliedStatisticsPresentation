@@ -3,12 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Three coefficients speak. FDI does not.</title>
+<title>What pours in, what drains out</title>
 <link rel="stylesheet" href="slideui.css">
 <script src="slideui.js" defer></script>
 <style>:root{
   --bg:#ffffff; --fg:#11151b; --muted:#5b6472; --line:#e2e6ec;
-  --accent:#16786e; --accent2:#b8563c; --card:#f5f8fb; --cardline:#dce2ea;
+  --accent:#16786e; --accent2:#b8563c; --gold:#bd8b36; --blue:#557b91;
+  --card:#f5f8fb; --cardline:#dce2ea;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
   --font:"Inter","Helvetica Neue",Helvetica,Arial,sans-serif;
 }
 *{box-sizing:border-box}
@@ -20,22 +22,11 @@ html,body{margin:0;height:100%;overflow:hidden;background:#f1f5f9}
 .slide{width:100%;height:100%;padding:34px 52px 54px;display:flex;flex-direction:column}
 .kicker{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
   font-weight:650;margin:0 0 10px;animation:ui-rise .55s cubic-bezier(.22,.61,.36,1) .04s both}
-h1{font-size:49px;line-height:1.07;letter-spacing:-.02em;font-weight:760;margin:0 0 16px;
+h1{font-size:50px;line-height:1.07;letter-spacing:-.02em;font-weight:760;margin:0 0 16px;
   animation:ui-rise .7s cubic-bezier(.22,.61,.36,1) .1s both}
-.lead{font-size:24px;line-height:1.35;color:var(--muted);margin:0 0 24px;max-width:1020px;
+.lead{font-size:25px;line-height:1.35;color:var(--muted);margin:0 0 18px;max-width:1020px;
   animation:ui-rise .7s cubic-bezier(.22,.61,.36,1) .18s both}
 .body{flex:1;min-height:0;display:flex;flex-direction:column}
-.icon{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;
-  stroke-linecap:round;stroke-linejoin:round}
-.takeaway{border-left:0;background:var(--card);border-radius:0 12px 12px 0;
-  padding:16px 24px 16px 29px;font-size:23px;line-height:1.35;margin:20px 0 0;
-  max-width:none;text-align:left;color:var(--fg);font-weight:400;position:relative}
-.takeaway:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;
-  background:var(--accent);border-radius:6px 0 0 6px;transform:scaleY(0);transform-origin:top;
-  transition:transform .5s cubic-bezier(.22,.61,.36,1) .05s}
-.takeaway.step-visible:before{transform:scaleY(1)}
-html.show-all .takeaway:before{transform:scaleY(1)}
-.takeaway b{color:var(--accent)}
 .source{position:absolute;left:52px;right:118px;bottom:12px;font-size:12.5px;color:var(--muted);
   line-height:1.3;animation:ui-rise .55s ease .8s both}
 .build [data-step]{opacity:0;transform:translateY(14px);
@@ -44,50 +35,34 @@ html.show-all .takeaway:before{transform:scaleY(1)}
 html.show-all .build [data-step]{opacity:1!important;transform:none!important;transition:none!important}
 html.show-all .step-hidden{visibility:visible!important;opacity:1!important}
 @keyframes ui-rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-@keyframes ui-pop{from{opacity:0;transform:scale(.55)}to{opacity:1;transform:scale(1)}}
-@keyframes ui-draw{to{stroke-dashoffset:0}}
+@keyframes fdin{from{opacity:0}to{opacity:1}}
+@keyframes jdraw{to{stroke-dashoffset:0}}
+@keyframes march{to{stroke-dashoffset:-24}}
+@keyframes cw{to{transform:rotate(360deg)}}
+@keyframes ccw{to{transform:rotate(-360deg)}}
 @media(prefers-reduced-motion:reduce){
-  .kicker,h1,.lead,.source,.coef-row,.grp,.cmp-head,.row,.ect,.card,.ekc,.legend,.f,.c,.colhead,[class*=row],[class*=card],[class*=cell],[class*=metric]{
-    animation:none!important;transition:none!important}
+  .kicker,h1,.lead,.source{animation:none!important}
   .build [data-step]{transition:none!important}
-  .takeaway:before{transition:none!important}
 }
-.coef-wrap{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center}
-.coef-head{display:grid;grid-template-columns:300px 240px 1fr;gap:20px;padding:0 0 10px;
-  border-bottom:2px solid var(--fg)}
-.coef-head div{font-size:12.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);
-  font-weight:700}
-.grp{display:flex;align-items:center;gap:12px;padding:9px 0 5px}
-.grp .dot{width:8px;height:8px;border-radius:50%;background:var(--accent)}
-.grp.ns .dot{background:transparent;border:1.5px solid #b9c2cc}
-.grp .tag{font-size:12.5px;letter-spacing:.13em;text-transform:uppercase;font-weight:750;
-  color:var(--accent)}
-.grp.ns .tag{color:var(--muted)}
-.grp .rule{flex:1;height:1px;background:var(--line)}
-.grp .key{font-size:12.5px;color:var(--muted);font-weight:550;letter-spacing:0;white-space:nowrap}
-.coef-row{display:grid;grid-template-columns:300px 240px 1fr;gap:20px;align-items:center;
-  padding:13px 0 13px 15px;border-bottom:1px solid var(--line);position:relative}
-.coef-row:before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;
-  border-radius:2px;background:var(--accent)}
-.coef-row.neg:before{background:var(--accent2)}
-.coef-row.ns:before{background:transparent;border-left:3px dashed #b9c2cc;border-radius:0}
-.var{font-size:22px;font-weight:720;letter-spacing:-.012em;line-height:1.15}
-.var span{display:block;font-size:13px;font-weight:500;color:var(--muted);letter-spacing:0;
-  line-height:1.25;margin-top:3px}
-.est{display:flex;align-items:baseline;font-size:28px;font-weight:770;line-height:1.05;
-  font-variant-numeric:tabular-nums;letter-spacing:-.02em}
-.est.pos{color:var(--accent)}
-.est.neg{color:var(--accent2)}
-.est.ns{color:var(--muted);font-weight:560}
-.stars{font-size:18px;font-weight:750;margin-left:2px}
-.se{font-size:12.5px;color:var(--muted);margin-top:5px;font-variant-numeric:tabular-nums;
-  letter-spacing:.01em}
-.nst{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--muted);
-  border:1px solid var(--cardline);background:#fff;border-radius:999px;padding:1px 9px;
-  margin-left:11px;position:relative;top:-5px;white-space:nowrap}
-.gloss{font-size:19px;line-height:1.3;color:var(--muted)}
-.gloss b{color:var(--fg);font-weight:720}
-
+/* ---- slide-specific ---- */
+.stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+.scene{width:100%;max-width:1150px;height:auto;display:block}
+.scene .fade{opacity:0}
+.scene g[data-step].step-visible .fade{animation:fdin .45s ease both;
+  animation-delay:calc(var(--d,0s) + var(--fd,0s))}
+.scene .flow{stroke-dasharray:11 13;animation:march 1.25s linear infinite}
+.water{transform-box:fill-box;transform-origin:50% 100%}
+.build .water[data-step]{transform:translateY(14px) scaleY(.12);
+  transition:transform 2s cubic-bezier(.22,.61,.36,1) .2s}
+.build .water[data-step].step-visible{transform:none}
+html.show-all .water{transform:none!important;transition:none!important}
+html.show-all .scene .fade{opacity:1!important;animation:none!important}
+html.show-all .scene .flow{animation:none!important}
+@media(prefers-reduced-motion:reduce){
+  .water{transform:none!important;transition:none!important}
+  .scene .fade{opacity:1!important;animation:none!important}
+  .scene .flow{animation:none!important}
+}
 </style>
 <script>
   if (window.__SLIDEUI && window.__SLIDEUI.showAll) document.documentElement.classList.add("show-all");
@@ -95,70 +70,64 @@ html.show-all .step-hidden{visibility:visible!important;opacity:1!important}
 </head>
 <body>
 <!-- SPEAKER NOTES:
-Table 7 is the payoff of the long-run model. A one-percent rise in energy use goes with about 0.11 percent higher GHG emissions, a one-percent rise in GDP per capita with about 7.47 percent, and a one-percent rise in trade with about 0.37 percent lower emissions. The FDI coefficient is negative, 0.4191, but its standard error is 0.3249 and its t-statistic is minus 1.29, so it is not statistically significant - say so plainly and do not present it as a finding.
+Table 7, spoken: growth plus 7.467, significant at 1 percent - about plus 7.47 percent emissions for a one percent rise in GDP per capita, the thick stream. Energy plus 0.1105 at 5 percent, about plus 0.11 - the thin one. Trade minus 0.3667 at 1 percent, about minus 0.37 - the drain. FDI is minus 0.4191 with standard error 0.3249 and t of minus 1.29: not statistically significant. The pipe is connected, but no flow can be measured - say it that way, and never present FDI as a finding.
 -->
-<div class="slide-layout"><section class="slide build" data-steps="3">
-
+<div class="slide-layout"><section class="slide build" data-steps="4">
   <p class="kicker">05 / Results and discussion</p>
-  <h1>Three coefficients speak. FDI does not.</h1>
-  <p class="lead">Table 7 long-run coefficients (dependent D(GHG)), read as approximate % changes.</p>
+  <h1>What pours in, what drains out.</h1>
+  <p class="lead">The long-run budget of emissions &mdash; two streams in, one drain out, one pipe with no measurable flow.</p>
 
   <div class="body">
-    <div class="coef-wrap">
-      <div class="coef-head">
-        <div>Regressor</div>
-        <div>Long-run estimate</div>
-        <div>What it means</div>
-      </div>
+    <div class="stage">
+      <svg class="scene" viewBox="0 0 1160 420" role="img"
+           aria-label="A tank of emissions fed by a thick growth stream and a thin energy stream, drained by trade, with an FDI pipe whose flow meter reads zero; the level rises.">
+        <g data-step="1" font-family="Inter, Helvetica, Arial, sans-serif">
+          <g class="fade"><path d="M620 176 V372 Q620 380 628 380 H972 Q980 380 980 372 V176" fill="none" stroke="#b9c6d0" stroke-width="2.5" stroke-linecap="round"/>
+            <text x="800" y="100" text-anchor="middle" font-size="15" font-weight="800" fill="#11151b">GHG emissions</text>
+            <text x="800" y="120" text-anchor="middle" font-size="12" fill="#8b96a3">the long run</text></g>
+        </g>
 
-      <div class="grp sig" data-step="1">
-        <span class="dot"></span><span class="tag">Statistically significant</span><span class="rule"></span><span class="key">*** p&lt;0.01 &middot; ** p&lt;0.05</span>
-      </div>
+        <g data-step="2" font-family="Inter, Helvetica, Arial, sans-serif">
+          <g class="fade"><line x1="380" y1="84" x2="652" y2="84" stroke="#16786e" stroke-width="13" stroke-linecap="round"/>
+            <rect x="646" y="74" width="13" height="21" rx="3" fill="#0f5f57"/>
+            <text x="360" y="80" text-anchor="end" font-size="15" font-weight="800" fill="#11151b">growth</text>
+            <text x="360" y="98" text-anchor="end" font-size="12.5" font-weight="700" fill="#16786e">the hard push</text></g>
+          <g class="fade" style="--fd:.25s"><path class="flow" d="M665 96 V254" fill="none" stroke="#16786e" stroke-width="9" stroke-linecap="round"/></g>
+          <g class="water" data-step="2">
+            <rect x="624" y="262" width="352" height="116" fill="rgba(22,120,110,.16)"/>
+            <line x1="624" y1="262" x2="976" y2="262" stroke="#16786e" stroke-width="3" opacity=".85"/>
+          </g>
+          <g class="fade" style="--fd:1.6s"><rect x="740" y="224" width="112" height="36" rx="9" fill="#16786e"/>
+            <polygon points="756,244 764,230 772,244" fill="#fff"/>
+            <text x="784" y="248" font-size="14" font-weight="700" fill="#fff">rising</text></g>
+        </g>
 
-      <div class="coef-row pos" data-step="1">
-        <div class="var">Energy consumption<span>EC &middot; fossil-fuel energy use</span></div>
-        <div>
-          <div class="est pos">+0.1105<span class="stars">**</span></div>
-          <div class="se">SE 0.0431 &middot; t 2.5629</div>
-        </div>
-        <div class="gloss">1% more energy use &rarr; <b>+0.11%</b> GHG emissions</div>
-      </div>
+        <g data-step="3" font-family="Inter, Helvetica, Arial, sans-serif">
+          <g class="fade"><line x1="380" y1="124" x2="712" y2="124" stroke="#16786e" stroke-width="9" stroke-linecap="round"/>
+            <rect x="706" y="116" width="10" height="17" rx="3" fill="#0f5f57"/>
+            <text x="360" y="120" text-anchor="end" font-size="15" font-weight="800" fill="#11151b">energy</text>
+            <text x="360" y="138" text-anchor="end" font-size="12.5" font-weight="700" fill="#16786e">a gentle push</text></g>
+          <g class="fade" style="--fd:.25s"><path class="flow" d="M725 136 V254" fill="none" stroke="#16786e" stroke-width="5" stroke-linecap="round"/></g>
+          <g class="fade" style="--d:.3s"><path class="flow" d="M930 300 C955 320, 965 335, 980 345 C1000 360, 1040 372, 1082 380" fill="none" stroke="#b8563c" stroke-width="7" stroke-linecap="round"/>
+            <polygon points="1096,384 1078,372 1080,392" fill="#b8563c"/>
+            <text x="992" y="296" font-size="15" font-weight="800" fill="#b8563c">trade</text>
+            <text x="992" y="314" font-size="12.5" font-weight="700" fill="#b8563c">pulls emissions down</text></g>
+        </g>
 
-      <div class="coef-row pos" data-step="1">
-        <div class="var">GDP per capita<span>LnGDPG &middot; current US$, logged</span></div>
-        <div>
-          <div class="est pos">+7.467<span class="stars">***</span></div>
-          <div class="se">SE 1.0776 &middot; t 6.9292</div>
-        </div>
-        <div class="gloss">1% higher GDP per capita &rarr; <b>+7.47%</b> GHG emissions</div>
-      </div>
-
-      <div class="coef-row neg" data-step="1">
-        <div class="var">Trade<span>TRADE &middot; % of GDP</span></div>
-        <div>
-          <div class="est neg">&minus;0.3667<span class="stars">***</span></div>
-          <div class="se">SE 0.0931 &middot; t &minus;3.9397</div>
-        </div>
-        <div class="gloss">1% more trade &rarr; <b>&minus;0.37%</b> GHG emissions</div>
-      </div>
-
-      <div class="grp ns" data-step="2">
-        <span class="dot"></span><span class="tag">Not statistically significant</span><span class="rule"></span>
-      </div>
-
-      <div class="coef-row ns" data-step="2">
-        <div class="var">Foreign direct investment<span>FDI &middot; net inflows, % of GDP</span></div>
-        <div>
-          <div class="est ns">&minus;0.4191<span class="nst">not significant</span></div>
-          <div class="se">SE 0.3249 &middot; t &minus;1.2899</div>
-        </div>
-        <div class="gloss">Negative sign, but not distinguishable from zero.</div>
-      </div>
+        <g data-step="4" font-family="Inter, Helvetica, Arial, sans-serif">
+          <g class="fade"><line x1="380" y1="164" x2="758" y2="164" stroke="#aab4bf" stroke-width="6" stroke-dasharray="8 7" stroke-linecap="round"/>
+            <circle cx="786" cy="164" r="24" fill="#fff" stroke="#aab4bf" stroke-width="2.5"/>
+            <line x1="786" y1="144" x2="786" y2="150" stroke="#8b96a3" stroke-width="2.5"/>
+            <line x1="786" y1="164" x2="786" y2="147" stroke="#5b6472" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="786" cy="164" r="3" fill="#5b6472"/>
+            <text x="360" y="160" text-anchor="end" font-size="15" font-weight="800" fill="#11151b">FDI</text>
+            <text x="360" y="178" text-anchor="end" font-size="12.5" font-weight="700" fill="#8b96a3">no measurable flow</text></g>
+        </g>
+      </svg>
     </div>
   </div>
 
-  <div class="takeaway" data-step="3"><b>Energy and growth push emissions up; trade pulls them down</b> &mdash; FDI is not significant.</div>
-  <p class="source">Paper Table 7 (&sect;4.5.2).</p>
+  <p class="source">Paper Table 7 (&sect;4.5.2). Direction and relative strength only &mdash; estimates in the paper.</p>
 </section></div>
 </body>
 </html>

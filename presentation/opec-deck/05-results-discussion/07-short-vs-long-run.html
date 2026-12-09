@@ -3,12 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Impulse now, structure later.</title>
+<title>Your window decides what you see</title>
 <link rel="stylesheet" href="slideui.css">
 <script src="slideui.js" defer></script>
 <style>:root{
   --bg:#ffffff; --fg:#11151b; --muted:#5b6472; --line:#e2e6ec;
-  --accent:#16786e; --accent2:#b8563c; --card:#f5f8fb; --cardline:#dce2ea;
+  --accent:#16786e; --accent2:#b8563c; --gold:#bd8b36; --blue:#557b91;
+  --card:#f5f8fb; --cardline:#dce2ea;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
   --font:"Inter","Helvetica Neue",Helvetica,Arial,sans-serif;
 }
 *{box-sizing:border-box}
@@ -20,22 +22,11 @@ html,body{margin:0;height:100%;overflow:hidden;background:#f1f5f9}
 .slide{width:100%;height:100%;padding:34px 52px 54px;display:flex;flex-direction:column}
 .kicker{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
   font-weight:650;margin:0 0 10px;animation:ui-rise .55s cubic-bezier(.22,.61,.36,1) .04s both}
-h1{font-size:49px;line-height:1.07;letter-spacing:-.02em;font-weight:760;margin:0 0 16px;
+h1{font-size:50px;line-height:1.07;letter-spacing:-.02em;font-weight:760;margin:0 0 16px;
   animation:ui-rise .7s cubic-bezier(.22,.61,.36,1) .1s both}
-.lead{font-size:24px;line-height:1.35;color:var(--muted);margin:0 0 24px;max-width:1020px;
+.lead{font-size:25px;line-height:1.35;color:var(--muted);margin:0 0 18px;max-width:1020px;
   animation:ui-rise .7s cubic-bezier(.22,.61,.36,1) .18s both}
 .body{flex:1;min-height:0;display:flex;flex-direction:column}
-.icon{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;
-  stroke-linecap:round;stroke-linejoin:round}
-.takeaway{border-left:0;background:var(--card);border-radius:0 12px 12px 0;
-  padding:16px 24px 16px 29px;font-size:23px;line-height:1.35;margin:20px 0 0;
-  max-width:none;text-align:left;color:var(--fg);font-weight:400;position:relative}
-.takeaway:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;
-  background:var(--accent);border-radius:6px 0 0 6px;transform:scaleY(0);transform-origin:top;
-  transition:transform .5s cubic-bezier(.22,.61,.36,1) .05s}
-.takeaway.step-visible:before{transform:scaleY(1)}
-html.show-all .takeaway:before{transform:scaleY(1)}
-.takeaway b{color:var(--accent)}
 .source{position:absolute;left:52px;right:118px;bottom:12px;font-size:12.5px;color:var(--muted);
   line-height:1.3;animation:ui-rise .55s ease .8s both}
 .build [data-step]{opacity:0;transform:translateY(14px);
@@ -44,55 +35,30 @@ html.show-all .takeaway:before{transform:scaleY(1)}
 html.show-all .build [data-step]{opacity:1!important;transform:none!important;transition:none!important}
 html.show-all .step-hidden{visibility:visible!important;opacity:1!important}
 @keyframes ui-rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-@keyframes ui-pop{from{opacity:0;transform:scale(.55)}to{opacity:1;transform:scale(1)}}
-@keyframes ui-draw{to{stroke-dashoffset:0}}
+@keyframes fdin{from{opacity:0}to{opacity:1}}
+@keyframes jdraw{to{stroke-dashoffset:0}}
+@keyframes march{to{stroke-dashoffset:-24}}
+@keyframes cw{to{transform:rotate(360deg)}}
+@keyframes ccw{to{transform:rotate(-360deg)}}
 @media(prefers-reduced-motion:reduce){
-  .kicker,h1,.lead,.source,.coef-row,.grp,.cmp-head,.row,.ect,.card,.ekc,.legend,.f,.c,.colhead,[class*=row],[class*=card],[class*=cell],[class*=metric]{
-    animation:none!important;transition:none!important}
+  .kicker,h1,.lead,.source{animation:none!important}
   .build [data-step]{transition:none!important}
-  .takeaway:before{transition:none!important}
 }
-.cmp{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center}
-.cmp-head{display:grid;grid-template-columns:260px 1fr 1fr;align-items:end;padding:0 0 8px;
-  border-bottom:2px solid var(--fg)}
-.cmp-head .stub{font-size:12.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);
-  font-weight:700;padding-bottom:2px}
-.colhead{display:flex;align-items:flex-start;gap:9px}
-.colhead .hdot{width:8px;height:8px;border-radius:50%;margin-top:5px;flex:none}
-.colhead.short .hdot{background:#b9c2cc}
-.colhead.long .hdot{background:var(--accent)}
-.colhead b{display:block;font-size:17.5px;font-weight:750;line-height:1.15;letter-spacing:-.01em}
-.colhead span{display:block;font-size:12.5px;color:var(--muted);line-height:1.2;margin-top:2px}
-.row{display:grid;grid-template-columns:260px 1fr 1fr;align-items:center;min-height:58px;
-  border-bottom:1px solid var(--line)}
-.row .long,.cmp-head .long{border-left:1px solid var(--line);padding-left:26px}
-.v{padding:7px 0}
-.v b{display:block;font-size:21px;font-weight:720;letter-spacing:-.01em;line-height:1.15}
-.v span{display:block;font-size:13px;color:var(--muted);line-height:1.2;margin-top:1px}
-.c{padding:7px 0 7px 2px;display:flex;flex-direction:column;gap:2px}
-.e-line{display:flex;align-items:center;gap:9px}
-.e{font-size:24px;font-weight:560;color:var(--muted);font-variant-numeric:tabular-nums;
-  letter-spacing:-.01em;line-height:1.1}
-.c.long .e{font-size:26px;font-weight:780}
-.c.long .e.pos{color:var(--accent)}
-.c.long .e.neg{color:var(--accent2)}
-.se{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
-.nst{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--muted);
-  border:1px solid var(--cardline);background:#fff;border-radius:999px;padding:1px 8px;line-height:1.25}
-.ect{margin-top:14px;display:grid;grid-template-columns:42px 1fr 1px 1fr;gap:22px;align-items:center;
-  background:var(--card);border:1px solid var(--cardline);border-radius:14px;padding:12px 20px}
-.ect-ico{width:42px;height:42px;border-radius:12px;background:#e7f1ef;color:var(--accent);
-  display:flex;align-items:center;justify-content:center}
-.ect-ico .icon{width:22px;height:22px}
-.ect-div{width:1px;height:44px;background:var(--cardline)}
-.ect-item .k{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);
-  font-weight:700}
-.ect-item .line{display:flex;align-items:baseline;gap:14px;margin-top:3px}
-.ect-item .val{font-size:24px;font-weight:770;font-variant-numeric:tabular-nums;letter-spacing:-.015em;
-  color:var(--fg);line-height:1.1;white-space:nowrap}
-.ect-item .val .stars{font-size:16px}
-.ect-item .txt{font-size:16px;line-height:1.3;color:var(--muted)}
-
+/* ---- slide-specific ---- */
+.stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+.scene{width:100%;max-width:1150px;height:auto;display:block}
+.scene .fade{opacity:0}
+.scene g[data-step].step-visible .fade{animation:fdin .45s ease both;
+  animation-delay:calc(var(--d,0s) + var(--fd,0s))}
+.scene .draw{stroke-dasharray:1;stroke-dashoffset:1}
+.scene g[data-step].step-visible .draw{animation:jdraw .8s cubic-bezier(.22,.61,.36,1) both;
+  animation-delay:var(--d,0s)}
+html.show-all .scene .fade{opacity:1!important;animation:none!important}
+html.show-all .scene .draw{stroke-dashoffset:0!important;animation:none!important}
+@media(prefers-reduced-motion:reduce){
+  .scene .fade{opacity:1!important;animation:none!important}
+  .scene .draw{stroke-dashoffset:0!important;animation:none!important}
+}
 </style>
 <script>
   if (window.__SLIDEUI && window.__SLIDEUI.showAll) document.documentElement.classList.add("show-all");
@@ -100,87 +66,58 @@ html.show-all .step-hidden{visibility:visible!important;opacity:1!important}
 </head>
 <body>
 <!-- SPEAKER NOTES:
-Read the columns, not the rows: every differenced driver fails at the conventional ten percent level, while three of the four level terms are significant. The error-correction term of minus 0.0307 means that about three percent of the previous year's disequilibrium is corrected each year, so the system does return to equilibrium, just slowly. The bounds test already established that a long-run relationship exists; this slide shows that the level terms, not the year-to-year changes, carry it.
+The same relationship at two windows. Inside one year, the differenced terms are the noise in the magnifier: none of the drivers separates from zero at the 10 percent level - say that precisely. Pull back to the levels and three slopes stand: growth hardest up, energy gently up, trade down; FDI stays flat and unresolved. The error-correction term is the bridge between the two views - about 3 percent of a gap per year, decades rather than years. Two questions, two answers; never merge them.
 -->
 <div class="slide-layout"><section class="slide build" data-steps="3">
-
   <p class="kicker">05 / Results and discussion</p>
-  <h1>Impulse now, structure later.</h1>
-  <p class="lead">Short-run dynamics and long-run equilibrium are different questions.</p>
+  <h1>Your window decides what you see.</h1>
+  <p class="lead">Magnify a single year and you get noise. Pull back to the levels and the structure appears.</p>
 
   <div class="body">
-    <div class="cmp">
-      <div class="cmp-head">
-        <div class="stub">Variable</div>
-        <div class="colhead short"><span class="hdot"></span><div><b>Short run</b><span>differenced terms &middot; immediate response</span></div></div>
-        <div class="colhead long"><span class="hdot"></span><div><b>Long run</b><span>level terms &middot; equilibrium association</span></div></div>
-      </div>
+    <div class="stage">
+      <svg class="scene" viewBox="0 0 1160 420" role="img"
+           aria-label="A one-year window over a chart of long-run relationships: inside the window the curves are noise; at the levels growth raises emissions hardest, energy gently, trade lowers them, FDI shows no clear effect; a slow correction bridges the two views.">
+        <g data-step="1" font-family="Inter, Helvetica, Arial, sans-serif">
+          <g class="fade"><rect x="330" y="60" width="260" height="112" rx="12" fill="#fbfcfd" stroke="#c9d2dc" stroke-width="2"/>
+            <text x="460" y="46" text-anchor="middle" font-size="12.5" font-weight="750" fill="#5b6472">inside one year</text>
+            <path d="M348 88 l12 -6 12 9 12 -8 12 7 12 -9 12 8 12 -6 12 9 12 -8 12 7 12 -5 12 6 12 -7" fill="none" stroke="#b6c1cc" stroke-width="2" stroke-linecap="round"/>
+            <path d="M348 112 l12 7 12 -8 12 6 12 -7 12 8 12 -6 12 7 12 -9 12 8 12 -6 12 7 12 -8 12 6" fill="none" stroke="#b6c1cc" stroke-width="2" stroke-linecap="round"/>
+            <path d="M348 136 l12 -7 12 8 12 -6 12 7 12 -8 12 6 12 -7 12 9 12 -8 12 6 12 -7 12 8 12 -6" fill="none" stroke="#b6c1cc" stroke-width="2" stroke-linecap="round"/>
+            <text x="460" y="190" text-anchor="middle" font-size="12.5" font-style="italic" fill="#8b96a3">only noise &mdash; nothing separates from zero</text></g>
+        </g>
 
-      <div class="row">
-        <div class="v"><b>FDI</b><span>net inflows, % of GDP</span></div>
-        <div class="c short">
-          <div class="e-line"><span class="e">0.0069</span><span class="nst">n.s.</span></div>
-          <div class="se">SE 0.0419 &middot; t 0.1661</div>
-        </div>
-        <div class="c long" data-step="1">
-          <div class="e-line"><span class="e">&minus;0.4191</span><span class="nst">not significant</span></div>
-          <div class="se">SE 0.3249 &middot; t &minus;1.2899</div>
-        </div>
-      </div>
+        <g data-step="2" font-family="Inter, Helvetica, Arial, sans-serif">
+          <g class="fade"><line x1="170" y1="340" x2="1040" y2="340" stroke="#c9d2dc" stroke-width="2"/>
+            <polygon points="1050,340 1036,334 1036,346" fill="#c9d2dc"/>
+            <line x1="170" y1="340" x2="170" y2="78" stroke="#c9d2dc" stroke-width="2"/>
+            <polygon points="170,68 164,82 176,82" fill="#c9d2dc"/>
+            <text x="150" y="110" text-anchor="middle" font-size="12" fill="#8b96a3" transform="rotate(-90 150 110)">emissions</text>
+            <text x="180" y="366" font-size="12" fill="#8b96a3">the drivers, at their levels</text>
+            <text x="760" y="54" text-anchor="middle" font-size="12.5" font-weight="750" fill="#5b6472">pull back: the structure appears</text></g>
+          <path class="draw" pathLength="1" style="--d:0s" d="M170 340 C420 330, 700 300, 1000 110" fill="none" stroke="#16786e" stroke-width="5" stroke-linecap="round"/>
+          <path class="draw" pathLength="1" style="--d:.2s" d="M170 340 C470 338, 760 326, 1000 262" fill="none" stroke="#16786e" stroke-width="3.5" stroke-linecap="round"/>
+          <path class="draw" pathLength="1" style="--d:.4s" d="M170 340 C470 344, 750 366, 1000 396" fill="none" stroke="#b8563c" stroke-width="4" stroke-linecap="round"/>
+          <g class="fade" style="--fd:.2s"><path d="M170 340 q52 -9 104 0 t104 0 t104 0 t104 0 t104 0 t104 0 t104 0" fill="none" stroke="#aab4bf" stroke-width="2.6" stroke-dasharray="7 8" stroke-linecap="round"/></g>
+          <g class="fade" style="--fd:1.1s">
+            <text x="1008" y="106" font-size="13" font-weight="700" fill="#16786e">raises &mdash; hardest</text>
+            <text x="1008" y="258" font-size="13" font-weight="700" fill="#16786e">raises &mdash; gently</text>
+            <text x="1008" y="344" font-size="12.5" font-weight="650" fill="#8b96a3">no clear effect</text>
+            <text x="1008" y="400" font-size="13" font-weight="700" fill="#b8563c">lowers</text>
+            <line x1="560" y1="172" x2="598" y2="304" stroke="#8b96a3" stroke-width="1.6" stroke-dasharray="4 5"/>
+            <circle cx="600" cy="306" r="6" fill="#fff" stroke="#8b96a3" stroke-width="2"/>
+          </g>
+        </g>
 
-      <div class="row">
-        <div class="v"><b>Energy consumption</b><span>fossil-fuel energy use</span></div>
-        <div class="c short">
-          <div class="e-line"><span class="e">0.5954</span><span class="nst">n.s.</span></div>
-          <div class="se">SE 0.7716 &middot; t 0.7717</div>
-        </div>
-        <div class="c long" data-step="1">
-          <div class="e-line"><span class="e pos">+0.1105<span class="stars">**</span></span></div>
-          <div class="se">SE 0.0431 &middot; t 2.5629</div>
-        </div>
-      </div>
-
-      <div class="row">
-        <div class="v"><b>GDP per capita</b><span>logged, current US$</span></div>
-        <div class="c short">
-          <div class="e-line"><span class="e">&minus;0.9423</span><span class="nst">n.s.</span></div>
-          <div class="se">SE 1.0261 &middot; t &minus;0.9184</div>
-        </div>
-        <div class="c long" data-step="1">
-          <div class="e-line"><span class="e pos">+7.467<span class="stars">***</span></span></div>
-          <div class="se">SE 1.0776 &middot; t 6.9292</div>
-        </div>
-      </div>
-
-      <div class="row">
-        <div class="v"><b>Trade</b><span>% of GDP</span></div>
-        <div class="c short">
-          <div class="e-line"><span class="e">0.0169</span><span class="nst">n.s.</span></div>
-          <div class="se">SE 0.0249 &middot; t 0.6801</div>
-        </div>
-        <div class="c long" data-step="1">
-          <div class="e-line"><span class="e neg">&minus;0.3667<span class="stars">***</span></span></div>
-          <div class="se">SE 0.0931 &middot; t &minus;3.9397</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="ect" data-step="2">
-      <div class="ect-ico"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></div>
-      <div class="ect-item">
-        <div class="k">Error-correction term &middot; ECT(&minus;1)</div>
-        <div class="line"><span class="val">&minus;0.0307<span class="stars">**</span></span><span class="txt">&asymp;3% of last year&rsquo;s gap closes each year &mdash; slow.</span></div>
-      </div>
-      <div class="ect-div"></div>
-      <div class="ect-item">
-        <div class="k">Own lag &middot; D(GHG)(&minus;1)</div>
-        <div class="line"><span class="val">&minus;0.095<span class="stars">**</span></span><span class="txt">Past emissions persist &mdash; emissions have inertia.</span></div>
-      </div>
+        <g data-step="3" font-family="Inter, Helvetica, Arial, sans-serif">
+          <g class="fade"><path d="M448 180 C500 240, 560 292, 622 322" fill="none" stroke="#16786e" stroke-width="3" stroke-linecap="round"/>
+            <polygon points="634,328 614,318 618,338" fill="#16786e"/>
+            <text x="345" y="252" text-anchor="middle" font-size="13" font-weight="700" fill="#16786e">the slow correction &mdash; decades, not years</text></g>
+        </g>
+      </svg>
     </div>
   </div>
 
-  <div class="takeaway" data-step="3"><b>The long-run relationship is real; the short-run levers are weak</b> &mdash; keep the two apart.</div>
-  <p class="source">Paper Tables 6&ndash;7 (&sect;4.5.1&ndash;4.5.2).</p>
+  <p class="source">Paper Tables 6&ndash;7 (&sect;4.5.1&ndash;4.5.2). Direction and significance only &mdash; estimates in the paper.</p>
 </section></div>
 </body>
 </html>

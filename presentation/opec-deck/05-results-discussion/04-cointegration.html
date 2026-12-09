@@ -9,6 +9,7 @@
 <style>:root{
   --bg:#ffffff; --fg:#11151b; --muted:#5b6472; --line:#e2e6ec;
   --accent:#16786e; --accent2:#b8563c; --card:#f5f8fb; --cardline:#dce2ea;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
   --font:"Inter","Helvetica Neue",Helvetica,Arial,sans-serif;
 }
 *{box-sizing:border-box}
@@ -60,6 +61,17 @@ html.show-all .step-hidden{visibility:visible!important;opacity:1!important}
 .verdict .icon{color:var(--accent);width:24px;height:24px}
 .verdict b{color:var(--accent);font-weight:700}
 .cv{min-width:0}
+.bound-ladder{display:flex;flex-direction:column;gap:9px;margin:12px 0 15px}
+.bound-row{display:grid;grid-template-columns:54px 1fr 50px;gap:10px;align-items:center}
+.bound-lab{font-size:14px;font-weight:750;color:var(--muted)}
+.bound-track{height:34px;background:#f2f5f8;border-radius:8px;position:relative;overflow:hidden}
+.bound-track:after{content:"";position:absolute;z-index:2;top:0;bottom:0;left:83.8%;border-left:2px solid var(--accent2);opacity:.9}
+.bound-fill{height:100%;background:linear-gradient(90deg,rgba(22,120,110,.15),rgba(22,120,110,.48));border-radius:8px 0 0 8px}
+.bound-fill.one{background:linear-gradient(90deg,rgba(22,120,110,.25),rgba(22,120,110,.7))}
+.bound-num{font-size:17px;font-weight:800;font-variant-numeric:tabular-nums;text-align:right}
+.bound-axis{display:flex;justify-content:space-between;margin-left:64px;font-size:11.5px;color:var(--muted)}
+.bound-explain{margin:8px 0 0;font-size:14px;line-height:1.4;color:var(--muted)}
+.bound-explain b{color:var(--fg)}
 .cvl{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);
   font-weight:750;margin:0 0 8px}
 table.cvt{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
@@ -74,6 +86,11 @@ table.cvt{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 .chip{font-size:13.5px;font-weight:600;color:var(--fg);background:var(--card);
   border:1px solid var(--cardline);border-radius:999px;padding:5px 12px;
   font-variant-numeric:tabular-nums}
+
+/* ---- editorial scale (deck-wide) ---- */
+h1{font-size:51px}
+.lead{font-size:26px;max-width:1040px}
+.takeaway{font-size:24px}
 </style>
 <script>
   if (window.__SLIDEUI && window.__SLIDEUI.showAll) document.documentElement.classList.add("show-all");
@@ -83,7 +100,7 @@ table.cvt{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 <!-- SPEAKER NOTES:
 The bounds test compares an F statistic with two critical bounds, and only a value above the upper bound counts as cointegration. Here F = 4.1876 against a 1% upper bound of 3.99, so the authors conclude a long-run relationship. Say that the test establishes existence, not the size of any coefficient.
 -->
-<div class="slide-layout"><section class="slide build" data-steps="3">
+<div class="slide-layout"><section class="slide build" data-steps="2">
   <p class="kicker">05 / Results and discussion</p>
   <h1>One long-run relationship exists.</h1>
   <p class="lead">Bounds test on the levels of the five series — Pesaran et al. (2001).</p>
@@ -127,14 +144,13 @@ The bounds test compares an F statistic with two critical bounds, and only a val
 
       <aside class="cv">
         <p class="cvl">Critical values of the bounds test</p>
-        <table class="cvt">
-          <thead><tr><th>Significance</th><th>Lower I(0)</th><th>Upper I(1)</th></tr></thead>
-          <tbody>
-            <tr><td>10%</td><td>1.99</td><td>2.94</td></tr>
-            <tr><td>5%</td><td>2.27</td><td>3.28</td></tr>
-            <tr class="hl"><td>1%</td><td>2.88</td><td>3.99</td></tr>
-          </tbody>
-        </table>
+        <div class="bound-ladder" role="img" aria-label="Upper critical bounds are 2.94 at 10%, 3.28 at 5%, 3.99 at 1%. The observed F statistic is 4.1876, above all three.">
+          <div class="bound-row"><span class="bound-lab">10%</span><div class="bound-track"><div class="bound-fill" style="width:58.8%"></div></div><span class="bound-num">2.94</span></div>
+          <div class="bound-row"><span class="bound-lab">5%</span><div class="bound-track"><div class="bound-fill" style="width:65.6%"></div></div><span class="bound-num">3.28</span></div>
+          <div class="bound-row"><span class="bound-lab">1%</span><div class="bound-track"><div class="bound-fill one" style="width:79.8%"></div></div><span class="bound-num">3.99</span></div>
+          <div class="bound-axis"><span>0</span><span>Upper bound · observed F = 4.1876 →</span><span>5</span></div>
+        </div>
+        <p class="bound-explain">Lower I(0) bounds: <b>1.99 · 2.27 · 2.88</b> at 10%, 5%, 1%. F clears the strictest upper bound.</p>
         <div class="chips">
           <span class="chip">k = (4, 392)</span>
           <span class="chip">Chi-square 16.751***</span>
@@ -143,7 +159,6 @@ The bounds test compares an F statistic with two critical bounds, and only a val
     </div>
   </div>
 
-  <div class="takeaway" data-step="3"><b>Cointegrated at 1%</b> — F = 4.1876 clears the 1% upper bound of 3.99, so the long-run estimates are meaningful.</div>
   <p class="source">Paper Table 5 (§4.4).</p>
 </section></div>
 

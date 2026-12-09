@@ -9,6 +9,7 @@
 <style>:root{
   --bg:#ffffff; --fg:#11151b; --muted:#5b6472; --line:#e2e6ec;
   --accent:#16786e; --accent2:#b8563c; --card:#f5f8fb; --cardline:#dce2ea;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
   --font:"Inter","Helvetica Neue",Helvetica,Arial,sans-serif;
 }
 *{box-sizing:border-box}
@@ -77,6 +78,11 @@ html.show-all .step-hidden{visibility:visible!important;opacity:1!important}
 html.show-all .strike{transform:scaleX(1)!important}
 html.show-all .gapbox h2{color:var(--muted)}
 @media(prefers-reduced-motion:reduce){.strike{transition:none}.gapbox h2{transition:none}}
+
+/* ---- editorial scale (deck-wide) ---- */
+h1{font-size:51px}
+.lead{font-size:26px;max-width:1040px}
+.takeaway{font-size:24px}
 </style>
 <script>
   if (window.__SLIDEUI && window.__SLIDEUI.showAll) document.documentElement.classList.add("show-all");
