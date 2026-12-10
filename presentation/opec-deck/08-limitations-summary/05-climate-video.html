@@ -26,11 +26,36 @@ h1{font-size:48px;line-height:1.07;letter-spacing:-.02em;font-weight:760;margin:
   animation:ui-rise .7s cubic-bezier(.22,.61,.36,1) .18s both}
 .body{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
 .video-frame{
-  width:100%;max-width:820px;aspect-ratio:16 / 9;max-height:430px;
+  position:relative;width:100%;max-width:820px;aspect-ratio:16 / 9;max-height:430px;
   border-radius:14px;overflow:hidden;border:1.5px solid var(--cardline);
   background:#0f172a;box-shadow:0 10px 28px rgba(17,21,27,.08);
 }
 .video-frame iframe{width:100%;height:100%;border:0;display:block}
+.yt-poster{
+  position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;
+  background:#0f172a center/cover no-repeat;cursor:pointer;color:#fff;font-family:var(--font);
+  display:flex;align-items:center;justify-content:center;
+}
+.yt-poster::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(8,15,26,.16) 0%,rgba(8,15,26,.30) 55%,rgba(8,15,26,.66) 100%)}
+.yt-poster:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+.yt-play{
+  position:relative;z-index:2;width:92px;height:64px;border-radius:14px;background:#ff0033;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 12px 30px rgba(0,0,0,.4);transition:transform .16s ease,background .16s ease;
+}
+.yt-poster:hover .yt-play{transform:scale(1.06);background:#e6002e}
+.yt-play::before{content:"";display:block;margin-left:7px;
+  border-style:solid;border-width:16px 0 16px 26px;border-color:transparent transparent transparent #fff}
+.yt-meta{
+  position:absolute;z-index:2;left:20px;right:20px;bottom:14px;
+  display:flex;align-items:flex-end;justify-content:space-between;gap:16px;
+  font-size:13px;font-weight:600;letter-spacing:.02em;color:#fff;text-align:left;
+}
+.yt-tag{
+  background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);border-radius:999px;
+  padding:3px 10px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+}
 .yt-fallback{font-size:13px;color:var(--muted)}
 .yt-fallback a{color:var(--accent);font-weight:700;text-decoration:none}
 .yt-fallback a:hover{text-decoration:underline}
@@ -47,7 +72,7 @@ h1{font-size:48px;line-height:1.07;letter-spacing:-.02em;font-weight:760;margin:
 </head>
 <body>
 <!-- SPEAKER NOTES:
-Play the opening section of The Economist's "See what three degrees of global warming looks like" to frame why greenhouse gas trajectories matter before introducing the paper's research question. (Tip: add &end=SECONDS to the iframe src if you want playback to stop automatically at a specific second.)
+Play the opening section of The Economist's "See what three degrees of global warming looks like" to frame why greenhouse gas trajectories matter before introducing the paper's research question. (Tip: add &end=SECONDS to the embed src if you want playback to stop automatically at a specific second.) From a local file:// page YouTube blocks the inline player (error 153), so the cover opens the video on youtube.com; when the deck is served over http(s) it embeds the player inline.
 -->
 <div class="slide-layout"><section class="slide">
   <p class="kicker">08 / Closing video &middot; Context</p>
@@ -55,19 +80,51 @@ Play the opening section of The Economist's "See what three degrees of global wa
   <p class="lead">Closing visual from <em>The Economist</em> on why long-run emissions trajectories matter.</p>
 
   <div class="body">
-    <div class="video-frame">
-      <iframe
-        src="https://www.youtube.com/embed/uynhvHZUOOo?start=0&rel=0"
-        title="See what three degrees of global warming looks like — The Economist"
-        referrerpolicy="strict-origin-when-cross-origin"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        allowfullscreen>
-      </iframe>
-    </div>
-    <p class="yt-fallback">If opened via local <code>file://</code> and YouTube blocks playback: <a href="https://www.youtube.com/watch?v=uynhvHZUOOo" target="_blank" rel="noopener noreferrer">Open video on YouTube &nearr;</a></p>
+    <div class="video-frame" id="climate-video" data-video-id="uynhvHZUOOo"></div>
+    <p class="yt-fallback">If the inline player is blocked (local <code>file://</code> pages send no referrer): <a href="https://www.youtube.com/watch?v=uynhvHZUOOo" target="_blank" rel="noopener noreferrer">Watch on YouTube &nearr;</a></p>
   </div>
 
   <p class="source">Video: The Economist &mdash; &ldquo;See what three degrees of global warming looks like&rdquo; (youtube.com/watch?v=uynhvHZUOOo).</p>
 </section></div>
+<script>
+(function () {
+  var host = document.getElementById('climate-video');
+  if (!host) return;
+  var id = host.getAttribute('data-video-id') || 'uynhvHZUOOo';
+  var watch = 'https://www.youtube.com/watch?v=' + id;
+  /* A file:// page (and a srcdoc document opened from one) has no usable origin,
+     so YouTube refuses the embed with error 153 (missing Referer). Served over
+     http(s), the origin exists and the player can be embedded inline. */
+  var origin = '';
+  try { origin = location.origin || ''; } catch (e) { }
+  var canEmbed = /^https?:$/i.test(location.protocol) || /^https?:/i.test(origin);
+
+  var poster = document.createElement('button');
+  poster.type = 'button';
+  poster.className = 'yt-poster';
+  poster.setAttribute('aria-label', canEmbed ? 'Play the video' : 'Play the video on YouTube');
+  poster.style.backgroundImage = 'linear-gradient(180deg,rgba(8,15,26,.05),rgba(8,15,26,.18)),url("https://i.ytimg.com/vi/' + id + '/sddefault.jpg")';
+  poster.innerHTML = '<span class="yt-play" aria-hidden="true"></span>' +
+    '<span class="yt-meta"><span class="yt-tag">YouTube &middot; The Economist</span>' +
+    '<span>' + (canEmbed ? 'Play &middot; 3&deg; warming' : 'Opens on youtube.com') + '</span></span>';
+
+  poster.addEventListener('click', function () {
+    if (!canEmbed) {
+      window.open(watch, '_blank', 'noopener');
+      return;
+    }
+    var frame = document.createElement('iframe');
+    frame.src = 'https://www.youtube.com/embed/' + id + '?autoplay=1&rel=0';
+    frame.title = 'See what three degrees of global warming looks like — The Economist';
+    frame.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+    frame.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+    frame.setAttribute('allowfullscreen', '');
+    host.innerHTML = '';
+    host.appendChild(frame);
+  });
+
+  host.appendChild(poster);
+})();
+</script>
 </body>
 </html>

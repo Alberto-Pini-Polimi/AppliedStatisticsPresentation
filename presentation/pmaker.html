@@ -3215,6 +3215,11 @@ ${body || `<div class="slide-layout">
           curState = { build: d.build || 1, totalBuilds: d.totalBuilds || 1 };
           broadcastState();
         }
+        /* Runtime v1 della deck (data-step legacy): riporta il reveal corrente. */
+        else if (a === 'build-state') {
+          curState = { build: d.build || 1, totalBuilds: d.totalBuilds || 1 };
+          broadcastState();
+        }
       });
       if (bc) {
         bc.onmessage = function (e) { handleRemoteCmd(e.data); };
@@ -3429,9 +3434,20 @@ ${body || `<div class="slide-layout">
       });
     }
 
+    /* Perché showDirectoryPicker può mancare: contesto non sicuro, iframe, browser legacy. */
+    function folderPickerHint() {
+      if (window.self !== window.top) {
+        return 'La pagina è dentro un iframe (anteprima): apri pmaker.html in una scheda del browser per scegliere la cartella.';
+      }
+      if (!window.isSecureContext) {
+        return 'Su questo indirizzo il browser disattiva l\'accesso alle cartelle: serve HTTPS o http://localhost. Se stai servendo la deck, usa "python3 -m http.server 8000 --bind 127.0.0.1" e apri http://localhost:8000/presentation/pmaker.html (non l\'IP di rete né 0.0.0.0).';
+      }
+      return 'Questo browser non supporta l\'accesso alle cartelle: usa Chrome, Edge o Brave aggiornato.';
+    }
+
     async function openFolder() {
       if (!window.showDirectoryPicker) {
-        $('welcome-msg').textContent = 'Questo browser non supporta l\'accesso alle cartelle: usa Chrome, Edge o un altro browser Chromium.';
+        $('welcome-msg').textContent = folderPickerHint();
         return;
       }
       try {
@@ -3440,6 +3456,7 @@ ${body || `<div class="slide-layout">
         if (e.name === 'AbortError') return;   // l'utente ha annullato
         let msg = 'Impossibile aprire la cartella (' + e.name + '): ' + e.message;
         if (window.self !== window.top) msg += '\n\nLa pagina è dentro un iframe (anteprima): scarica il file e aprilo direttamente nel browser.';
+        if (!window.isSecureContext) msg += '\n\nApri la pagina da http://localhost o direttamente da file://: Chrome blocca l\'accesso alle cartelle sugli indirizzi di rete non sicuri.';
         $('welcome').style.display = 'flex';
         $('welcome-msg').textContent = msg;
         alert(msg);
@@ -6485,7 +6502,7 @@ Build 2: ...
     });
 
     if (!window.showDirectoryPicker) {
-      $('welcome-msg').textContent = 'Questo browser non supporta l\'accesso alle cartelle: usa Chrome, Edge o un altro browser Chromium.';
+      $('welcome-msg').textContent = folderPickerHint();
     } else {
       // riapre da sola l'ultima cartella, se il browser conserva il permesso
       resumeLastFolder();

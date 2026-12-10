@@ -15,8 +15,18 @@
     });
     state.index = i;
     state.count = values.length;
+    notifyBuild();
   }
   function notify(a) { if (parent !== window) parent.postMessage({ slideui: a }, '*'); }
+  /* Il player pmaker usa build = passo + 2 (1 = slide appena aperta, nessun reveal). */
+  function notifyBuild() {
+    if (parent === window) return;
+    parent.postMessage({
+      slideui: 'build-state',
+      build: state.index + 2,
+      totalBuilds: state.count + 1
+    }, '*');
+  }
   function key(k) {
     if (opts.showAll) return false;
     if (['ArrowRight', ' ', 'PageDown', 'Enter'].includes(k)) {
@@ -84,13 +94,24 @@
         else if (typeof opts.step === 'number') start = Math.max(-1, Math.min(opts.step, values.length - 1));
       }
       setStep(start);
+      if (!values.length) notifyBuild();
     }
     document.addEventListener('keydown', function (e) { if (key(e.key)) e.preventDefault(); });
     document.addEventListener('click', function (e) {
       if (!e.target.closest('a,button,input,textarea')) key('ArrowRight');
     });
     addEventListener('message', function (e) {
-      if (e.data && e.data.slideui === 'key') key(e.data.key);
+      var d = e.data;
+      if (!d || !d.slideui) return;
+      if (d.slideui === 'key') key(d.key);
+      else if (d.slideui === 'setBuild' && !opts.showAll) {
+        var target = parseFloat(d.build);
+        if (isFinite(target) && values.length) {
+          setStep(Math.max(-1, Math.min(target - 2, values.length - 1)));
+        }
+      } else if (d.slideui === 'queryState') {
+        notifyBuild();
+      }
     });
     drawCounter();
     loadMath();

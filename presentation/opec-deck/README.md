@@ -3,11 +3,27 @@
 Open `presentation/pmaker.html` in Chrome/Edge/Brave, choose **Open folder** and select this
 `opec-deck/` folder, then use **Present**/**Export**.
 
+## Serving locally (optional)
+
+The folder picker (File System Access API) only works in a secure context. `http://localhost`
+qualifies, a LAN IP or `0.0.0.0` does not, so from those addresses pmaker cannot open a folder.
+To serve the deck on this machine:
+
+```
+cd <repository root>
+python3 -m http.server 8000 --bind 127.0.0.1
+# then open http://localhost:8000/presentation/pmaker.html
+```
+
+Use `localhost`/`127.0.0.1` in the address bar, not the machine's IP. Serving is only needed for
+the inline YouTube player (slide 36); opened from disk, the slide cover opens the video on
+youtube.com, which sidesteps YouTube error 153.
+
 `STYLE_GUIDE.md` is the binding design/content contract for every slide in this folder: copy its
 head skeleton and canvas budget when adding a slide. `../paper-text.txt` is a plain-text extract of
 the published PDF used to check every number on the slides.
 
-## Slide order (35 slides; re-time the plan's 47:30 target)
+## Slide order (36 slides; re-time the plan's 47:30 target)
 
 ### Opening
 
@@ -88,6 +104,7 @@ the published PDF used to check every number on the slides.
 | 33 | `08-limitations-summary/02-future-research.html` | Where the next study starts | Ali |
 | 34 | `08-limitations-summary/03-final-recap.html` | The whole study in one slide (30-second close) | Ali |
 | 35 | `08-limitations-summary/04-conclusion.html` | Conclusion, Q&amp;A, and final synthesis | all |
+| 36 | `08-limitations-summary/05-climate-video.html` | Closing video: *See what three degrees of global warming looks like* (The Economist) | all |
 
 ## Design system
 
@@ -110,6 +127,9 @@ the published PDF used to check every number on the slides.
   jsdelivr the first time a slide contains `\[`/`\(`: rendering needs a network connection,
   otherwise the raw TeX remains visible. Display math is hidden until typeset, so nothing
   flashes as source text.
+- **Closing video** (slide 36): YouTube refuses embeds without an HTTP `Referer` (error 153), and
+  a page opened from `file://` sends none. The slide opens on a poster; on `http(s)` the poster
+  embeds the player inline, on `file://` it opens the video on youtube.com instead.
 - Reduced-motion preferences disable the entrance animations, counters and build transitions.
 
 ## Assets and credits
