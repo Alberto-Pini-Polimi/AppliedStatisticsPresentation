@@ -115,8 +115,11 @@ Close: take-away and hand-off to the next slide.
 - `.slide` padding `34px 52px 54px`; usable content box **1176 × 632 px**.
 - Header: kicker (~27 px) + h1 49 px (~68 px incl. margin) + lead 24 px (~56 px) ≈ **150 px**.
 - With a `.takeaway` (~70 px + 20 px margin) the `.body` has ≈ **385 px**; without it ≈ **475 px**.
-- The bottom 54 px is reserved: only `.source` lives there (absolutely positioned, bottom 12 px).
-  Never put content in that band and never use `position:fixed`, `vw`, `vh`.
+- The bottom **64 px** are a hard **safe zone** (nothing inside `section.slide` may render below
+  **y = 656** on the 1280×720 canvas). Only `.source` (absolutely positioned, bottom 12 px), the
+  slide counter and the presenter badge may live there. pmaker masks this band at render time:
+  any other content that reaches it is simply invisible in preview, Present and Export.
+  Never use `position:fixed`, `vw`, `vh`.
 - Default sizes: section title inside body 31 px, body copy 21-23 px, table 20-21 px,
   small labels 13-15 px, metric numbers 72-108 px, footnote 12.5 px. Never below 12.5 px,
   never body copy below 18 px.
@@ -189,6 +192,6 @@ Close: take-away and hand-off to the next slide.
 - [ ] copied head skeleton, no missing `</html>`
 - [ ] `lang="en"`, title = slide title, `data-steps` = max `data-step`
 - [ ] `html.show-all` script present; `prefers-reduced-motion` block present
-- [ ] all visible text fits the budget above; no content below y = 666 (except `.source`)
+- [ ] all visible text fits the budget above; no content below y = 656 (64 px safe band is masked)
 - [ ] numbers checked against the paper text; FDI marked n.s.; correlations labelled pairwise
 - [ ] `.source` cites section/table; speaker script present (3-5 lines, ≤60 words, one per build)

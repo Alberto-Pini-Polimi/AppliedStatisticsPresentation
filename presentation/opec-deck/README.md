@@ -108,11 +108,13 @@ the published PDF used to check every number on the slides.
 
 ## Presentatori
 
-In pmaker, **Presentatori** (top bar) gestisce il roster: nome, colore e un'icona/emoji opzionale
-(usata al posto del colore quando spuntata). Il roster è salvato in `deck-presenters.json` alla
-radice del deck. La tendina **Presentatore** nella sidebar assegna la slide corrente; **Tutto il
-capitolo** applica la scelta a tutte le slide della stessa cartella. L'assegnazione è scritta
-dentro ogni slide come `data-presenter="Nome"`, quindi sopravvive a rinomine e riordini.
+In pmaker, **Presentatori** (top bar) gestisce il roster: nome, colore, un'icona/emoji opzionale e
+una foto opzionale (ridimensionata a 256×256 e salvata in automatico in base64). Ogni
+presentatore sceglie cosa mostrare: **colore, icona o foto**. Il roster è salvato in
+`deck-presenters.json` alla radice del deck. La tendina **Presentatore** nella sidebar assegna
+la slide corrente; **Tutto il capitolo** applica la scelta a tutte le slide della stessa
+cartella. L'assegnazione è scritta dentro ogni slide come `data-presenter="Nome"`, quindi
+sopravvive a rinomine e riordini.
 
 Il dialogo sceglie anche il **badge in basso a sinistra** nella safe zone della slide:
 solo nome (default), nome + colore/icona, oppure solo colore/icona. Il badge compare in
@@ -130,6 +132,10 @@ e un banner ambra quando la slide successiva passa a un'altra persona.
 - Builds: `data-step` reveals are announced by the shared runtime; the highest step is declared in
   `data-steps` on the section. The editor preview and **Export** show all steps; **Present** reveals
   them with the arrow keys / click.
+- **Safe zone**: nothing inside `section.slide` may render in the bottom 64px (below y = 656);
+  only `.source`, the slide counter and the presenter badge are allowed there. pmaker masks the
+  band at render time, so any other content placed there is invisible in preview, Present and
+  Export.
 - **Slide counter**: `slideui.js` draws the current/total number in the bottom-right of the canvas in
   Present and in the exported file (big current number, small muted total), like the reference deck.
   The editor preview does not draw it. `.source` lines stop at `right:118px` to clear it.

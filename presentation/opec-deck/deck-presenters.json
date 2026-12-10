@@ -1,13 +1,18 @@
 {
-  "version": 1,
+  "version": 2,
+  "badge": "name-token",
   "presenters": [
     {
       "name": "Mattia",
-      "color": "#16786e"
+      "color": "#16786e",
+      "icon": "",
+      "useIcon": false
     },
     {
       "name": "Alberto",
-      "color": "#b8563c"
+      "color": "#b8563c",
+      "icon": "",
+      "useIcon": false
     }
   ]
 }

@@ -2,3 +2,7 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#
 html.math-pending .math{opacity:0!important}
 .math{transition:opacity .3s ease}
 html.math-pending .math mjx-container{visibility:hidden}
+
+/* Safe zone: nei 64px in basso (y>656) si possono vedere solo .source, contatore e badge presentatore. */
+.slide-layout::after{content:"";position:absolute;left:0;right:0;bottom:0;height:64px;background:var(--bg,#fff);z-index:1000;pointer-events:none}
+.slide-layout .source,.slide-layout .slideui-counter,.slide-layout .pmaker-presenter{z-index:1001!important}

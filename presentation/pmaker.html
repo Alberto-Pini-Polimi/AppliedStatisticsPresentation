@@ -960,6 +960,14 @@
       line-height: 1;
     }
 
+    .presenter-photo {
+      display: block;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
     .presenter-box {
       padding: 9px 10px;
       border-top: 1px solid var(--line);
@@ -994,8 +1002,20 @@
 
     .presenter-row {
       display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 8px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--g-alt);
+    }
+
+    .presenter-row-main,
+    .presenter-row-media {
+      display: flex;
       align-items: center;
       gap: 8px;
+      min-width: 0;
     }
 
     .presenter-row input[type="color"] {
@@ -1014,28 +1034,64 @@
       min-width: 0;
     }
 
+    .presenter-row .presenter-visual {
+      flex: 0 0 112px;
+      width: 112px;
+      padding: 6px 8px;
+    }
+
     .presenter-row .presenter-icon {
-      flex: 0 0 74px;
-      width: 74px;
+      flex: 0 0 76px;
+      width: 76px;
       padding: 6px 6px;
       text-align: center;
       font-size: 14px;
     }
 
-    .presenter-useicon {
+    .presenter-photo-btn {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      justify-content: center;
+      height: 32px;
+      padding: 0 10px;
+      border: 1px dashed var(--line-strong);
+      border-radius: 8px;
       font-size: 11.5px;
       font-weight: 600;
       color: var(--muted);
+      cursor: pointer;
       white-space: nowrap;
       flex-shrink: 0;
-      cursor: pointer;
     }
 
-    .presenter-useicon input {
-      accent-color: var(--action);
+    .presenter-photo-btn:hover {
+      color: var(--action);
+      border-color: var(--action);
+    }
+
+    .presenter-photo-preview {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--line);
+      flex: 0 0 auto;
+      background: var(--g-surface);
+    }
+
+    .presenter-photo-remove {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 2px 4px;
+      white-space: nowrap;
+    }
+
+    .presenter-photo-remove:hover {
+      color: var(--err-ink);
     }
 
     .presenter-row .presenter-remove {
@@ -2313,6 +2369,8 @@
           <div><code class="studio-code-badge">.split</code> (62% / 38%), <code class="studio-code-badge">.cols</code>,
             <code class="studio-code-badge">.content-split</code> (con <code
               class="studio-code-badge">.vertical-divider</code> centrale).</div>
+          <div>Safe zone: nei 64px in basso (y &gt; 656) solo <code class="studio-code-badge">.source</code>,
+            contatore e badge presentatore. pmaker maschera la fascia: qualsiasi altro contenuto lì non si vede.</div>
         </div>
         <div class="docs-box">
           <div style="font-weight:600;color:var(--ink)">Coreografia, player e relatore</div>
@@ -2947,6 +3005,19 @@ html[data-slideui-paused] *::after { animation-play-state: paused !important; }
 
 /* Modalità editoriale v2 (.slide dentro .slide-layout): fascia inferiore di 64px riservata al contatore */
 .slide-layout:has(> .slide) { padding: 0 0 64px; display: block; }
+
+/* Safe zone: nulla può mostrarsi nei 64px in basso tranne .source, contatore e badge presentatore.
+   Il rendering pmaker aggiunge la stessa regola, così vale anche per i deck con CSS vecchio. */
+.slide-layout::after {
+  content: "";
+  position: absolute; left: 0; right: 0; bottom: 0; height: 64px;
+  background: var(--bg, #fff);
+  z-index: 1000;
+  pointer-events: none;
+}
+.slide-layout .source,
+.slide-layout .slideui-counter,
+.slide-layout .pmaker-presenter { z-index: 1001 !important; }
 .slide {
   position: relative;
   width: 100%; height: 100%;
@@ -3240,7 +3311,7 @@ ${body || `<div class="slide-layout">
       function presenterMetaOf(name) {
         if (!name) return null;
         var m = presenterMeta[name];
-        if (typeof m === 'string') return { color: m, icon: '', useIcon: false };
+        if (typeof m === 'string') return { color: m, visual: 'color', icon: '', photo: '' };
         return m || null;
       }
       function presenterColorOf(name) {
@@ -3252,9 +3323,19 @@ ${body || `<div class="slide-layout">
         var palette = ['#16786e', '#b8563c', '#bd8b36', '#557b91', '#2f6fb0', '#7c3aed', '#0d9488', '#be123c'];
         return palette[hash % palette.length];
       }
-      function presenterIconOf(name) {
+      function presenterVisualOf(name) {
         var m = presenterMetaOf(name);
-        return m && m.useIcon && m.icon ? m.icon : '';
+        if (!m) return 'color';
+        if (m.visual === 'photo' && m.photo) return 'photo';
+        if (m.visual === 'icon' && m.icon) return 'icon';
+        if (!m.visual && m.useIcon && m.icon) return 'icon';
+        return 'color';
+      }
+      function presenterIconOf(name) {
+        return presenterVisualOf(name) === 'icon' ? (presenterMetaOf(name).icon || '') : '';
+      }
+      function presenterPhotoOf(name) {
+        return presenterVisualOf(name) === 'photo' ? (presenterMetaOf(name).photo || '') : '';
       }
 
       function stripTags(s) {
@@ -3297,10 +3378,14 @@ ${body || `<div class="slide-layout">
           notes: extractNotes(slides[i]),
           presenter: presenter,
           presenterColor: presenterColorOf(presenter),
+          presenterVisual: presenterVisualOf(presenter),
           presenterIcon: presenterIconOf(presenter),
+          presenterPhoto: presenterPhotoOf(presenter),
           nextPresenter: nextPresenter,
           nextPresenterColor: presenterColorOf(nextPresenter),
+          nextPresenterVisual: presenterVisualOf(nextPresenter),
           nextPresenterIcon: presenterIconOf(nextPresenter),
+          nextPresenterPhoto: presenterPhotoOf(nextPresenter),
           html: slides[i],
           nextHtml: i + 1 < slides.length ? slides[i + 1] : ''
         };
@@ -3609,10 +3694,15 @@ ${body || `<div class="slide-layout">
     const PRESENTERS_FILE = 'deck-presenters.json';
     const PRESENTER_PALETTE = ['#16786e', '#b8563c', '#bd8b36', '#557b91', '#2f6fb0', '#7c3aed', '#0d9488', '#be123c', '#4d7c0f', '#b45309'];
     const PRESENTER_BADGE_MODES = ['name', 'name-token', 'token'];
-    let presenterRoster = [];          // [{ name, color, icon, useIcon }]
+    const PRESENTER_VISUALS = ['color', 'icon', 'photo'];
+    let presenterRoster = [];          // [{ name, color, icon, photo, visual }]
     let presenterBadgeMode = 'name';   // 'name' | 'name-token' | 'token'
 
     function validPresenterColor(color) { return /^#[0-9a-f]{6}$/i.test(String(color || '')); }
+    function validPresenterPhoto(value) {
+      const s = String(value || '');
+      return /^data:image\/(?:png|jpe?g|webp);base64,[a-z0-9+/=]+$/i.test(s) && s.length <= 3000000;
+    }
 
     function presenterColorFor(name) {
       let hash = 0;
@@ -3629,9 +3719,20 @@ ${body || `<div class="slide-layout">
       return hit && validPresenterColor(hit.color) ? hit.color : presenterColorFor(name);
     }
 
-    function presenterIconOf(name) {
+    function presenterVisualOf(name) {
       const hit = presenterEntry(name);
-      return hit && hit.useIcon && hit.icon ? hit.icon : '';
+      if (!hit) return 'color';
+      if (hit.visual === 'photo' && validPresenterPhoto(hit.photo)) return 'photo';
+      if (hit.visual === 'icon' && hit.icon) return 'icon';
+      return 'color';
+    }
+
+    function presenterIconOf(name) {
+      return presenterVisualOf(name) === 'icon' ? (presenterEntry(name)?.icon || '') : '';
+    }
+
+    function presenterPhotoOf(name) {
+      return presenterVisualOf(name) === 'photo' ? (presenterEntry(name)?.photo || '') : '';
     }
 
     function decodePresenterEntities(value) {
@@ -3672,8 +3773,10 @@ ${body || `<div class="slide-layout">
       return names;
     }
 
-    /* Token grafico del presentatore: icona/emoji se scelta, altrimenti pallino colore. */
+    /* Token grafico del presentatore: foto, icona/emoji o pallino colore. */
     function presenterTokenHTML(name) {
+      const photo = presenterPhotoOf(name);
+      if (photo) return '<img class="presenter-photo" src="' + escapeHTML(photo) + '" alt="">';
       const icon = presenterIconOf(name);
       if (icon) return '<span class="presenter-icon" aria-hidden="true">' + escapeHTML(icon) + '</span>';
       return '<span class="presenter-dot" style="background:' + presenterColor(name) + '" aria-hidden="true"></span>';
@@ -3683,12 +3786,12 @@ ${body || `<div class="slide-layout">
       const map = {};
       presenterOptions().forEach(name => {
         const entry = presenterEntry(name);
-        const icon = presenterIconOf(name);
+        const visual = presenterVisualOf(name);
         map[name] = {
           color: presenterColor(name),
-          icon,
-          useIcon: !!icon,
-          entry: !!entry
+          visual,
+          icon: visual === 'icon' ? (entry?.icon || '') : '',
+          photo: visual === 'photo' ? (entry?.photo || '') : ''
         };
       });
       return map;
@@ -3697,10 +3800,13 @@ ${body || `<div class="slide-layout">
     /* Badge in basso a sinistra dentro la slide (safe zone), sopra la riga .source. */
     function presenterBadgeMarkup(name) {
       if (!name) return '';
+      const photo = presenterPhotoOf(name);
       const icon = presenterIconOf(name);
-      const token = icon
-        ? '<span class="pm-icon">' + escapeHTML(icon) + '</span>'
-        : '<span class="pm-dot" style="background:' + presenterColor(name) + '"></span>';
+      const token = photo
+        ? '<img class="pm-photo" src="' + escapeHTML(photo) + '" alt="">'
+        : icon
+          ? '<span class="pm-icon">' + escapeHTML(icon) + '</span>'
+          : '<span class="pm-dot" style="background:' + presenterColor(name) + '"></span>';
       if (presenterBadgeMode === 'token') {
         return '<div class="pmaker-presenter pm-only-token" aria-hidden="true">' + token + '</div>';
       }
@@ -3711,10 +3817,19 @@ ${body || `<div class="slide-layout">
 
     function presenterBadgeCSS() {
       return '<style id="pmaker-presenter-badge-style">' +
-        '.pmaker-presenter{position:absolute;left:52px;bottom:30px;z-index:19;display:inline-flex;align-items:center;gap:7px;font-family:var(--font,Inter,"Helvetica Neue",Arial,sans-serif);font-size:12.5px;font-weight:650;letter-spacing:.02em;color:var(--muted,#5b6472);line-height:1.2;white-space:nowrap;pointer-events:none}' +
+        '.pmaker-presenter{position:absolute;left:52px;bottom:30px;z-index:1001;display:inline-flex;align-items:center;gap:7px;font-family:var(--font,Inter,"Helvetica Neue",Arial,sans-serif);font-size:12.5px;font-weight:650;letter-spacing:.02em;color:var(--muted,#5b6472);line-height:1.2;white-space:nowrap;pointer-events:none}' +
         '.pmaker-presenter .pm-dot{width:9px;height:9px;border-radius:50%;flex:0 0 auto;box-shadow:0 0 0 2px rgba(255,255,255,.55)}' +
         '.pmaker-presenter .pm-icon{font-size:14px;line-height:1;flex:0 0 auto}' +
+        '.pmaker-presenter .pm-photo{width:16px;height:16px;border-radius:50%;object-fit:cover;flex:0 0 auto;box-shadow:0 0 0 2px rgba(255,255,255,.55)}' +
         '.pmaker-presenter.pm-only-token{gap:0}' +
+        '</style>';
+    }
+
+    /* Safe zone: nulla oltre a .source, contatore e badge presentatore nei 64px in basso. */
+    function presenterSafeZoneCSS() {
+      return '<style id="pmaker-safe-zone">' +
+        '.slide-layout::after{content:"";position:absolute;left:0;right:0;bottom:0;height:64px;background:var(--bg,#fff);z-index:1000;pointer-events:none}' +
+        '.slide-layout .source,.slide-layout .slideui-counter,.slide-layout .pmaker-presenter{z-index:1001!important}' +
         '</style>';
     }
 
@@ -3734,8 +3849,12 @@ ${body || `<div class="slide-layout">
           seen.add(name.toLowerCase());
           const color = item && typeof item === 'object' && validPresenterColor(item.color) ? item.color : PRESENTER_PALETTE[index % PRESENTER_PALETTE.length];
           const icon = item && typeof item === 'object' ? String(item.icon || '').trim() : '';
-          const useIcon = !!(item && typeof item === 'object' && item.useIcon && icon);
-          presenterRoster.push({ name, color, icon, useIcon });
+          const photo = item && typeof item === 'object' && validPresenterPhoto(item.photo) ? item.photo : '';
+          let visual = item && typeof item === 'object' && PRESENTER_VISUALS.includes(item.visual) ? item.visual : '';
+          if (!visual) visual = item && typeof item === 'object' && item.useIcon && icon ? 'icon' : 'color';
+          if (visual === 'icon' && !icon) visual = 'color';
+          if (visual === 'photo' && !photo) visual = icon ? 'icon' : 'color';
+          presenterRoster.push({ name, color, icon, photo, visual });
         });
       } catch (e) { /* nessun file: roster vuoto, si parte dai nomi già nelle slide */ }
     }
@@ -3743,13 +3862,15 @@ ${body || `<div class="slide-layout">
     function savePresenterRoster() {
       if (!dirHandle) return;
       const payload = JSON.stringify({
-        version: 2,
+        version: 3,
         badge: presenterBadgeMode,
         presenters: presenterRoster.map(p => ({
           name: p.name,
           color: p.color,
           icon: p.icon || '',
-          useIcon: !!(p.useIcon && p.icon)
+          photo: p.photo || '',
+          visual: p.visual || 'color',
+          useIcon: p.visual === 'icon'
         }))
       }, null, 2);
       enqueue(() => writeFile('', PRESENTERS_FILE, payload));
@@ -3817,11 +3938,11 @@ ${body || `<div class="slide-layout">
     function openPresentersDialog() {
       presenterDraft = presenterRoster.map(p => ({
         original: p.name, name: p.name, color: p.color,
-        icon: p.icon || '', useIcon: !!p.useIcon
+        icon: p.icon || '', photo: p.photo || '', visual: p.visual || 'color'
       }));
       slidePresenterNames().forEach(name => {
         if (!presenterDraft.some(row => row.original === name)) {
-          presenterDraft.push({ original: name, name, color: presenterColor(name), icon: '', useIcon: false });
+          presenterDraft.push({ original: name, name, color: presenterColor(name), icon: '', photo: '', visual: 'color' });
         }
       });
       const badgeSelect = $('presenter-badge-mode');
@@ -3830,20 +3951,37 @@ ${body || `<div class="slide-layout">
       $('presenters-dialog')?.showModal();
     }
 
+    function presenterVisualOption(value, label, selected) {
+      return '<option value="' + value + '"' + (selected === value ? ' selected' : '') + '>' + label + '</option>';
+    }
+
     function renderPresenterDraft() {
       const host = $('presenter-rows');
       if (!host) return;
-      host.innerHTML = presenterDraft.map((row, index) =>
-        '<div class="presenter-row" data-idx="' + index + '">' +
-          '<input type="color" class="presenter-color" value="' + (validPresenterColor(row.color) ? row.color : '#16786e') + '" title="Colore del presentatore" aria-label="Colore">' +
-          '<input type="text" class="studio-field presenter-name" value="' + escapeHTML(row.name || '') + '" placeholder="Nome presentatore" aria-label="Nome presentatore">' +
-          '<input type="text" class="studio-field presenter-icon" value="' + escapeHTML(row.icon || '') + '" placeholder="Icona 🧑" maxlength="16" title="Icona/emoji della persona" aria-label="Icona/emoji">' +
-          '<label class="presenter-useicon" title="Usa l\'icona al posto del colore">' +
-            '<input type="checkbox" class="presenter-icon-toggle" ' + (row.useIcon ? 'checked' : '') + '> icona' +
-          '</label>' +
-          '<button type="button" class="btn-icon presenter-remove pressable" title="Rimuovi" aria-label="Rimuovi presentatore" onclick="removePresenterDraftRow(' + index + ')">✕</button>' +
-        '</div>'
-      ).join('');
+      host.innerHTML = presenterDraft.map((row, index) => {
+        const visual = PRESENTER_VISUALS.includes(row.visual) ? row.visual : 'color';
+        const photo = validPresenterPhoto(row.photo) ? row.photo : '';
+        return '<div class="presenter-row" data-idx="' + index + '">' +
+          '<div class="presenter-row-main">' +
+            '<input type="color" class="presenter-color" value="' + (validPresenterColor(row.color) ? row.color : '#16786e') + '" title="Colore del presentatore" aria-label="Colore">' +
+            '<input type="text" class="studio-field presenter-name" value="' + escapeHTML(row.name || '') + '" placeholder="Nome presentatore" aria-label="Nome presentatore">' +
+            '<select class="studio-field presenter-visual" title="Cosa mostrare per questo presentatore" aria-label="Cosa mostrare">' +
+              presenterVisualOption('color', 'Colore', visual) +
+              presenterVisualOption('icon', 'Icona', visual) +
+              presenterVisualOption('photo', 'Foto', visual) +
+            '</select>' +
+            '<button type="button" class="btn-icon presenter-remove pressable" title="Rimuovi" aria-label="Rimuovi presentatore" onclick="removePresenterDraftRow(' + index + ')">✕</button>' +
+          '</div>' +
+          '<div class="presenter-row-media">' +
+            '<input type="text" class="studio-field presenter-icon" value="' + escapeHTML(row.icon || '') + '" placeholder="Icona 🧑" maxlength="16" title="Icona/emoji della persona" aria-label="Icona/emoji">' +
+            '<label class="presenter-photo-btn" title="Scegli una foto (viene ridimensionata e salvata in base64)">Foto…' +
+              '<input type="file" accept="image/png,image/jpeg,image/webp" class="presenter-photo-input" hidden onchange="onPresenterPhotoSelected(this, ' + index + ')">' +
+            '</label>' +
+            '<img class="presenter-photo-preview" alt=""' + (photo ? ' src="' + escapeHTML(photo) + '"' : ' hidden') + '>' +
+            '<button type="button" class="presenter-photo-remove pressable" title="Rimuovi foto" onclick="removePresenterPhoto(' + index + ')"' + (photo ? '' : ' hidden') + '>✕ foto</button>' +
+          '</div>' +
+        '</div>';
+      }).join('');
     }
 
     function syncPresenterDraftFromDom() {
@@ -3853,7 +3991,9 @@ ${body || `<div class="slide-layout">
         presenterDraft[index].name = row.querySelector('.presenter-name')?.value || '';
         presenterDraft[index].color = row.querySelector('.presenter-color')?.value || presenterDraft[index].color;
         presenterDraft[index].icon = row.querySelector('.presenter-icon')?.value || '';
-        presenterDraft[index].useIcon = !!row.querySelector('.presenter-icon-toggle')?.checked;
+        const visual = row.querySelector('.presenter-visual')?.value;
+        presenterDraft[index].visual = PRESENTER_VISUALS.includes(visual) ? visual : 'color';
+        /* La foto vive solo nella draft (file input): non va letta dal DOM. */
       });
     }
 
@@ -3864,7 +4004,8 @@ ${body || `<div class="slide-layout">
         name: '',
         color: PRESENTER_PALETTE[presenterDraft.length % PRESENTER_PALETTE.length],
         icon: '',
-        useIcon: false
+        photo: '',
+        visual: 'color'
       });
       renderPresenterDraft();
       const inputs = $('presenter-rows')?.querySelectorAll('.presenter-name') || [];
@@ -3874,6 +4015,76 @@ ${body || `<div class="slide-layout">
     function removePresenterDraftRow(index) {
       syncPresenterDraftFromDom();
       presenterDraft.splice(index, 1);
+      renderPresenterDraft();
+    }
+
+    /* Ridimensiona la foto a 256x256 (crop centrale) e la codifica in base64 JPEG. */
+    function resizePresenterPhoto(file) {
+      return new Promise((resolve, reject) => {
+        if (!/^image\/(?:png|jpe?g|webp)$/i.test(file.type)) {
+          reject(new Error('usa PNG, JPG o WebP'));
+          return;
+        }
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('lettura del file fallita'));
+        reader.onload = () => {
+          const src = String(reader.result || '');
+          const img = new Image();
+          img.onerror = () => reject(new Error('immagine non valida'));
+          img.onload = () => {
+            try {
+              const side = Math.min(img.naturalWidth || img.width, img.naturalHeight || img.height);
+              if (!side) { reject(new Error('immagine vuota')); return; }
+              const canvas = document.createElement('canvas');
+              canvas.width = 256;
+              canvas.height = 256;
+              const ctx = canvas.getContext('2d');
+              if (!ctx) { resolve(src); return; }
+              const sx = ((img.naturalWidth || img.width) - side) / 2;
+              const sy = ((img.naturalHeight || img.height) - side) / 2;
+              ctx.drawImage(img, sx, sy, side, side, 0, 0, 256, 256);
+              resolve(canvas.toDataURL('image/jpeg', 0.85));
+            } catch (err) {
+              resolve(src);
+            }
+          };
+          img.src = src;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function onPresenterPhotoSelected(input, index) {
+      const file = input.files && input.files[0];
+      input.value = '';
+      if (!file || !presenterDraft[index]) return;
+      syncPresenterDraftFromDom();
+      setStatus('Preparo la foto…');
+      try {
+        const dataUrl = await resizePresenterPhoto(file);
+        if (!presenterDraft[index]) return;
+        presenterDraft[index].photo = dataUrl;
+        presenterDraft[index].visual = 'photo';
+        const row = $('presenter-rows')?.querySelector('.presenter-row[data-idx="' + index + '"]');
+        if (row) {
+          const select = row.querySelector('.presenter-visual');
+          if (select) select.value = 'photo';
+          const preview = row.querySelector('.presenter-photo-preview');
+          if (preview) { preview.src = dataUrl; preview.hidden = false; }
+          const removeBtn = row.querySelector('.presenter-photo-remove');
+          if (removeBtn) removeBtn.hidden = false;
+        }
+        setStatus('Foto pronta · base64');
+      } catch (err) {
+        setStatus('Foto non valida: ' + err.message, true);
+      }
+    }
+
+    function removePresenterPhoto(index) {
+      if (!presenterDraft[index]) return;
+      syncPresenterDraftFromDom();
+      presenterDraft[index].photo = '';
+      if (presenterDraft[index].visual === 'photo') presenterDraft[index].visual = 'color';
       renderPresenterDraft();
     }
 
@@ -3893,11 +4104,16 @@ ${body || `<div class="slide-layout">
         }
         seen.add(name.toLowerCase());
         const icon = String(row.icon || '').trim();
+        const photo = validPresenterPhoto(row.photo) ? row.photo : '';
+        let visual = PRESENTER_VISUALS.includes(row.visual) ? row.visual : 'color';
+        if (visual === 'icon' && !icon) visual = 'color';
+        if (visual === 'photo' && !photo) visual = icon ? 'icon' : 'color';
         cleaned.push({
           name,
           color: validPresenterColor(row.color) ? row.color : presenterColorFor(name),
           icon,
-          useIcon: !!(row.useIcon && icon)
+          photo,
+          visual
         });
       }
       const validNames = new Set(cleaned.map(p => p.name));
@@ -4525,6 +4741,9 @@ ${gs.customCss ? '\n' + gs.customCss : ''}`;
           .replace(/url\(\s*(["']?)([^)"']+)\1\s*\)/gi,
             (m, q, url) => 'url(' + q + replaceMediaRef(url) + q + ')');
       }
+      /* Safe zone: maschera i 64px in basso (solo .source, contatore e badge restano visibili). */
+      const safeCss = presenterSafeZoneCSS();
+      out = /<\/head>/i.test(out) ? out.replace(/<\/head>/i, safeCss + '</head>') : safeCss + out;
       /* Badge presentatore nella safe zone in basso a sinistra (preview, Present, Export). */
       const presenterName = presenterOf(out);
       if (presenterName) {
@@ -6006,10 +6225,17 @@ document.addEventListener('DOMContentLoaded', function () {
   }
   window.addEventListener('resize', fitAll);
   requestAnimationFrame(fitAll);
-  function paintToken(el, icon, color, baseClass){
+  function paintToken(el, visual, icon, photo, color, baseClass){
     if(!el) return;
     el.textContent = '';
-    if(icon){
+    if(visual === 'photo' && photo){
+      var img = document.createElement('img');
+      img.className = 'p-photo';
+      img.src = photo;
+      img.alt = '';
+      el.appendChild(img);
+      el.className = baseClass + ' has-photo';
+    } else if(visual === 'icon' && icon){
       el.textContent = icon;
       el.className = baseClass + ' has-icon';
     } else {
@@ -6024,7 +6250,8 @@ document.addEventListener('DOMContentLoaded', function () {
     var name = String(s.presenter || '').trim();
     var pill = document.getElementById('presenter-pill');
     var label = document.getElementById('presenter-name');
-    paintToken(document.getElementById('presenter-token'), s.presenterIcon || '', s.presenterColor, 'p-token');
+    var presenterVisual = s.presenterVisual || (s.presenterPhoto ? 'photo' : (s.presenterIcon ? 'icon' : 'color'));
+    paintToken(document.getElementById('presenter-token'), presenterVisual, s.presenterIcon || '', s.presenterPhoto || '', s.presenterColor, 'p-token');
     if(name){
       pill.classList.remove('muted');
       label.textContent = name;
@@ -6043,7 +6270,8 @@ document.addEventListener('DOMContentLoaded', function () {
     if(nextName && nextName !== name){
       document.getElementById('handoff-from').textContent = name || 'nessuno';
       document.getElementById('handoff-to').textContent = nextName;
-      paintToken(document.getElementById('handoff-token'), s.nextPresenterIcon || '', s.nextPresenterColor, 'h-token');
+      var nextVisual = s.nextPresenterVisual || (s.nextPresenterPhoto ? 'photo' : (s.nextPresenterIcon ? 'icon' : 'color'));
+      paintToken(document.getElementById('handoff-token'), nextVisual, s.nextPresenterIcon || '', s.nextPresenterPhoto || '', s.nextPresenterColor, 'h-token');
       handoff.hidden = false;
     } else {
       handoff.hidden = true;
@@ -6107,6 +6335,7 @@ document.addEventListener('DOMContentLoaded', function () {
         '.presenter-pill.muted{color:#a1a1aa;font-weight:600}' +
         '.p-token{display:inline-flex;align-items:center;justify-content:center;min-width:10px;font-size:15px;line-height:1;flex-shrink:0}' +
         '.p-token .p-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}' +
+        '.p-token .p-photo{width:18px;height:18px;border-radius:50%;object-fit:cover;flex-shrink:0}' +
         '#presenter-pill.flash{animation:presenter-flash .9s ease}' +
         '@keyframes presenter-flash{0%{background:#f59e0b;border-color:#f59e0b;color:#1c1917;transform:scale(1.07)}100%{background:#18181b;border-color:#27272a;color:#f4f4f5;transform:scale(1)}}' +
         '#handoff-banner{position:fixed;top:62px;left:50%;transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:10px;padding:9px 18px;border-radius:999px;background:linear-gradient(90deg,#92400e,#d97706);border:1px solid #fbbf24;color:#fff;font-size:14px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.45);pointer-events:none;animation:handoff-pulse 1.5s ease-in-out infinite}' +
@@ -6114,6 +6343,7 @@ document.addEventListener('DOMContentLoaded', function () {
         '#handoff-banner strong{font-weight:800}' +
         '.h-token{display:inline-flex;align-items:center;justify-content:center;min-width:10px;font-size:16px;line-height:1;flex-shrink:0}' +
         '.h-token .p-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;box-shadow:0 0 0 3px rgba(255,255,255,.28)}' +
+        '.h-token .p-photo{width:20px;height:20px;border-radius:50%;object-fit:cover;flex-shrink:0;box-shadow:0 0 0 3px rgba(255,255,255,.28)}' +
         '#handoff-banner .h-arrow{font-size:16px}' +
         '@keyframes handoff-pulse{0%,100%{box-shadow:0 10px 30px rgba(0,0,0,.45),0 0 0 0 rgba(251,191,36,.55)}50%{box-shadow:0 10px 30px rgba(0,0,0,.45),0 0 0 10px rgba(251,191,36,0)}}' +
         '@media(prefers-reduced-motion:reduce){#handoff-banner{animation:none}#presenter-pill.flash{animation:none}}' +
@@ -6850,6 +7080,7 @@ OUTPUT FORMAT
   - NEVER put \`style="height: 100%"\` on \`.stage-card\`, \`.split\`, or \`<svg>\` when another row sits below it! Instead put \`style="flex: 1; min-height: 0;"\` on the main stage wrapper and constrain standalone SVGs (e.g. \`style="max-height: 350px; width: 100%;"\` when a strip sits below, or \`max-height: 440px\` when alone).
   - Place **AT MOST ONE** compact bottom element beneath the main scene (EITHER \`.takeaway\` OR \`.formula-strip\` OR \`.metrics\` — **NEVER** stack \`.takeaway\` and \`.metrics\` on the same slide, and omit bottom strips altogether if \`.split\` already carries the full takeaway!).
   - **\`.metrics\` is STRICTLY for real quantitative numbers** (e.g. \`72,8 mJ/m²\`, \`1000×\`, \`< 256 KB\`, \`99,2%\`). **NEVER** put bare variable symbols or lone units (\`γ\`, \`Δp\`, \`h\`, \`N/m\`) inside \`.metric\`!
+- **HARD 64px SAFE ZONE**: never place anything inside \`section.slide\` below **y = 656** on the 720px canvas. The bottom band is reserved for \`.source\`, the slide counter and the presenter badge; pmaker masks it at render time, so any other content there is invisible in preview, Present and Export.
 - **Place \`<p class="source">...</p>\` OUTSIDE \`</section>\`, directly inside \`<div class="${rootClass}">\`!**
   Putting \`.source\` as a direct child of \`.slide-layout\` (after \`</section>\`) keeps it anchored in the reserved bottom-left 64px band next to the slide counter, immune to \`--slide-fit\` scaling.
 
@@ -6919,6 +7150,7 @@ ${motionRule}
 - At most ONE bottom strip, no variable symbols in \`.metrics\`, no \`height: 100%\` pushing siblings out of \`.body\`, and \`h1\` fits in 1 concise line?
 - SVG arrowheads use \`fill="context-stroke"\`, Build 1 has no half-empty white canvas, all math uses \`\\(...\\)\` / \`\\[...\\]\`, and dynamic slides move cleanly?
 - \`<!-- SPEAKER NOTES: -->\` present, same language, ≤60 words, one line per build, written as a memory aid (not a verbatim script)?
+- No content inside \`section.slide\` below y=656 (the 64px safe band is masked)?
 
 SKELETON:
 <!DOCTYPE html>
