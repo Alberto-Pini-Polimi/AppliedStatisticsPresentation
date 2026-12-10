@@ -1603,7 +1603,7 @@
               class="scrubber-btn pressable" id="pv-first">⏮</button>
             <button onclick="stepPreview(-1)" title="Stato precedente (←)" aria-label="Stato precedente"
               class="scrubber-btn pressable" id="pv-prev">◀</button>
-            <span id="pv-step-label" class="scrubber-readout tabular-nums">Build 1 / 1</span>
+            <span id="pv-step-label" class="scrubber-readout tabular-nums">Transition 1 / 1</span>
             <button onclick="stepPreview(1)" title="Stato successivo (→)" aria-label="Stato successivo"
               class="scrubber-btn pressable" id="pv-next">▶</button>
             <button onclick="stepPreviewTo('last')" title="Ultimo stato (End)" aria-label="Ultimo stato"
@@ -4063,7 +4063,7 @@ ${gs.customCss ? '\n' + gs.customCss : ''}`;
     function renderPreviewToolbar() {
       const total = Math.max(1, previewState.totalBuilds);
       const cur = Math.max(1, Math.min(total, previewState.build));
-      const prefix = previewState.mode === 'build' ? 'Build' : 'Step';
+      const prefix = previewState.mode === 'build' ? 'Transition' : 'Step';
       $('pv-step-label').textContent = previewState.showAll ? `Tutti (${total})` : `${prefix} ${cur} / ${total}`;
       $('pv-first').disabled = previewState.showAll || cur <= 1;
       $('pv-prev').disabled = previewState.showAll || cur <= 1;
@@ -5428,7 +5428,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if(!s || s.type !== 'state') return;
     var b = s.build || 1;
     document.getElementById('slide-counter').textContent = 'Slide ' + (s.index + 1) + ' / ' + s.total;
-    document.getElementById('build-counter').textContent = 'Build ' + b + ' / ' + (s.totalBuilds || 1);
+    document.getElementById('build-counter').textContent = 'Transition ' + b + ' / ' + (s.totalBuilds || 1);
     document.getElementById('slide-title').textContent = s.title || '';
     document.getElementById('next-label').textContent = s.nextTitle ? 'Prossima: ' + s.nextTitle : 'Fine presentazione';
     var notesEl = document.getElementById('notes');
@@ -5479,7 +5479,7 @@ document.addEventListener('DOMContentLoaded', function () {
         '<header>' +
         '<div class="meta">' +
         '<span class="pill" id="slide-counter">Slide — / —</span>' +
-        '<span class="pill" id="build-counter">Build — / —</span>' +
+        '<span class="pill" id="build-counter">Transition — / —</span>' +
         '<span id="slide-title">In attesa della presentazione…</span>' +
         '</div>' +
         '<div class="actions">' +
