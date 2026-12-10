@@ -108,12 +108,16 @@ the published PDF used to check every number on the slides.
 
 ## Presentatori
 
-In pmaker, **Presentatori** (top bar) gestisce il roster: nome e colore, salvati in
-`deck-presenters.json` alla radice del deck. La tendina **Presentatore** nella sidebar assegna
-la slide corrente; **Tutto il capitolo** applica la scelta a tutte le slide della stessa
-cartella. L'assegnazione è scritta dentro ogni slide come `data-presenter="Nome"`, quindi
-sopravvive a rinomine e riordini. La **Vista Relatore** mostra il presentatore della slide
-corrente e un banner ambra quando la slide successiva passa a un'altra persona.
+In pmaker, **Presentatori** (top bar) gestisce il roster: nome, colore e un'icona/emoji opzionale
+(usata al posto del colore quando spuntata). Il roster è salvato in `deck-presenters.json` alla
+radice del deck. La tendina **Presentatore** nella sidebar assegna la slide corrente; **Tutto il
+capitolo** applica la scelta a tutte le slide della stessa cartella. L'assegnazione è scritta
+dentro ogni slide come `data-presenter="Nome"`, quindi sopravvive a rinomine e riordini.
+
+Il dialogo sceglie anche il **badge in basso a sinistra** nella safe zone della slide:
+solo nome (default), nome + colore/icona, oppure solo colore/icona. Il badge compare in
+anteprima, Present ed Export. La **Vista Relatore** mostra il presentatore della slide corrente
+e un banner ambra quando la slide successiva passa a un'altra persona.
 
 ## Design system
 

@@ -935,16 +935,29 @@
       border-radius: 999px;
     }
 
-    /* Presentatori: pallino nella lista, selettore in sidebar, righe del dialogo */
+    /* Presentatori: pallino/icona nella lista, selettore in sidebar, righe del dialogo */
+    .presenter-token {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 12px;
+      height: 12px;
+      flex: 0 0 auto;
+      margin-right: 6px;
+    }
+
     .presenter-dot {
-      display: inline-block;
-      vertical-align: middle;
+      display: block;
       width: 9px;
       height: 9px;
       border-radius: 50%;
-      flex-shrink: 0;
-      margin-right: 6px;
       box-shadow: 0 0 0 2px var(--g-surface);
+    }
+
+    .presenter-icon {
+      display: block;
+      font-size: 12px;
+      line-height: 1;
     }
 
     .presenter-box {
@@ -999,6 +1012,30 @@
     .presenter-row .studio-field {
       flex: 1;
       min-width: 0;
+    }
+
+    .presenter-row .presenter-icon {
+      flex: 0 0 74px;
+      width: 74px;
+      padding: 6px 6px;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .presenter-useicon {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .presenter-useicon input {
+      accent-color: var(--action);
     }
 
     .presenter-row .presenter-remove {
@@ -2080,6 +2117,14 @@
       <div id="presenter-rows" class="col gap-2"></div>
       <button type="button" onclick="addPresenterDraftRow()" class="btn-secondary btn-sm"
         style="align-self:flex-start">+ Aggiungi presentatore</button>
+      <div class="row-between gap-3" style="align-items:center;flex-wrap:wrap;padding-top:6px;border-top:1px solid var(--line)">
+        <label class="studio-label" for="presenter-badge-mode" style="margin:0">Badge in basso a sinistra</label>
+        <select id="presenter-badge-mode" class="studio-field" style="max-width:260px">
+          <option value="name">Solo nome</option>
+          <option value="name-token">Nome + colore/icona</option>
+          <option value="token">Solo colore/icona</option>
+        </select>
+      </div>
       <div class="row gap-2" style="justify-content:flex-end;padding-top:4px">
         <button type="button" onclick="closePresentersDialog()" class="btn-secondary">Annulla</button>
         <button type="submit" class="btn-primary">Salva</button>
@@ -3172,7 +3217,7 @@ ${body || `<div class="slide-layout">
     /* =====================================================================
        PLAYER (usato per Present ed Export): un iframe per slide
        ===================================================================== */
-    function playerMain(slides, start, presenterColors) {
+    function playerMain(slides, start, presenterMeta) {
       var frames = [document.getElementById('f0'), document.getElementById('f1')];
       var active = 0, i = -1, busy = false, pendingIdx = -1;
       var pbar = document.getElementById('pbar');
@@ -3181,7 +3226,7 @@ ${body || `<div class="slide-layout">
       var jumpBuf = '', jumpTimer = null;
       var curState = { build: 1, totalBuilds: 1 };
       var bc = null;
-      presenterColors = presenterColors || {};
+      presenterMeta = presenterMeta || {};
       try { bc = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('pmaker-player') : null; } catch (e) { }
 
       function decodeEntities(s) {
@@ -3192,13 +3237,24 @@ ${body || `<div class="slide-layout">
         var m = String(doc || '').match(/<section\b[^>]*\bdata-presenter\s*=\s*["']([^"']+)["'][^>]*>/i);
         return m ? decodeEntities(m[1]) : '';
       }
+      function presenterMetaOf(name) {
+        if (!name) return null;
+        var m = presenterMeta[name];
+        if (typeof m === 'string') return { color: m, icon: '', useIcon: false };
+        return m || null;
+      }
       function presenterColorOf(name) {
+        var m = presenterMetaOf(name);
+        if (m && m.color) return m.color;
         if (!name) return '#71717a';
-        if (presenterColors[name]) return presenterColors[name];
         var hash = 0;
         for (var k = 0; k < name.length; k++) hash = (hash * 31 + name.charCodeAt(k)) >>> 0;
         var palette = ['#16786e', '#b8563c', '#bd8b36', '#557b91', '#2f6fb0', '#7c3aed', '#0d9488', '#be123c'];
         return palette[hash % palette.length];
+      }
+      function presenterIconOf(name) {
+        var m = presenterMetaOf(name);
+        return m && m.useIcon && m.icon ? m.icon : '';
       }
 
       function stripTags(s) {
@@ -3241,8 +3297,10 @@ ${body || `<div class="slide-layout">
           notes: extractNotes(slides[i]),
           presenter: presenter,
           presenterColor: presenterColorOf(presenter),
+          presenterIcon: presenterIconOf(presenter),
           nextPresenter: nextPresenter,
           nextPresenterColor: presenterColorOf(nextPresenter),
+          nextPresenterIcon: presenterIconOf(nextPresenter),
           html: slides[i],
           nextHtml: i + 1 < slides.length ? slides[i + 1] : ''
         };
@@ -3419,9 +3477,9 @@ ${body || `<div class="slide-layout">
       show(start, false);
     }
 
-    function buildPlayerHTML(docs, start, presenterColors) {
+    function buildPlayerHTML(docs, start, presenterMeta) {
       const data = JSON.stringify(docs).replace(/<\/script/gi, '<\\/script').replace(new RegExp('<' + '!--', 'g'), '<\\!--');
-      const presenters = JSON.stringify(presenterColors || {}).replace(/<\/script/gi, '<\\/script');
+      const presenters = JSON.stringify(presenterMeta || {}).replace(/<\/script/gi, '<\\/script');
       return '<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Presentation</title><style>' +
         'html,body{margin:0;height:100%;overflow:hidden;background:#0e0e0f;color-scheme:dark;font-family:Inter,system-ui,sans-serif}' +
         'iframe{position:absolute;inset:0;border:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .22s ease;background:#fff}' +
@@ -3550,7 +3608,9 @@ ${body || `<div class="slide-layout">
        ===================================================================== */
     const PRESENTERS_FILE = 'deck-presenters.json';
     const PRESENTER_PALETTE = ['#16786e', '#b8563c', '#bd8b36', '#557b91', '#2f6fb0', '#7c3aed', '#0d9488', '#be123c', '#4d7c0f', '#b45309'];
-    let presenterRoster = [];   // [{ name, color }]
+    const PRESENTER_BADGE_MODES = ['name', 'name-token', 'token'];
+    let presenterRoster = [];          // [{ name, color, icon, useIcon }]
+    let presenterBadgeMode = 'name';   // 'name' | 'name-token' | 'token'
 
     function validPresenterColor(color) { return /^#[0-9a-f]{6}$/i.test(String(color || '')); }
 
@@ -3560,9 +3620,18 @@ ${body || `<div class="slide-layout">
       return PRESENTER_PALETTE[hash % PRESENTER_PALETTE.length];
     }
 
+    function presenterEntry(name) {
+      return presenterRoster.find(p => p.name === name) || null;
+    }
+
     function presenterColor(name) {
-      const hit = presenterRoster.find(p => p.name === name);
+      const hit = presenterEntry(name);
       return hit && validPresenterColor(hit.color) ? hit.color : presenterColorFor(name);
+    }
+
+    function presenterIconOf(name) {
+      const hit = presenterEntry(name);
+      return hit && hit.useIcon && hit.icon ? hit.icon : '';
     }
 
     function decodePresenterEntities(value) {
@@ -3603,18 +3672,60 @@ ${body || `<div class="slide-layout">
       return names;
     }
 
-    function presenterColorMap() {
+    /* Token grafico del presentatore: icona/emoji se scelta, altrimenti pallino colore. */
+    function presenterTokenHTML(name) {
+      const icon = presenterIconOf(name);
+      if (icon) return '<span class="presenter-icon" aria-hidden="true">' + escapeHTML(icon) + '</span>';
+      return '<span class="presenter-dot" style="background:' + presenterColor(name) + '" aria-hidden="true"></span>';
+    }
+
+    function presenterMetaMap() {
       const map = {};
-      presenterOptions().forEach(name => { map[name] = presenterColor(name); });
+      presenterOptions().forEach(name => {
+        const entry = presenterEntry(name);
+        const icon = presenterIconOf(name);
+        map[name] = {
+          color: presenterColor(name),
+          icon,
+          useIcon: !!icon,
+          entry: !!entry
+        };
+      });
       return map;
+    }
+
+    /* Badge in basso a sinistra dentro la slide (safe zone), sopra la riga .source. */
+    function presenterBadgeMarkup(name) {
+      if (!name) return '';
+      const icon = presenterIconOf(name);
+      const token = icon
+        ? '<span class="pm-icon">' + escapeHTML(icon) + '</span>'
+        : '<span class="pm-dot" style="background:' + presenterColor(name) + '"></span>';
+      if (presenterBadgeMode === 'token') {
+        return '<div class="pmaker-presenter pm-only-token" aria-hidden="true">' + token + '</div>';
+      }
+      return '<div class="pmaker-presenter" aria-hidden="true">' +
+        (presenterBadgeMode === 'name-token' ? token : '') +
+        '<span class="pm-name">' + escapeHTML(name) + '</span></div>';
+    }
+
+    function presenterBadgeCSS() {
+      return '<style id="pmaker-presenter-badge-style">' +
+        '.pmaker-presenter{position:absolute;left:52px;bottom:30px;z-index:19;display:inline-flex;align-items:center;gap:7px;font-family:var(--font,Inter,"Helvetica Neue",Arial,sans-serif);font-size:12.5px;font-weight:650;letter-spacing:.02em;color:var(--muted,#5b6472);line-height:1.2;white-space:nowrap;pointer-events:none}' +
+        '.pmaker-presenter .pm-dot{width:9px;height:9px;border-radius:50%;flex:0 0 auto;box-shadow:0 0 0 2px rgba(255,255,255,.55)}' +
+        '.pmaker-presenter .pm-icon{font-size:14px;line-height:1;flex:0 0 auto}' +
+        '.pmaker-presenter.pm-only-token{gap:0}' +
+        '</style>';
     }
 
     async function loadPresenterRoster() {
       presenterRoster = [];
+      presenterBadgeMode = 'name';
       if (!dirHandle) return;
       try {
         const fh = await dirHandle.getFileHandle(PRESENTERS_FILE);
         const parsed = JSON.parse(await readFile(fh));
+        if (parsed && PRESENTER_BADGE_MODES.includes(parsed.badge)) presenterBadgeMode = parsed.badge;
         const list = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.presenters) ? parsed.presenters : []);
         const seen = new Set();
         list.forEach((item, index) => {
@@ -3622,7 +3733,9 @@ ${body || `<div class="slide-layout">
           if (!name || seen.has(name.toLowerCase())) return;
           seen.add(name.toLowerCase());
           const color = item && typeof item === 'object' && validPresenterColor(item.color) ? item.color : PRESENTER_PALETTE[index % PRESENTER_PALETTE.length];
-          presenterRoster.push({ name, color });
+          const icon = item && typeof item === 'object' ? String(item.icon || '').trim() : '';
+          const useIcon = !!(item && typeof item === 'object' && item.useIcon && icon);
+          presenterRoster.push({ name, color, icon, useIcon });
         });
       } catch (e) { /* nessun file: roster vuoto, si parte dai nomi già nelle slide */ }
     }
@@ -3630,8 +3743,14 @@ ${body || `<div class="slide-layout">
     function savePresenterRoster() {
       if (!dirHandle) return;
       const payload = JSON.stringify({
-        version: 1,
-        presenters: presenterRoster.map(p => ({ name: p.name, color: p.color }))
+        version: 2,
+        badge: presenterBadgeMode,
+        presenters: presenterRoster.map(p => ({
+          name: p.name,
+          color: p.color,
+          icon: p.icon || '',
+          useIcon: !!(p.useIcon && p.icon)
+        }))
       }, null, 2);
       enqueue(() => writeFile('', PRESENTERS_FILE, payload));
     }
@@ -3665,6 +3784,7 @@ ${body || `<div class="slide-layout">
       scheduleSave(s);
       renderSlideList();
       refreshPresenterUI();
+      updatePreview(true);
       setStatus(clean ? 'Presentatore: ' + clean : 'Presentatore rimosso');
     }
 
@@ -3685,6 +3805,7 @@ ${body || `<div class="slide-layout">
       if (currentChanged) syncCurrentSlideEditor();
       renderSlideList();
       refreshPresenterUI();
+      updatePreview(true);
       setStatus(changed
         ? (clean ? clean + ' → ' : 'Presentatore rimosso da ') + changed + ' slide del capitolo'
         : 'Nessuna modifica nel capitolo');
@@ -3694,12 +3815,17 @@ ${body || `<div class="slide-layout">
     let presenterDraft = [];
 
     function openPresentersDialog() {
-      presenterDraft = presenterRoster.map(p => ({ original: p.name, name: p.name, color: p.color }));
+      presenterDraft = presenterRoster.map(p => ({
+        original: p.name, name: p.name, color: p.color,
+        icon: p.icon || '', useIcon: !!p.useIcon
+      }));
       slidePresenterNames().forEach(name => {
         if (!presenterDraft.some(row => row.original === name)) {
-          presenterDraft.push({ original: name, name, color: presenterColor(name) });
+          presenterDraft.push({ original: name, name, color: presenterColor(name), icon: '', useIcon: false });
         }
       });
+      const badgeSelect = $('presenter-badge-mode');
+      if (badgeSelect) badgeSelect.value = presenterBadgeMode;
       renderPresenterDraft();
       $('presenters-dialog')?.showModal();
     }
@@ -3711,6 +3837,10 @@ ${body || `<div class="slide-layout">
         '<div class="presenter-row" data-idx="' + index + '">' +
           '<input type="color" class="presenter-color" value="' + (validPresenterColor(row.color) ? row.color : '#16786e') + '" title="Colore del presentatore" aria-label="Colore">' +
           '<input type="text" class="studio-field presenter-name" value="' + escapeHTML(row.name || '') + '" placeholder="Nome presentatore" aria-label="Nome presentatore">' +
+          '<input type="text" class="studio-field presenter-icon" value="' + escapeHTML(row.icon || '') + '" placeholder="Icona 🧑" maxlength="16" title="Icona/emoji della persona" aria-label="Icona/emoji">' +
+          '<label class="presenter-useicon" title="Usa l\'icona al posto del colore">' +
+            '<input type="checkbox" class="presenter-icon-toggle" ' + (row.useIcon ? 'checked' : '') + '> icona' +
+          '</label>' +
           '<button type="button" class="btn-icon presenter-remove pressable" title="Rimuovi" aria-label="Rimuovi presentatore" onclick="removePresenterDraftRow(' + index + ')">✕</button>' +
         '</div>'
       ).join('');
@@ -3722,6 +3852,8 @@ ${body || `<div class="slide-layout">
         if (!presenterDraft[index]) return;
         presenterDraft[index].name = row.querySelector('.presenter-name')?.value || '';
         presenterDraft[index].color = row.querySelector('.presenter-color')?.value || presenterDraft[index].color;
+        presenterDraft[index].icon = row.querySelector('.presenter-icon')?.value || '';
+        presenterDraft[index].useIcon = !!row.querySelector('.presenter-icon-toggle')?.checked;
       });
     }
 
@@ -3730,7 +3862,9 @@ ${body || `<div class="slide-layout">
       presenterDraft.push({
         original: '',
         name: '',
-        color: PRESENTER_PALETTE[presenterDraft.length % PRESENTER_PALETTE.length]
+        color: PRESENTER_PALETTE[presenterDraft.length % PRESENTER_PALETTE.length],
+        icon: '',
+        useIcon: false
       });
       renderPresenterDraft();
       const inputs = $('presenter-rows')?.querySelectorAll('.presenter-name') || [];
@@ -3758,7 +3892,13 @@ ${body || `<div class="slide-layout">
           return;
         }
         seen.add(name.toLowerCase());
-        cleaned.push({ name, color: validPresenterColor(row.color) ? row.color : presenterColorFor(name) });
+        const icon = String(row.icon || '').trim();
+        cleaned.push({
+          name,
+          color: validPresenterColor(row.color) ? row.color : presenterColorFor(name),
+          icon,
+          useIcon: !!(row.useIcon && icon)
+        });
       }
       const validNames = new Set(cleaned.map(p => p.name));
       const renames = new Map();
@@ -3778,10 +3918,15 @@ ${body || `<div class="slide-layout">
         if (slide === slides[current]) currentChanged = true;
       });
       presenterRoster = cleaned;
+      const badgeSelect = $('presenter-badge-mode');
+      presenterBadgeMode = badgeSelect && PRESENTER_BADGE_MODES.includes(badgeSelect.value)
+        ? badgeSelect.value
+        : 'name';
       savePresenterRoster();
       if (currentChanged) syncCurrentSlideEditor();
       renderSlideList();
       refreshPresenterUI();
+      updatePreview(true);
       closePresentersDialog();
       setStatus('Presentatori salvati');
     }
@@ -4379,6 +4524,14 @@ ${gs.customCss ? '\n' + gs.customCss : ''}`;
             (m, pre, url, post) => pre + replaceMediaRef(url) + post)
           .replace(/url\(\s*(["']?)([^)"']+)\1\s*\)/gi,
             (m, q, url) => 'url(' + q + replaceMediaRef(url) + q + ')');
+      }
+      /* Badge presentatore nella safe zone in basso a sinistra (preview, Present, Export). */
+      const presenterName = presenterOf(out);
+      if (presenterName) {
+        const badgeCss = presenterBadgeCSS();
+        out = /<\/head>/i.test(out) ? out.replace(/<\/head>/i, badgeCss + '</head>') : badgeCss + out;
+        out = out.replace(/(<div\b[^>]*\bclass\s*=\s*["'][^"']*\bslide-layout\b[^"']*["'][^>]*>)/i,
+          match => match + presenterBadgeMarkup(presenterName));
       }
       return out;
     }
@@ -5337,7 +5490,7 @@ ${slideHtml}
           ? `<span class="chapter-tag" title="${escapeHTML(label)}">${escapeHTML(label)}</span>`
           : '';
         const presenterDot = presenter
-          ? `<span class="presenter-dot" style="background:${presenterColor(presenter)}" title="${escapeHTML('Presentatore: ' + presenter)}" aria-label="${escapeHTML('Presentatore: ' + presenter)}"></span>`
+          ? `<span class="presenter-token" title="${escapeHTML('Presentatore: ' + presenter)}" aria-label="${escapeHTML('Presentatore: ' + presenter)}">${presenterTokenHTML(presenter)}</span>`
           : '';
         const li = document.createElement('li');
         li.className = 'slide-item group flex items-center justify-between ' + (index === current ? 'active' : '');
@@ -5853,19 +6006,31 @@ document.addEventListener('DOMContentLoaded', function () {
   }
   window.addEventListener('resize', fitAll);
   requestAnimationFrame(fitAll);
+  function paintToken(el, icon, color, baseClass){
+    if(!el) return;
+    el.textContent = '';
+    if(icon){
+      el.textContent = icon;
+      el.className = baseClass + ' has-icon';
+    } else {
+      var dot = document.createElement('span');
+      dot.className = 'p-dot';
+      dot.style.background = color || '#71717a';
+      el.appendChild(dot);
+      el.className = baseClass;
+    }
+  }
   function updatePresenterUI(s){
     var name = String(s.presenter || '').trim();
     var pill = document.getElementById('presenter-pill');
     var label = document.getElementById('presenter-name');
-    var dot = document.getElementById('presenter-dot');
+    paintToken(document.getElementById('presenter-token'), s.presenterIcon || '', s.presenterColor, 'p-token');
     if(name){
       pill.classList.remove('muted');
       label.textContent = name;
-      dot.style.background = s.presenterColor || '#71717a';
     } else {
       pill.classList.add('muted');
       label.textContent = 'Non assegnato';
-      dot.style.background = '#71717a';
     }
     if(name && lastPresenter && name !== lastPresenter){
       pill.classList.remove('flash');
@@ -5878,7 +6043,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if(nextName && nextName !== name){
       document.getElementById('handoff-from').textContent = name || 'nessuno';
       document.getElementById('handoff-to').textContent = nextName;
-      document.getElementById('handoff-dot').style.background = s.nextPresenterColor || '#fbbf24';
+      paintToken(document.getElementById('handoff-token'), s.nextPresenterIcon || '', s.nextPresenterColor, 'h-token');
       handoff.hidden = false;
     } else {
       handoff.hidden = true;
@@ -5940,13 +6105,15 @@ document.addEventListener('DOMContentLoaded', function () {
         '.pill{background:#18181b;border:1px solid #27272a;padding:4px 10px;border-radius:999px;font-variant-numeric:tabular-nums;white-space:nowrap;flex-shrink:0}' +
         '.presenter-pill{display:inline-flex;align-items:center;gap:7px;font-weight:700;font-size:13px}' +
         '.presenter-pill.muted{color:#a1a1aa;font-weight:600}' +
-        '.presenter-pill .p-dot{width:9px;height:9px;border-radius:50%;background:#71717a;flex-shrink:0}' +
+        '.p-token{display:inline-flex;align-items:center;justify-content:center;min-width:10px;font-size:15px;line-height:1;flex-shrink:0}' +
+        '.p-token .p-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}' +
         '#presenter-pill.flash{animation:presenter-flash .9s ease}' +
         '@keyframes presenter-flash{0%{background:#f59e0b;border-color:#f59e0b;color:#1c1917;transform:scale(1.07)}100%{background:#18181b;border-color:#27272a;color:#f4f4f5;transform:scale(1)}}' +
         '#handoff-banner{position:fixed;top:62px;left:50%;transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:10px;padding:9px 18px;border-radius:999px;background:linear-gradient(90deg,#92400e,#d97706);border:1px solid #fbbf24;color:#fff;font-size:14px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.45);pointer-events:none;animation:handoff-pulse 1.5s ease-in-out infinite}' +
         '#handoff-banner[hidden]{display:none}' +
         '#handoff-banner strong{font-weight:800}' +
-        '#handoff-banner .h-dot{width:10px;height:10px;border-radius:50%;background:#fbbf24;flex-shrink:0;box-shadow:0 0 0 3px rgba(255,255,255,.28)}' +
+        '.h-token{display:inline-flex;align-items:center;justify-content:center;min-width:10px;font-size:16px;line-height:1;flex-shrink:0}' +
+        '.h-token .p-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;box-shadow:0 0 0 3px rgba(255,255,255,.28)}' +
         '#handoff-banner .h-arrow{font-size:16px}' +
         '@keyframes handoff-pulse{0%,100%{box-shadow:0 10px 30px rgba(0,0,0,.45),0 0 0 0 rgba(251,191,36,.55)}50%{box-shadow:0 10px 30px rgba(0,0,0,.45),0 0 0 10px rgba(251,191,36,0)}}' +
         '@media(prefers-reduced-motion:reduce){#handoff-banner{animation:none}#presenter-pill.flash{animation:none}}' +
@@ -5966,12 +6133,12 @@ document.addEventListener('DOMContentLoaded', function () {
         '#notes{flex:1;min-height:0;overflow:auto;font-size:15px;line-height:1.6;color:#e4e4e7;white-space:pre-wrap}' +
         '.empty{color:#71717a;font-style:italic}' +
         '</style></head><body>' +
-        '<div id="handoff-banner" hidden><span class="h-dot" id="handoff-dot"></span><span>Cambio presentatore: <strong id="handoff-from">—</strong> <span class="h-arrow">→</span> <strong id="handoff-to">—</strong> alla prossima slide</span></div>' +
+        '<div id="handoff-banner" hidden><span class="h-token" id="handoff-token"></span><span>Cambio presentatore: <strong id="handoff-from">—</strong> <span class="h-arrow">→</span> <strong id="handoff-to">—</strong> alla prossima slide</span></div>' +
         '<header>' +
         '<div class="meta">' +
         '<span class="pill" id="slide-counter">Slide — / —</span>' +
         '<span class="pill" id="build-counter">Transition — / —</span>' +
-        '<span class="pill presenter-pill muted" id="presenter-pill"><span class="p-dot" id="presenter-dot"></span><span id="presenter-name">Non assegnato</span></span>' +
+        '<span class="pill presenter-pill muted" id="presenter-pill"><span class="p-token" id="presenter-token"></span><span id="presenter-name">Non assegnato</span></span>' +
         '<span id="slide-title">In attesa della presentazione…</span>' +
         '</div>' +
         '<div class="actions">' +
@@ -6021,7 +6188,7 @@ document.addEventListener('DOMContentLoaded', function () {
       const docs = slides.map(s => inlineAssets(s.html, s.path));
       const frame = $('presentation-frame');
       frame.onload = () => frame.contentWindow.focus();
-      frame.srcdoc = buildPlayerHTML(docs, Math.max(current, 0), presenterColorMap());
+      frame.srcdoc = buildPlayerHTML(docs, Math.max(current, 0), presenterMetaMap());
       $('presentation-overlay').style.display = 'block';
     }
     function stopPresentation() {
@@ -6324,7 +6491,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     function downloadPresentationHTML(docs, baseName = 'presentation') {
-      downloadExport(new Blob([buildPlayerHTML(docs, 0, presenterColorMap())], { type: 'text/html' }), baseName + '.html');
+      downloadExport(new Blob([buildPlayerHTML(docs, 0, presenterMetaMap())], { type: 'text/html' }), baseName + '.html');
     }
 
     function loadExportLibrary(path, globalName) {
