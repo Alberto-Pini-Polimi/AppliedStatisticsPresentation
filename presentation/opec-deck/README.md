@@ -7,7 +7,7 @@ Open `presentation/pmaker.html` in Chrome/Edge/Brave, choose **Open folder** and
 head skeleton and canvas budget when adding a slide. `../paper-text.txt` is a plain-text extract of
 the published PDF used to check every number on the slides.
 
-## Slide order (34 slides; re-time the plan's 47:30 target)
+## Slide order (35 slides; re-time the plan's 47:30 target)
 
 ### Opening
 
@@ -32,7 +32,7 @@ the published PDF used to check every number on the slides.
 |---:|---|---|---|
 | 8 | `02-why-opec/01-opec-in-energy-system.html` | What OPEC is: intergovernmental coordination of oil supply | Alberto |
 | 9 | `02-why-opec/02-why-this-case.html` | High climate stakes, extreme diversity across members | Alberto |
-| 10 | `02-why-opec/03-opec-specific-perspective.html` | Panel analysis: space meets time, four decades of dynamics | Alberto |
+| 10 | `02-why-opec/03-opec-specific-perspective.html` | Panel analysis: space meets time — advantages over cross-sectional &amp; long-term studies alone | Alberto |
 
 ### 3. Literature review and research gap — Mattia
 
@@ -62,7 +62,7 @@ the published PDF used to check every number on the slides.
 | 22 | `05-results-discussion/02-correlations.html` | Energy is the strongest correlation (Table 3) | Ali |
 | 23 | `05-results-discussion/03-unit-root.html` | FDI is stationary, the rest are not (Table 4) | Ali |
 | 24 | `05-results-discussion/04-cointegration.html` | One long-run relationship exists (Table 5) | Ali |
-| 25 | `05-results-discussion/05-short-run.html` | Four drivers enter the short-run model, all n.s. at 10%; the two significant dynamics: ΔGHG(−1) −0.095 and ECT −0.0307 (build) | Ali |
+| 25 | `05-results-discussion/05-short-run.html` | In the short run, the drivers just spin: Table 6 values (+0.0069, +0.5954, −0.9423, +0.0169 n.s.; ΔGHG(−1) −0.095**, ECT −0.0307**) | Ali |
 | 26 | `05-results-discussion/06-long-run.html` | Every Table 7 coefficient in numbers: +7.467 (1%), +0.1105 (5%), −0.3667 (1%), FDI −0.4191 n.s. — bars to scale | Ali |
 | 27 | `05-results-discussion/07-short-vs-long-run.html` | Short-run noise panel vs labeled long-run curves, bridged by the ECT (≈3% per year) | Ali |
 
@@ -87,6 +87,7 @@ the published PDF used to check every number on the slides.
 | 32 | `08-limitations-summary/01-limitations.html` | What the design cannot settle + causality caveat | Ali |
 | 33 | `08-limitations-summary/02-future-research.html` | Where the next study starts | Ali |
 | 34 | `08-limitations-summary/03-final-recap.html` | The whole study in one slide (30-second close) | Ali |
+| 35 | `08-limitations-summary/04-conclusion.html` | Conclusion, Q&amp;A, and final synthesis | all |
 
 ## Design system
 

@@ -1,411 +1,250 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Short-run dynamics — Table 6</title>
+<title>In the short run, the drivers just spin</title>
 <link rel="stylesheet" href="slideui.css">
 <script src="slideui.js" defer></script>
-
-<style>
-:root{
+<style>:root{
   --bg:#ffffff; --fg:#11151b; --muted:#5b6472; --line:#e2e6ec;
-  --accent:#16786e; --accent2:#b8563c;
+  --accent:#16786e; --accent2:#b8563c; --gold:#bd8b36; --blue:#557b91;
   --card:#f5f8fb; --cardline:#dce2ea;
-  --gold:#bd8b36; --blue:#557b91;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
   --font:"Inter","Helvetica Neue",Helvetica,Arial,sans-serif;
 }
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:#f1f5f9}
-.slide-layout{
-  position:absolute;left:50%;top:50%;width:1280px;height:720px;
-  transform:translate(-50%,-50%) scale(var(--slide-scale,1));
-  transform-origin:center;overflow:hidden;background:var(--bg);
-  color:var(--fg);font-family:var(--font);
-  -webkit-font-smoothing:antialiased
-}
-.slide{
-  width:100%;height:100%;
-  padding:34px 52px 54px;
-  display:flex;flex-direction:column
-}
-.kicker{
-  font-size:14px;letter-spacing:.14em;text-transform:uppercase;
-  color:var(--muted);font-weight:650;margin:0 0 10px;
-  animation:ui-rise .55s cubic-bezier(.22,.61,.36,1) .04s both
-}
-h1{
-  font-size:49px;line-height:1.07;letter-spacing:-.02em;
-  font-weight:760;margin:0 0 12px;
-  animation:ui-rise .7s cubic-bezier(.22,.61,.36,1) .1s both
-}
-.lead{
-  font-size:21px;line-height:1.35;color:var(--muted);
-  margin:0 0 17px;max-width:1050px;
-  animation:ui-rise .7s cubic-bezier(.22,.61,.36,1) .18s both
-}
+.slide-layout{position:absolute;left:50%;top:50%;width:1280px;height:720px;
+  transform:translate(-50%,-50%) scale(var(--slide-scale,1));transform-origin:center;
+  overflow:hidden;background:var(--bg);color:var(--fg);font-family:var(--font);
+  -webkit-font-smoothing:antialiased}
+.slide{width:100%;height:100%;padding:34px 52px 54px;display:flex;flex-direction:column}
+.kicker{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+  font-weight:650;margin:0 0 10px;animation:ui-rise .55s cubic-bezier(.22,.61,.36,1) .04s both}
+h1{font-size:50px;line-height:1.07;letter-spacing:-.02em;font-weight:760;margin:0 0 12px;
+  animation:ui-rise .7s cubic-bezier(.22,.61,.36,1) .1s both}
+.lead{font-size:23px;line-height:1.35;color:var(--muted);margin:0 0 14px;max-width:1060px;
+  animation:ui-rise .7s cubic-bezier(.22,.61,.36,1) .18s both}
 .body{flex:1;min-height:0;display:flex;flex-direction:column}
-.source{
-  position:absolute;left:52px;right:52px;bottom:12px;
-  font-size:12.5px;color:var(--muted);line-height:1.3;
-  animation:ui-rise .55s ease .8s both
-}
-.build [data-step]{
-  opacity:0;transform:translateY(14px);
-  transition:opacity .55s cubic-bezier(.22,.61,.36,1),
-  transform .55s cubic-bezier(.22,.61,.36,1)
-}
+.source{position:absolute;left:52px;right:118px;bottom:12px;font-size:12.5px;color:var(--muted);
+  line-height:1.3;animation:ui-rise .55s ease .8s both}
+.build [data-step]{opacity:0;transform:translateY(14px);
+  transition:opacity .55s cubic-bezier(.22,.61,.36,1),transform .55s cubic-bezier(.22,.61,.36,1)}
 .build [data-step].step-visible{opacity:1;transform:none}
-html.show-all .build [data-step]{
-  opacity:1!important;transform:none!important;transition:none!important
-}
+html.show-all .build [data-step]{opacity:1!important;transform:none!important;transition:none!important}
 html.show-all .step-hidden{visibility:visible!important;opacity:1!important}
-
-@keyframes ui-rise{
-  from{opacity:0;transform:translateY(16px)}
-  to{opacity:1;transform:none}
-}
-@keyframes ui-pop{
-  from{opacity:0;transform:scale(.55)}
-  to{opacity:1;transform:scale(1)}
-}
-@keyframes ui-draw{to{stroke-dashoffset:0}}
-
+@keyframes ui-rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes fdin{from{opacity:0}to{opacity:1}}
+@keyframes cw{to{transform:rotate(360deg)}}
+@keyframes ccw{to{transform:rotate(-360deg)}}
 @media(prefers-reduced-motion:reduce){
   .kicker,h1,.lead,.source{animation:none!important}
   .build [data-step]{transition:none!important}
 }
-
-/* ---- SLIDE-SPECIFIC CSS ---- */
-
-.scene{
-  display:block;width:100%;height:auto;
-  max-height:420px;overflow:visible
+/* ---- slide-specific ---- */
+.stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+.scene{width:100%;max-width:1160px;height:auto;max-height:426px;display:block;overflow:visible}
+.spin{transform-box:fill-box;transform-origin:center}
+.g18{animation:cw 18s linear infinite}
+.g12{animation:ccw 12s linear infinite}
+.gs{animation:cw 3.2s linear infinite}
+.scene .fade{opacity:0}
+.scene g[data-step].step-visible .fade{animation:fdin .45s ease both;
+  animation-delay:calc(var(--d,0s) + var(--fd,0s))}
+html.show-all .scene .fade{opacity:1!important;animation:none!important}
+@media(prefers-reduced-motion:reduce){
+  .g18,.g12,.gs{animation:none!important}
+  .scene .fade{opacity:1!important;animation:none!important}
 }
-.scene text{font-family:Inter,"Helvetica Neue",Arial,sans-serif}
-
-.scene .draw{
-  stroke-dasharray:1;
-  stroke-dashoffset:1
-}
-.scene .step-visible .draw{
-  animation:ui-draw 1.15s cubic-bezier(.22,.61,.36,1) forwards
-}
-.scene .step-visible .draw.slow{animation-duration:1.65s}
-
-.scene .step-visible .pop{
-  transform-box:fill-box;
-  transform-origin:center;
-  animation:ui-pop .5s cubic-bezier(.22,.61,.36,1) both
-}
-.scene .step-visible .number{
-  animation:ui-rise .65s cubic-bezier(.22,.61,.36,1) both
-}
-.scene .step-visible .number.delay{animation-delay:.2s}
-.scene .step-visible .number.delay2{animation-delay:.4s}
-
-.scene .muted-node{
-  fill:#f0f2f4;
-  stroke:#cbd2d8
-}
-.scene .muted-text{fill:#89949e}
-.scene .muted-line{stroke:#cbd2d8}
-.scene .green-text{fill:var(--accent)}
-.scene .coral-text{fill:var(--accent2)}
-
 </style>
-
 <script>
-if(window.__SLIDEUI&&window.__SLIDEUI.showAll)
-  document.documentElement.classList.add("show-all");
+  if (window.__SLIDEUI && window.__SLIDEUI.showAll) document.documentElement.classList.add("show-all");
 </script>
 </head>
-
 <body>
-
 <!-- SPEAKER NOTES:
-Start with the four short-run drivers: FDI, energy consumption, GDP per capita and trade. None of their differenced coefficients is significant at the 10% level, so we cannot identify a statistically significant immediate effect. The significant short-run terms are the lagged change in emissions, −0.095, and the error-correction term, −0.0307. The latter indicates that approximately 3.07% of the previous disequilibrium is corrected each year. Emphasise that short-run insignificance does not contradict the long-run relationships.
+Short run, Table 6 (ARDL 3,1,1,1). Two things act: the lagged change in emissions D(GHG)(−1) = −0.095 (SE 0.0476, t = −1.9959, significant at 5%) — while lag 2 D(GHG)(−2) = −0.0333 is insignificant — and the error-correction term ECT(−1) = −0.0307 (SE 0.0152, t = −2.2199, significant at 5%), meaning about 3.07% of any gap closes each year, so decades to adjust. All four differenced drivers freewheel without catching at the 10% level: D(FDI) = +0.0069 (t = 0.17), D(EC) = +0.5954 (t = 0.77), D(lnGDPG) = −0.9423 (t = −0.92), and D(TRADE) = +0.0169 (t = 0.68). Do not say the model is empty — yesterday's emissions turn the wheel, and the slow spring pulls back toward the long-run path.
 -->
+<div class="slide-layout"><section class="slide build" data-steps="4">
+  <p class="kicker">05 / Results and discussion - Ali</p>
+  <h1>In the short run, the drivers just spin.</h1>
+  <p class="lead">Their gears never catch the wheel &mdash; yesterday&rsquo;s emissions turn it, with a slow spring pulling back to the path.</p>
 
-<div class="slide-layout">
-<section class="slide build" data-steps="5">
+  <div class="body">
+    <div class="stage">
+      <svg class="scene" viewBox="0 0 1160 416" role="img"
+           aria-label="A big emissions gear turned by a meshed gear of yesterday's emissions (-0.095**); four driver gears (FDI +0.0069, Energy +0.5954, Growth -0.9423, Trade +0.0169, all n.s. at 10%) spin close by without catching; a slow spring (ECT -0.0307**) pulls toward the long-run path at ~3.07% per year.">
 
-<p class="kicker">05 / Results and discussion — Ali</p>
+        <!-- STEP 1: WHAT TURNS THE WHEEL (GHG(t) meshed with D(GHG)(-1) = -0.095**) -->
+        <g data-step="1" font-family="Inter, Helvetica, Arial, sans-serif">
+          <!-- Big gear: GHG this year -->
+          <g class="spin g18">
+            <circle cx="380" cy="195" r="88" fill="none" stroke="#16786e" stroke-width="12" stroke-dasharray="17.5 13"/>
+            <circle cx="380" cy="195" r="78" fill="#eaf5f1" stroke="#bcd9d2" stroke-width="2"/>
+            <line x1="422" y1="210" x2="450" y2="220" stroke="#9dc4bc" stroke-width="4.5" stroke-linecap="round"/>
+            <line x1="346" y1="224" x2="323" y2="243" stroke="#9dc4bc" stroke-width="4.5" stroke-linecap="round"/>
+            <line x1="373" y1="151" x2="367" y2="121" stroke="#9dc4bc" stroke-width="4.5" stroke-linecap="round"/>
+            <circle cx="380" cy="195" r="10" fill="#16786e"/>
+          </g>
+          <text x="380" y="183" text-anchor="middle" font-size="21" font-weight="800" fill="#11151b">&Delta;GHG</text>
+          <text x="380" y="216" text-anchor="middle" font-size="12.5" font-weight="600" fill="#5b6472">this year</text>
 
-<h1>Short-run effects are weak. Adjustment continues.</h1>
+          <!-- Meshed gear: GHG last year -->
+          <g class="spin g12">
+            <circle cx="248" cy="108" r="58" fill="none" stroke="#16786e" stroke-width="11" stroke-dasharray="16 12.2"/>
+            <circle cx="248" cy="108" r="49" fill="#eaf5f1" stroke="#bcd9d2" stroke-width="2"/>
+            <line x1="248" y1="135" x2="248" y2="149" stroke="#9dc4bc" stroke-width="4" stroke-linecap="round"/>
+            <line x1="248" y1="81" x2="248" y2="67" stroke="#9dc4bc" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="248" cy="108" r="7" fill="#16786e"/>
+          </g>
+          <text x="248" y="99" text-anchor="middle" font-size="13.5" font-weight="800" fill="#11151b">&Delta;GHG(&minus;1)</text>
+          <text x="248" y="125" text-anchor="middle" font-size="12.5" font-weight="750" fill="#16786e">turns wheel</text>
 
-<p class="lead">
-Table 6 distinguishes the four insignificant short-run drivers from the two significant adjustment mechanisms.
-</p>
+          <!-- Left callout card for D(GHG)(-1) & D(GHG)(-2) -->
+          <g class="fade">
+            <line x1="172" y1="108" x2="188" y2="108" stroke="#16786e" stroke-width="2" stroke-dasharray="3 3"/>
+            <rect x="10" y="34" width="162" height="156" rx="11" fill="#f3f9f7" stroke="#b9dcd4" stroke-width="1.5"/>
+            <rect x="10" y="34" width="162" height="4" rx="2" fill="#16786e"/>
+            <text x="24" y="57" font-size="11" font-weight="800" letter-spacing="1" fill="#16786e">01 &middot; INERTIA</text>
+            <text x="24" y="93" font-size="30" font-weight="830" letter-spacing="-1" fill="#16786e">&minus;0.095**</text>
+            <text x="24" y="114" font-size="13" font-weight="750" fill="#11151b">D(GHG)(&minus;1)</text>
+            <text x="24" y="132" font-size="12.5" fill="#5b6472">p &lt; 0.05 &middot; t = &minus;2.00</text>
+            <text x="24" y="150" font-size="12.5" fill="#5b6472">SE 0.0476</text>
+            <text x="24" y="174" font-size="12.5" font-weight="650" fill="#16786e">Partly offsets lag 1</text>
 
-<div class="body">
+            <rect x="10" y="200" width="162" height="42" rx="8" fill="#f5f8fb" stroke="#dce2ea" stroke-width="1.2"/>
+            <text x="22" y="218" font-size="12.5" font-weight="720" fill="#5b6472">D(GHG)(&minus;2): &minus;0.0333</text>
+            <text x="22" y="234" font-size="12.5" fill="#8b96a3">n.s. (SE 0.0666, t = &minus;0.50)</text>
+          </g>
+        </g>
 
-<svg class="scene" viewBox="0 0 1176 420"
-     role="img"
-     aria-label="Short-run ARDL results. Four differenced economic drivers are insignificant at 10 percent. Lagged emissions change is minus 0.095 and significant at 5 percent. The error correction term is minus 0.0307 and significant at 5 percent.">
+        <!-- RIGHT COLUMN HEADER -->
+        <g data-step="2" font-family="Inter, Helvetica, Arial, sans-serif">
+          <text class="fade" x="612" y="22" font-size="12.5" font-weight="800" letter-spacing="1.2" fill="#5b6472">
+            02 &middot; FOUR DIFFERENCED DRIVERS &mdash; ALL N.S. AT 10% (TABLE 6)
+          </text>
 
-<defs>
-  <marker id="arrow-teal" markerWidth="8" markerHeight="8"
-          refX="6" refY="3" orient="auto">
-    <path d="M0 0 L6 3 L0 6" fill="none"
-          stroke="#16786e" stroke-width="1.2"/>
-  </marker>
-  <marker id="arrow-coral" markerWidth="8" markerHeight="8"
-          refX="6" refY="3" orient="auto">
-    <path d="M0 0 L6 3 L0 6" fill="none"
-          stroke="#b8563c" stroke-width="1.2"/>
-  </marker>
-</defs>
+          <!-- Gear 1: FDI -->
+          <g class="spin gs">
+            <circle cx="484" cy="72" r="26" fill="none" stroke="#9aa6b2" stroke-width="7" stroke-dasharray="11.5 9.2"/>
+            <circle cx="484" cy="72" r="21" fill="#f5f7f9" stroke="#d5dde6" stroke-width="1.8"/>
+            <line x1="484" y1="81" x2="484" y2="91" stroke="#c3cdd6" stroke-width="3.5"/>
+            <circle cx="484" cy="72" r="4" fill="#7d8996"/>
+          </g>
+          <g class="fade">
+            <circle cx="453" cy="109" r="9.5" fill="#fff" stroke="#b6c1cc" stroke-width="2"/>
+            <line x1="448" y1="114" x2="458" y2="104" stroke="#b6c1cc" stroke-width="2"/>
+            <line x1="518" y1="72" x2="612" y2="72" stroke="#cbd2d8" stroke-width="1.6" stroke-dasharray="4 4"/>
+            <rect x="612" y="42" width="534" height="58" rx="10" fill="#f8fafc" stroke="#dce2ea" stroke-width="1.4"/>
+            <rect x="612" y="42" width="5" height="58" rx="2.5" fill="#16786e" opacity=".45"/>
+            <text x="632" y="67" font-size="16" font-weight="780" fill="#11151b">D(FDI)</text>
+            <text x="632" y="86" font-size="12.5" fill="#5b6472">Foreign direct investment</text>
+            <text x="1012" y="76" text-anchor="end" font-size="23" font-weight="800" fill="#5b6472">+0.0069</text>
+            <rect x="1032" y="54" width="98" height="32" rx="16" fill="#eef2f6"/>
+            <text x="1081" y="69" text-anchor="middle" font-size="12.5" font-weight="800" fill="#5b6472">n.s.</text>
+            <text x="1081" y="83" text-anchor="middle" font-size="11.5" fill="#7c8794">t = 0.17</text>
+          </g>
 
-<!-- COLUMN LABELS -->
-<g fill="#75808a" font-size="12.5" font-weight="800"
-   letter-spacing="1.5">
-  <text x="20" y="24">ECONOMIC DRIVERS</text>
-  <text x="465" y="24">SHORT-RUN MODEL</text>
-  <text x="810" y="24">SIGNIFICANT DYNAMICS</text>
-</g>
+          <!-- Gear 2: Energy use -->
+          <g class="spin gs">
+            <circle cx="520" cy="152" r="26" fill="none" stroke="#9aa6b2" stroke-width="7" stroke-dasharray="11.5 9.2"/>
+            <circle cx="520" cy="152" r="21" fill="#f5f7f9" stroke="#d5dde6" stroke-width="1.8"/>
+            <line x1="520" y1="161" x2="520" y2="171" stroke="#c3cdd6" stroke-width="3.5"/>
+            <circle cx="520" cy="152" r="4" fill="#7d8996"/>
+          </g>
+          <g class="fade" style="--fd:.12s">
+            <circle cx="481" cy="164" r="9.5" fill="#fff" stroke="#b6c1cc" stroke-width="2"/>
+            <line x1="476" y1="169" x2="486" y2="159" stroke="#b6c1cc" stroke-width="2"/>
+            <line x1="554" y1="152" x2="612" y2="152" stroke="#cbd2d8" stroke-width="1.6" stroke-dasharray="4 4"/>
+            <rect x="612" y="122" width="534" height="58" rx="10" fill="#f8fafc" stroke="#dce2ea" stroke-width="1.4"/>
+            <rect x="612" y="122" width="5" height="58" rx="2.5" fill="#b8563c" opacity=".45"/>
+            <text x="632" y="147" font-size="16" font-weight="780" fill="#11151b">D(EC)</text>
+            <text x="632" y="166" font-size="12.5" fill="#5b6472">Energy consumption</text>
+            <text x="1012" y="156" text-anchor="end" font-size="23" font-weight="800" fill="#5b6472">+0.5954</text>
+            <rect x="1032" y="134" width="98" height="32" rx="16" fill="#eef2f6"/>
+            <text x="1081" y="149" text-anchor="middle" font-size="12.5" font-weight="800" fill="#5b6472">n.s.</text>
+            <text x="1081" y="163" text-anchor="middle" font-size="11.5" fill="#7c8794">t = 0.77</text>
+          </g>
+        </g>
 
-<line x1="20" y1="39" x2="1156" y2="39"
-      stroke="#e2e6ec" stroke-width="1.2"/>
+        <!-- STEP 3: GROWTH & TRADE GEARS + VALUE ROWS -->
+        <g data-step="3" font-family="Inter, Helvetica, Arial, sans-serif">
+          <!-- Gear 3: Growth -->
+          <g class="spin gs">
+            <circle cx="520" cy="238" r="26" fill="none" stroke="#9aa6b2" stroke-width="7" stroke-dasharray="11.5 9.2"/>
+            <circle cx="520" cy="238" r="21" fill="#f5f7f9" stroke="#d5dde6" stroke-width="1.8"/>
+            <line x1="520" y1="247" x2="520" y2="257" stroke="#c3cdd6" stroke-width="3.5"/>
+            <circle cx="520" cy="238" r="4" fill="#7d8996"/>
+          </g>
+          <g class="fade">
+            <circle cx="481" cy="226" r="9.5" fill="#fff" stroke="#b6c1cc" stroke-width="2"/>
+            <line x1="476" y1="231" x2="486" y2="221" stroke="#b6c1cc" stroke-width="2"/>
+            <line x1="554" y1="238" x2="612" y2="238" stroke="#cbd2d8" stroke-width="1.6" stroke-dasharray="4 4"/>
+            <rect x="612" y="208" width="534" height="58" rx="10" fill="#f8fafc" stroke="#dce2ea" stroke-width="1.4"/>
+            <rect x="612" y="208" width="5" height="58" rx="2.5" fill="#bd8b36" opacity=".55"/>
+            <text x="632" y="233" font-size="16" font-weight="780" fill="#11151b">D(lnGDPG)</text>
+            <text x="632" y="252" font-size="12.5" fill="#5b6472">Logged GDP per capita</text>
+            <text x="1012" y="242" text-anchor="end" font-size="23" font-weight="800" fill="#5b6472">&minus;0.9423</text>
+            <rect x="1032" y="220" width="98" height="32" rx="16" fill="#eef2f6"/>
+            <text x="1081" y="235" text-anchor="middle" font-size="12.5" font-weight="800" fill="#5b6472">n.s.</text>
+            <text x="1081" y="249" text-anchor="middle" font-size="11.5" fill="#7c8794">t = &minus;0.92</text>
+          </g>
 
-<!-- STEP 1: FOUR DRIVERS ENTER -->
-<g data-step="1">
+          <!-- Gear 4: Trade -->
+          <g class="spin gs">
+            <circle cx="484" cy="318" r="26" fill="none" stroke="#9aa6b2" stroke-width="7" stroke-dasharray="11.5 9.2"/>
+            <circle cx="484" cy="318" r="21" fill="#f5f7f9" stroke="#d5dde6" stroke-width="1.8"/>
+            <line x1="484" y1="327" x2="484" y2="337" stroke="#c3cdd6" stroke-width="3.5"/>
+            <circle cx="484" cy="318" r="4" fill="#7d8996"/>
+          </g>
+          <g class="fade" style="--fd:.12s">
+            <circle cx="453" cy="281" r="9.5" fill="#fff" stroke="#b6c1cc" stroke-width="2"/>
+            <line x1="448" y1="286" x2="458" y2="276" stroke="#b6c1cc" stroke-width="2"/>
+            <line x1="518" y1="318" x2="612" y2="318" stroke="#cbd2d8" stroke-width="1.6" stroke-dasharray="4 4"/>
+            <rect x="612" y="288" width="534" height="58" rx="10" fill="#f8fafc" stroke="#dce2ea" stroke-width="1.4"/>
+            <rect x="612" y="288" width="5" height="58" rx="2.5" fill="#557b91" opacity=".55"/>
+            <text x="632" y="313" font-size="16" font-weight="780" fill="#11151b">D(TRADE)</text>
+            <text x="632" y="332" font-size="12.5" fill="#5b6472">Trade openness (% of GDP)</text>
+            <text x="1012" y="322" text-anchor="end" font-size="23" font-weight="800" fill="#5b6472">+0.0169</text>
+            <rect x="1032" y="300" width="98" height="32" rx="16" fill="#eef2f6"/>
+            <text x="1081" y="315" text-anchor="middle" font-size="12.5" font-weight="800" fill="#5b6472">n.s.</text>
+            <text x="1081" y="329" text-anchor="middle" font-size="11.5" fill="#7c8794">t = 0.68</text>
+          </g>
 
-  <!-- FDI -->
-  <g class="pop">
-    <rect x="20" y="65" width="245" height="55" rx="8"
-          fill="#ffffff" stroke="#16786e" stroke-width="1.5"/>
-    <rect x="20" y="65" width="4" height="55" rx="2"
-          fill="#16786e"/>
-    <text x="42" y="89" font-size="16" font-weight="750"
-          fill="#11151b">FDI</text>
-    <text x="42" y="107" font-size="12.5"
-          fill="#75808a">Foreign direct investment</text>
-  </g>
+          <text class="fade" style="--fd:.22s" x="612" y="370" font-size="13" font-style="italic" fill="#7c8794">
+            They spin &mdash; all |t| &lt; 1, so none catches the emissions wheel within one year.
+          </text>
+        </g>
 
-  <!-- Energy -->
-  <g class="pop">
-    <rect x="20" y="133" width="245" height="55" rx="8"
-          fill="#ffffff" stroke="#d97952" stroke-width="1.5"/>
-    <rect x="20" y="133" width="4" height="55" rx="2"
-          fill="#d97952"/>
-    <text x="42" y="157" font-size="16" font-weight="750"
-          fill="#11151b">EC</text>
-    <text x="42" y="175" font-size="12.5"
-          fill="#75808a">Energy consumption</text>
-  </g>
+        <!-- STEP 4: ERROR CORRECTION SPRING (ECT(-1) = -0.0307**) -->
+        <g data-step="4" font-family="Inter, Helvetica, Arial, sans-serif">
+          <g class="fade">
+            <!-- Coral spring from bottom of main gear (380,294) down to long-run path (y=378) -->
+            <path d="M380 294 l-9 9 18 13 -18 13 18 13 -18 13 18 13 -9 10"
+                  fill="none" stroke="#b8563c" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="380" cy="378" r="5" fill="#b8563c"/>
 
-  <!-- GDP -->
-  <g class="pop">
-    <rect x="20" y="201" width="245" height="55" rx="8"
-          fill="#ffffff" stroke="#bd8b36" stroke-width="1.5"/>
-    <rect x="20" y="201" width="4" height="55" rx="2"
-          fill="#bd8b36"/>
-    <text x="42" y="225" font-size="16" font-weight="750"
-          fill="#11151b">lnGDPG</text>
-    <text x="42" y="243" font-size="12.5"
-          fill="#75808a">Logged GDP per capita</text>
-  </g>
+            <!-- Dashed long-run equilibrium path -->
+            <line x1="10" y1="378" x2="572" y2="378" stroke="#aab4bf" stroke-width="1.8" stroke-dasharray="7 6"/>
+            <text x="572" y="398" text-anchor="end" font-size="12.5" font-weight="650" fill="#7c8794">the long-run equilibrium path</text>
 
-  <!-- Trade -->
-  <g class="pop">
-    <rect x="20" y="269" width="245" height="55" rx="8"
-          fill="#ffffff" stroke="#557b91" stroke-width="1.5"/>
-    <rect x="20" y="269" width="4" height="55" rx="2"
-          fill="#557b91"/>
-    <text x="42" y="293" font-size="16" font-weight="750"
-          fill="#11151b">TRADE</text>
-    <text x="42" y="311" font-size="12.5"
-          fill="#75808a">Trade openness</text>
-  </g>
+            <!-- Coral ECT callout card -->
+            <rect x="10" y="272" width="302" height="92" rx="11" fill="#fdf6f3" stroke="#edd4ca" stroke-width="1.5"/>
+            <rect x="10" y="272" width="5" height="92" rx="2.5" fill="#b8563c"/>
+            <text x="26" y="294" font-size="11" font-weight="800" letter-spacing="1" fill="#b8563c">03 &middot; SLOW SPRING BACK &middot; ECT(&minus;1)</text>
+            <text x="26" y="328" font-size="27" font-weight="830" letter-spacing="-1" fill="#b8563c">&minus;0.0307**</text>
+            <text x="298" y="325" text-anchor="end" font-size="12.5" fill="#5b6472">p &lt; 0.05 &middot; t = &minus;2.22</text>
+            <text x="26" y="350" font-size="12.5" font-weight="700" fill="#855346">&approx; 3.07% gap closed/yr &mdash; decades, not years</text>
+            <line x1="312" y1="322" x2="364" y2="322" stroke="#b8563c" stroke-width="1.8" stroke-dasharray="3 3"/>
+          </g>
+        </g>
 
-  <!-- Connecting lines -->
-  <g fill="none" stroke-width="1.7" opacity=".8">
-    <path d="M265 92 H350 L430 180"
-          stroke="#16786e" pathLength="1" class="draw"/>
-    <path d="M265 160 H365 L430 190"
-          stroke="#d97952" pathLength="1" class="draw"/>
-    <path d="M265 228 H365 L430 200"
-          stroke="#bd8b36" pathLength="1" class="draw"/>
-    <path d="M265 296 H350 L430 210"
-          stroke="#557b91" pathLength="1" class="draw"/>
-  </g>
+      </svg>
+    </div>
+  </div>
 
-  <!-- Model node -->
-  <circle cx="465" cy="195" r="52"
-          fill="#eaf4f1" stroke="#16786e" stroke-width="2"/>
-  <circle cx="465" cy="195" r="43"
-          fill="none" stroke="#b9d9d2" stroke-width="1"/>
-  <text x="465" y="190" text-anchor="middle"
-        font-size="13" font-weight="850" fill="#16786e">
-    ARDL
-  </text>
-  <text x="465" y="207" text-anchor="middle"
-        font-size="12.5" fill="#58746f">SHORT RUN</text>
-
-</g>
-
-<!-- STEP 2: INSIGNIFICANT DRIVERS -->
-<g data-step="2">
-
-  <!-- Fading connection to the insignificance bracket -->
-  <path d="M517 195 H570" fill="none"
-        stroke="#cbd2d8" stroke-width="2"
-        stroke-dasharray="5 6"/>
-
-  <!-- Insignificance bracket -->
-  <path d="M570 70 V322" stroke="#aeb8c0"
-        stroke-width="1.5" fill="none"/>
-
-  <g font-size="12.5" font-weight="750" fill="#65717c">
-    <text x="588" y="91">D(FDI)</text>
-    <text x="588" y="159">D(EC)</text>
-    <text x="588" y="227">D(lnGDPG)</text>
-    <text x="588" y="295">D(TRADE)</text>
-  </g>
-
-  <g>
-    <rect x="690" y="70" width="108" height="27" rx="13"
-          fill="#f0f2f4"/>
-    <rect x="690" y="138" width="108" height="27" rx="13"
-          fill="#f0f2f4"/>
-    <rect x="690" y="206" width="108" height="27" rx="13"
-          fill="#f0f2f4"/>
-    <rect x="690" y="274" width="108" height="27" rx="13"
-          fill="#f0f2f4"/>
-
-    <g font-size="12.5" font-weight="800"
-       fill="#65717c" text-anchor="middle">
-      <text x="744" y="88">n.s. at 10%</text>
-      <text x="744" y="156">n.s. at 10%</text>
-      <text x="744" y="224">n.s. at 10%</text>
-      <text x="744" y="292">n.s. at 10%</text>
-    </g>
-  </g>
-
-  <text x="588" y="342" font-size="12.5"
-        fill="#75808a">No statistically significant</text>
-  <text x="588" y="358" font-size="12.5"
-        fill="#75808a">immediate effects detected.</text>
-
-</g>
-
-<!-- STEP 3: LAGGED EMISSIONS -->
-<g data-step="3">
-
-  <line x1="810" y1="39" x2="810" y2="175"
-        stroke="#e2e6ec" stroke-width="1.2"/>
-
-  <text x="830" y="64" font-size="12.5"
-        font-weight="800" letter-spacing="1"
-        fill="#b8563c">01 / EMISSIONS INERTIA</text>
-
-  <text x="830" y="112" font-size="43"
-        font-weight="800" letter-spacing="-1.5"
-        fill="#b8563c">−0.095</text>
-
-  <text x="1015" y="107" font-size="15"
-        font-weight="800" fill="#b8563c">**</text>
-
-  <text x="830" y="137" font-size="14"
-        font-weight="750" fill="#11151b">
-    D(GHG)(−1)
-  </text>
-
-  <text x="830" y="157" font-size="13"
-        fill="#75808a">
-    Significant at 5%
-  </text>
-
-  <!-- Previous change to current change -->
-  <path d="M830 185 H1100"
-        fill="none" stroke="#d9b2a5" stroke-width="2"/>
-  <path d="M1100 185 l-9 -5 v10 z"
-        fill="#b8563c"/>
-
-  <text x="830" y="208" font-size="12.5"
-        fill="#855346">
-    This year's change partly offsets
-  </text>
-  <text x="830" y="226" font-size="12.5"
-        fill="#855346">
-    the previous year's change.
-  </text>
-
-</g>
-
-<!-- STEP 4: ERROR CORRECTION -->
-<g data-step="4">
-
-  <line x1="810" y1="242" x2="810" y2="385"
-        stroke="#e2e6ec" stroke-width="1.2"/>
-
-  <text x="830" y="263" font-size="12.5"
-        font-weight="800" letter-spacing="1"
-        fill="#16786e">02 / ERROR CORRECTION</text>
-
-  <text x="830" y="308" font-size="39"
-        font-weight="800" letter-spacing="-1"
-        fill="#16786e">−0.0307</text>
-
-  <text x="1018" y="304" font-size="15"
-        font-weight="800" fill="#16786e">**</text>
-
-  <text x="830" y="332" font-size="13.5"
-        font-weight="750" fill="#11151b">
-    ECT · Significant at 5%
-  </text>
-
-  <!-- Gap adjustment illustration -->
-  <g transform="translate(830 350)">
-    <line x1="0" y1="0" x2="300" y2="0"
-          stroke="#dce2e6" stroke-width="1.5"/>
-
-    <circle cx="5" cy="0" r="5" fill="#16786e"/>
-    <path d="M15 0 H275" fill="none"
-          stroke="#16786e" stroke-width="2"
-          marker-end="url(#arrow-teal)"
-          pathLength="1" class="draw slow"/>
-
-    <text x="0" y="23" font-size="12.5"
-          fill="#75808a">Disequilibrium</text>
-    <text x="300" y="23" text-anchor="end"
-          font-size="12.5" fill="#16786e">Correction</text>
-  </g>
-
-  <text x="830" y="397" font-size="12.5"
-        font-weight="650" fill="#16786e">
-    3.07% of the gap corrected each year.
-  </text>
-
-</g>
-
-<!-- STEP 5: FINAL SYNTHESIS -->
-<g data-step="5">
-
-  <path d="M20 375 H800" stroke="#e2e6ec"
-        stroke-width="1.2"/>
-
-  <text x="588" y="390" text-anchor="middle"
-        font-size="16" font-weight="800"
-        fill="#18323a">SHORT-RUN INSIGNIFICANCE DOES NOT ERASE</text>
-  <text x="588" y="412" text-anchor="middle"
-        font-size="16" font-weight="800"
-        fill="#16786e">THE LONG-RUN RELATIONSHIPS.</text>
-
-</g>
-
-</svg>
-
-</div>
-
-<p class="source">
-Source: Paper, §4.5.1, Table 6 — Short-run ARDL estimates. ** Significant at 5%; n.s. = not significant at 10%.
-</p>
-
-</section>
-</div>
-
+  <p class="source">Paper Table 6 (&sect;4.5.1) &mdash; ARDL(3, 1, 1, 1) short-run estimates. Stars: ** p &lt; 0.05; n.s. = not significant at 10%. SEs: FDI 0.0419, EC 0.7716, lnGDPG 1.0261, TRADE 0.0249, ECT 0.0152.</p>
+</section></div>
 </body>
 </html>

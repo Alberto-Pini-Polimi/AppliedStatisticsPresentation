@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Squeeze emissions out of energy use</title>
+<title>Cut energy intensity, not output</title>
 <link rel="stylesheet" href="slideui.css">
 <script src="slideui.js" defer></script>
 <style>:root{
@@ -85,25 +85,32 @@ html.show-all .pop-node{opacity:1!important;transform:none!important;animation:n
 .recs-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
 .recs-lbl{font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);font-weight:780}
 .recs-arrow{font-size:13px;font-weight:720;color:var(--accent)}
-.recs-grid{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:16px}
+.recs-grid{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
 .rec-card{
-  background:var(--card);border:1px solid var(--cardline);border-left:4px solid var(--accent);
-  border-radius:0 14px 14px 0;padding:18px 20px;display:flex;flex-direction:column;
-  justify-content:space-between;position:relative;
+  flex:1;background:var(--card);border:1px solid var(--cardline);border-left:4px solid var(--accent);
+  border-radius:0 14px 14px 0;padding:13px 18px;display:grid;grid-template-columns:42px 1fr auto;
+  gap:14px;align-items:center;position:relative;
 }
 .rec-card.c2{border-left-color:var(--blue)}
 .rec-card.c3{border-left-color:var(--gold)}
-.rec-card.c4{border-left-color:var(--accent2);background:#fff}
 
-.rc-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .rc-ic{width:42px;height:42px;border-radius:11px;background:#ffffff;border:1px solid var(--cardline);
-  display:flex;align-items:center;justify-content:center;color:var(--accent)}
+  display:flex;align-items:center;justify-content:center;color:var(--accent);flex:none}
 .c2 .rc-ic{color:var(--blue)}
 .c3 .rc-ic{color:var(--gold)}
-.c4 .rc-ic{color:var(--accent2);background:#fdf5f2;border-color:#efd8cf}
-.rc-num{font-family:var(--serif);font-style:italic;font-size:28px;line-height:1;color:#b2bec9}
-.rec-card h2{font-size:20.5px;line-height:1.18;letter-spacing:-.015em;font-weight:760;margin:10px 0 6px}
-.rec-card p{font-size:16.5px;line-height:1.35;color:var(--muted);margin:0}
+.rc-num{font-family:var(--serif);font-style:italic;font-size:26px;line-height:1;color:#b2bec9}
+.rec-card h2{font-size:19.5px;line-height:1.18;letter-spacing:-.015em;font-weight:760;margin:0 0 3px}
+.rec-card p{font-size:15.5px;line-height:1.32;color:var(--muted);margin:0}
+
+.next-bridge{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  background:#f8fafc;border:1.5px dashed #b9c9c5;border-radius:12px;
+  padding:11px 16px;margin-top:2px;
+}
+.nb-tag{font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--accent);background:#e3f2ee;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.next-bridge p{margin:0;font-size:14.5px;line-height:1.32;color:var(--muted)}
+.next-bridge p b{color:var(--fg);font-weight:700}
 </style>
 <script>
   if (window.__SLIDEUI && window.__SLIDEUI.showAll) document.documentElement.classList.add("show-all");
@@ -115,8 +122,8 @@ Start from the empirical anchor on the left: the long-run energy-consumption coe
 -->
 <div class="slide-layout"><section class="slide build" data-steps="3">
   <p class="kicker">07 / Policy recommendations - Alberto</p>
-  <h1>Squeeze emissions out of energy use.</h1>
-  <p class="lead">From the paper&rsquo;s <b>+0.1105**</b> energy estimate to four efficiency levers that keep output intact.</p>
+  <h1>Cut energy intensity, not output.</h1>
+  <p class="lead">From the paper&rsquo;s <b>+0.1105**</b> energy estimate to three efficiency levers &mdash; without halting growth.</p>
 
   <div class="body">
     <div class="split">
@@ -159,57 +166,45 @@ Start from the empirical anchor on the left: the long-run energy-consumption coe
         <p class="evi-take"><b>The authors&rsquo; deduction:</b> cut energy per unit of activity &mdash; <b>use less energy, not produce less.</b></p>
       </aside>
 
-      <!-- Right: 4 Policy Levers -->
+      <!-- Right: 3 Policy Levers + Next-Slide Anticipation -->
       <div class="recs-wrap">
         <div class="recs-hdr" data-step="2">
-          <span class="recs-lbl">Four measures deduced in &sect;6.2</span>
+          <span class="recs-lbl">Three efficiency levers in &sect;6.2</span>
           <span class="recs-arrow">Result &rarr; Policy action</span>
         </div>
 
         <div class="recs-grid">
           <article class="rec-card" data-step="2">
-            <div class="rc-top">
-              <span class="rc-ic"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2"/><rect x="9" y="2" width="6" height="4" rx="1"/><path d="m9 13 2 2 4-4"/></svg></span>
-              <span class="rc-num">01</span>
-            </div>
+            <span class="rc-ic"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2"/><rect x="9" y="2" width="6" height="4" rx="1"/><path d="m9 13 2 2 4-4"/></svg></span>
             <div>
               <h2>Efficiency standards</h2>
               <p>Set binding regulatory floors on energy use across sectors.</p>
             </div>
+            <span class="rc-num">01</span>
           </article>
 
           <article class="rec-card c2" data-step="2">
-            <div class="rc-top">
-              <span class="rc-ic"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg></span>
-              <span class="rc-num">02</span>
-            </div>
+            <span class="rc-ic"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg></span>
             <div>
               <h2>Efficient technologies</h2>
               <p>Upgrade industrial machinery and processes at equal output.</p>
             </div>
+            <span class="rc-num">02</span>
           </article>
 
           <article class="rec-card c3" data-step="3">
-            <div class="rc-top">
-              <span class="rc-ic"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 10.5V20h12v-9.5"/><path d="M10 20v-5h4v5"/></svg></span>
-              <span class="rc-num">03</span>
-            </div>
+            <span class="rc-ic"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 10.5V20h12v-9.5"/><path d="M10 20v-5h4v5"/></svg></span>
             <div>
               <h2>Saving practices</h2>
               <p>Embed energy-saving habits in both businesses and households.</p>
             </div>
+            <span class="rc-num">03</span>
           </article>
 
-          <article class="rec-card c4" data-step="3">
-            <div class="rc-top">
-              <span class="rc-ic"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></svg></span>
-              <span class="rc-num">04</span>
-            </div>
-            <div>
-              <h2>Cut fuel, keep growth</h2>
-              <p>Lower emissions with cost savings and stronger energy security.</p>
-            </div>
-          </article>
+          <div class="next-bridge" data-step="3">
+            <span class="nb-tag">Next &middot; Decoupling &rarr;</span>
+            <p><b>Beyond energy efficiency:</b> next, how to reshape economic growth itself (<b>+7.467***</b>).</p>
+          </div>
         </div>
       </div>
 
