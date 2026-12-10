@@ -69,7 +69,11 @@ html.show-all .step-hidden{visibility:visible!important;opacity:1!important}
 </script>
 </head>
 <body>
-<!-- SPEAKER NOTES: 2-4 sentences on what to say, and any caveat to state out loud. -->
+<!-- SPEAKER NOTES:
+Build 1: one line with the concept/question to open with.
+Build 2: one line with the key number/claim to say aloud.
+Close: take-away and hand-off to the next slide.
+-->
 <div class="slide-layout"><section class="slide build" data-steps="N">
   <p class="kicker">04 / Methodology</p>
   <h1>HEADLINE CLAIM, SHORT.</h1>
@@ -175,8 +179,10 @@ html.show-all .step-hidden{visibility:visible!important;opacity:1!important}
   - EKC is the **authors' interpretation** in §5, not an estimated inverted-U result.
   - Causality caveat belongs in the limitations slides; use "association"/"estimated effect" elsewhere.
 - Attribute the paper's own interpretation ("the authors read this as…") where the plan flags it.
-- Add a `<!-- SPEAKER NOTES: … -->` comment before the slide with the oral explanation
-  (2-4 sentences, including the number(s) to say aloud and any caveat).
+- Add a `<!-- SPEAKER NOTES: … -->` comment before the slide with the oral script:
+  **3-5 short lines, max ~60 words, one line per build**. It is a memory aid for the presenter,
+  not a verbatim script: each line names the concept, the number(s) to say aloud and any caveat,
+  and the last line gives the take-away / hand-off.
 
 ## 6. Per-file checklist
 
@@ -185,4 +191,4 @@ html.show-all .step-hidden{visibility:visible!important;opacity:1!important}
 - [ ] `html.show-all` script present; `prefers-reduced-motion` block present
 - [ ] all visible text fits the budget above; no content below y = 666 (except `.source`)
 - [ ] numbers checked against the paper text; FDI marked n.s.; correlations labelled pairwise
-- [ ] `.source` cites section/table; speaker-notes comment present
+- [ ] `.source` cites section/table; speaker script present (3-5 lines, ≤60 words, one per build)

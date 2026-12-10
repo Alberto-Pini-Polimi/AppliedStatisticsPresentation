@@ -2281,6 +2281,10 @@
           <div>Nel player: <code class="studio-code-badge">G</code> griglia slide · <code
               class="studio-code-badge">numero + Invio</code> salta a slide · <code class="studio-code-badge">P</code>
             vista relatore · <code class="studio-code-badge">F</code> fullscreen.</div>
+          <div>Ogni slide deve avere <code class="studio-code-badge">&lt;!-- SPEAKER NOTES: ... --&gt;</code> subito
+            dopo <code class="studio-code-badge">&lt;body&gt;</code>: 3–5 righe, max ~60 parole, una per build, come
+            promemoria dei concetti da esporre (non un copione da leggere). La vista relatore le mostra sotto la slide.
+          </div>
         </div>
       </div>
     </div>
@@ -3119,8 +3123,9 @@ svg .math-label { font-family: var(--serif); font-style: italic; }
 </head>
 <body>
 <!-- SPEAKER NOTES:
-Build 1: introduci la scena principale.
-Build 2: metti a fuoco il meccanismo chiave.
+Build 1: introduci la scena e la domanda.
+Build 2: mostra il meccanismo e il numero chiave.
+Chiusura: take-away in una frase.
 -->
 ${body || `<div class="slide-layout">
   <section class="slide build" data-steps="2">
@@ -6730,14 +6735,21 @@ ${motionRule}
 - Write ALL equations in **LaTeX** using \`\\( ... \\)\` for inline math and \`\\[ ... \\]\` for display math (e.g. \`\\[ \\Delta p = \\gamma \\left(\\frac{1}{R_1} + \\frac{1}{R_2}\\right) \\]\`, \`\\[ h = \\frac{2\\gamma \\cos\\theta}{\\rho g r} \\]\`).
 - **NEVER hand-write \`<math><mi>cos</mi>...</math>\` MathML** (which breaks operator italics/spacing) and **NEVER use single \`$...$\` delimiters**.
 
-6. ${archetypeDirective(cfg.archetype)}
+6. SPEAKER SCRIPT (MANDATORY — EVERY SLIDE)
+- Every slide MUST ship with a \`<!-- SPEAKER NOTES: ... -->\` comment immediately after \`<body>\` (pmaker reads it for the Presenter View).
+- Write it in the same language as the slide. Keep it MINIMAL: 3–5 short lines, max ~60 words total, one line per build/beat (\`Build 1: ...\`, \`Build 2: ...\`, \`Close: ...\`).
+- It is a memory aid for the presenter, NOT a script to read aloud: each line names the concept to say, the key number/claim on screen, and the hand-off to the next beat. No paragraphs, no repeating the visible text verbatim, no long stage directions.
+- With \`data-steps="K"\` write one line per build; the last line states the take-away and the transition to the next slide.
 
-7. FINAL PRE-OUTPUT CHECKLIST
+7. ${archetypeDirective(cfg.archetype)}
+
+8. FINAL PRE-OUTPUT CHECKLIST
 - No \`<p class="body">\` anywhere? (Only plain \`<p>\` or \`<p class="lead">\`!)
 - Every \`.content-split\` has \`<div class="vertical-divider"></div>\` as its 2nd child?
 - \`<p class="source">\` placed AFTER \`</section>\` directly inside \`<div class="${rootClass}">\`?
 - At most ONE bottom strip, no variable symbols in \`.metrics\`, no \`height: 100%\` pushing siblings out of \`.body\`, and \`h1\` fits in 1 concise line?
 - SVG arrowheads use \`fill="context-stroke"\`, Build 1 has no half-empty white canvas, all math uses \`\\(...\\)\` / \`\\[...\\]\`, and dynamic slides move cleanly?
+- \`<!-- SPEAKER NOTES: -->\` present, same language, ≤60 words, one line per build, written as a memory aid (not a verbatim script)?
 
 SKELETON:
 <!DOCTYPE html>
@@ -6752,8 +6764,9 @@ SKELETON:
 </head>
 <body>
 <!-- SPEAKER NOTES:
-Build 1: ...
-Build 2: ...
+Build 1: Open with the core question/claim.
+Build 2: Name the mechanism and the key number on screen.
+Close: One-sentence take-away and hand-off.
 -->
 <div class="${rootClass}">
   <section class="slide build" data-steps="3">
