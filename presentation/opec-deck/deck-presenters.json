@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "presenters": [
+    {
+      "name": "Mattia",
+      "color": "#16786e"
+    },
+    {
+      "name": "Alberto",
+      "color": "#b8563c"
+    }
+  ]
+}
