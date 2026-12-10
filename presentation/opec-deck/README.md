@@ -106,6 +106,15 @@ the published PDF used to check every number on the slides.
 | 35 | `08-limitations-summary/04-conclusion.html` | Conclusion, Q&amp;A, and final synthesis | all |
 | 36 | `08-limitations-summary/05-climate-video.html` | Closing video: *See what three degrees of global warming looks like* (The Economist) | all |
 
+## Presentatori
+
+In pmaker, **Presentatori** (top bar) gestisce il roster: nome e colore, salvati in
+`deck-presenters.json` alla radice del deck. La tendina **Presentatore** nella sidebar assegna
+la slide corrente; **Tutto il capitolo** applica la scelta a tutte le slide della stessa
+cartella. L'assegnazione è scritta dentro ogni slide come `data-presenter="Nome"`, quindi
+sopravvive a rinomine e riordini. La **Vista Relatore** mostra il presentatore della slide
+corrente e un banner ambra quando la slide successiva passa a un'altra persona.
+
 ## Design system
 
 - One self-contained file per slide on a fixed **1280 × 720** canvas; Inter; teal `#16786e`
